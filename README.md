@@ -1,1 +1,1 @@
-# Seguridad-Informaci-n
+# Seguridad-Informacion
