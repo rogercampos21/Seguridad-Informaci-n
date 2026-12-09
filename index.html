@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión TI3062-4</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #0056b3; }
+        .modulo { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #0056b3; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; margin: 5px; font-size: 16px; }
+        button:hover { background: #003d82; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #eee; }
+        .btn-pdf { background: #e63946; float: right; }
+        .btn-json { background: #2a9d8f; }
+    </style>
+</head>
+<body>
+    <div class="container" id="reporte-pdf">
+        <button class="btn-pdf" onclick="generarPDF()">📄 Generar PDF Técnico</button>
+        <h1>Sistema de Gestión y Planificación - Proyecto 4</h1>
+        <p><strong>Alumno:</strong> N° de lista 4 | <strong>Asignatura:</strong> TI3062</p>
+
+        <div class="modulo">
+            <h2>1. Análisis del Problema</h2>
+            <p>Centro Médico ValleSalud requiere digitalizar su registro de atenciones, asegurando la confidencialidad de los datos de pacientes (Ley 19.628 y 21.719).</p>
+        </div>
+
+        <div class="modulo">
+            <h2>2. Requerimientos</h2>
+            <ul>
+                <li>Infraestructura en AWS Academy (VPC-4, subredes pública y privada).</li>
+                <li>Base de datos aislada en subnet privada (bd-4).</li>
+                <li>Aplicación web en subnet pública (web-4).</li>
+                <li>Endurecimiento de SO (MFA, LUKS, UFW, Auditd).</li>
+            </ul>
+        </div>
+
+        <div class="modulo">
+            <h2>3. Controles NIST y CIA</h2>
+            <table>
+                <tr><th>Control</th><th>Implementación</th></tr>
+                <tr><td>Confidencialidad</td><td>Cifrado LUKS en /respaldos y SSH con MFA.</td></tr>
+                <tr><td>Integridad</td><td>Respaldos diarios con cron y MariaDB.</td></tr>
+                <tr><td>Disponibilidad</td><td>Arquitectura de subredes en AWS.</td></tr>
+            </table>
+        </div>
+
+        <div class="modulo">
+            <h2>4. Pruebas P1 - P8</h2>
+            <p>Las pruebas de conectividad SSH, MFA, bloqueo de BD y restauración de respaldos fueron ejecutadas y documentadas en las capturas adjuntas.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button class="btn-json" onclick="exportarJSON()">⬇️ Exportar JSON</button>
+        <input type="file" id="fileInput" accept=".json" style="display:none" onchange="importarJSON(event)">
+        <button class="btn-json" onclick="document.getElementById('fileInput').click()">⬆️ Importar JSON</button>
+    </div>
+
+    <script>
+        function generarPDF() {
+            const elemento = document.getElementById('reporte-pdf');
+            const opt = {
+                margin:       1,
+                filename:     'Informe_Tecnico_TI3062_4.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(elemento).save();
+        }
+
+        function exportarJSON() {
+            const data = {
+                alumno: "Roger Campos",
+                lista: 4,
+                proyecto: "ValleSalud",
+                pruebas: ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "proyecto-4.json";
+            a.click();
+        }
+
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const contenido = JSON.parse(e.target.result);
+                alert("JSON importado correctamente:\n" + JSON.stringify(contenido, null, 2));
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
