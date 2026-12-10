@@ -1,857 +1,1965 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e1b">
-<meta name="description" content="Dashboard técnico del proyecto Centro Médico ValleSalud — TI3062, lista 4.">
-<title>ValleSalud | Gestión de Seguridad TI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<meta name="theme-color" content="#111827">
+<title>SecureProject | Gestión Académica</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
 <style>
-:root{--bg:#080e1b;--panel:#101a2b;--panel2:#131f33;--line:#24344c;--text:#e8f0fc;--muted:#8da1bd;--cyan:#42d9f5;--blue:#5088ff;--green:#4de0ad;--amber:#f6c66b;--red:#ff7188;--radius:18px;--shadow:0 14px 40px #0003}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#15345b66,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.6}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{width:252px;position:fixed;inset:0 auto 0 0;padding:26px 16px;background:#0a1221ed;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 28px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#06111f;display:grid;place-items:center;font-size:19px;box-shadow:0 0 28px #42d9f533}.brand-name{font-weight:800;font-size:16px;letter-spacing:-.4px}.brand-sub{color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.nav-label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#637a98;font-weight:700;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav a{color:#9aacc5;text-decoration:none;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;transition:.2s}.nav a i{width:18px;text-align:center;font-size:15px}.nav a:hover,.nav a.active{background:linear-gradient(90deg,#1b3b59aa,#172b45aa);color:#f1f8ff}.nav a.active{box-shadow:inset 3px 0 var(--cyan)}.nav a.active i{color:var(--cyan)}.sidebar-bottom{margin-top:auto}.secure-card{border:1px solid #244b58;background:linear-gradient(145deg,#102c3a,#101a2b);border-radius:14px;padding:14px;margin:18px 4px}.secure-card .secure-title{font-weight:700;font-size:12px;margin-bottom:5px}.secure-card p{margin:0;color:var(--muted);font-size:11px}.secure-status{display:flex;align-items:center;gap:7px;color:var(--green);font-size:11px;margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.side-foot{padding:12px;color:#5e7391;font-size:10px}.main{margin-left:252px;padding:26px clamp(18px,3vw,44px) 50px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.crumb{font-size:12px;color:var(--muted)}.crumb span{color:var(--text)}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn,.btn{border:1px solid var(--line);background:#111d30;color:var(--text);border-radius:10px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;text-decoration:none}.icon-btn{width:40px;height:40px;padding:0}.btn:hover,.icon-btn:hover{border-color:#426789;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#41d8ee,#5c8bff);color:#071323;border-color:transparent;font-weight:800}.btn.subtle{background:transparent}.btn.small{font-size:12px;padding:8px 11px}.mobile-menu{display:none}.hero{position:relative;overflow:hidden;border:1px solid #2b4564;border-radius:24px;padding:clamp(24px,4vw,42px);background:linear-gradient(115deg,#142b46 0%,#111d31 57%,#10283b 100%);box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #42d9f51f;border-radius:50%;right:-100px;top:-140px;box-shadow:0 0 0 35px #42d9f509,0 0 0 75px #42d9f506}.hero-content{position:relative;z-index:1;max-width:780px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800;margin-bottom:13px}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.14;letter-spacing:-1.6px;margin:0 0 14px}.hero h1 span{color:var(--cyan)}.hero p{max-width:670px;color:#a9bbd3;font-size:14px;margin:0 0 23px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #37506d;border-radius:8px;font-size:11px;color:#c6d8ed;background:#0b172688}.pill i{color:var(--cyan)}.section{margin-top:32px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:16px}.section-kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800}.section h2{font-size:21px;letter-spacing:-.6px;margin:3px 0 0}.section-desc{color:var(--muted);font-size:12px;margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat-card,.panel{background:linear-gradient(145deg,#121f32,#0f1929);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px #00000012}.stat-card{padding:18px;min-height:142px;position:relative;overflow:hidden}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#1a3450;color:var(--cyan);font-size:15px}.stat-value{font-size:28px;letter-spacing:-1px;font-weight:800;margin:10px 0 1px}.stat-note{font-size:11px;color:var(--muted)}.stat-note.good{color:var(--green)}.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{padding:21px;min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-title h3{font-size:14px;margin:0}.panel-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.tag{font-size:10px;padding:4px 8px;border-radius:7px;color:var(--cyan);background:#17374b;border:1px solid #26516a;white-space:nowrap}.problem-copy{color:#b3c1d5;margin:0}.problem-copy strong{color:var(--text)}.insight{display:flex;gap:12px;border:1px solid #2a4059;background:#0c1727;border-radius:12px;padding:13px;margin-top:16px}.insight i{color:var(--amber);font-size:17px;margin-top:3px}.insight strong{display:block;font-size:12px;margin-bottom:3px}.insight span{font-size:11px;color:var(--muted)}.requirement-list{display:grid;gap:10px}.req{display:flex;gap:11px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #24334a}.req:last-child{border:0;padding-bottom:0}.req-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;background:#18334b;border-radius:9px;color:var(--cyan)}.req strong{display:block;font-size:12px}.req span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#8ea4c1;background:#101d30;padding:13px 14px;font-weight:700}td{padding:13px 14px;border-top:1px solid #223149;color:#c4d0e1;font-size:12px;vertical-align:top}tbody tr:hover{background:#16243a66}td strong{color:#edf5ff}.status{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:4px 8px;font-size:10px;white-space:nowrap}.status.done{color:var(--green);background:#12352f}.status.pending{color:var(--amber);background:#382d1b}.status.neutral{color:#a9c5e8;background:#1b2e48}.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.control-card{border:1px solid var(--line);background:#101b2c;border-radius:14px;padding:16px}.control-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.control-icon{font-size:18px;color:var(--cyan)}.control-card h3{font-size:13px;margin:0}.control-card p{color:var(--muted);font-size:11px;margin:7px 0 13px}.mini-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#6f86a4}.control-foot{display:flex;align-items:center;justify-content:space-between;font-size:10px}.control-foot strong{color:#c6d8ee;font-weight:600}.evidence-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search-box{position:relative;flex:1;min-width:190px;max-width:310px}.search-box i{position:absolute;left:12px;top:12px;color:#6e86a5}.search-box input{width:100%;background:#0e1929;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px 10px 34px;outline:none}.search-box input:focus{border-color:var(--cyan)}.evidence-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.evidence-card{border:1px solid var(--line);background:#101b2c;border-radius:14px;overflow:hidden;transition:.2s}.evidence-card:hover{transform:translateY(-3px);border-color:#3e698a;box-shadow:0 10px 25px #0003}.evidence-image{height:145px;background:linear-gradient(135deg,#162942,#0b1422);position:relative;overflow:hidden;cursor:zoom-in}.evidence-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.evidence-card:hover img{transform:scale(1.04)}.evidence-image .image-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#58718f;font-size:11px;text-align:center;padding:10px}.image-fallback i{font-size:24px;color:#3d6888}.evidence-image img:not([src=""])+.image-fallback{display:none}.evidence-info{padding:12px}.evidence-info h3{font-size:11px;line-height:1.45;margin:0 0 5px}.evidence-info p{font-size:10px;color:var(--muted);margin:0;overflow-wrap:anywhere}.evidence-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.evidence-actions a{font-size:10px;color:var(--cyan);text-decoration:none}.evidence-actions span{font-size:9px;color:#6f86a4}.test-summary{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.progress{height:6px;background:#26354b;border-radius:10px;overflow:hidden;flex:1;min-width:110px}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}.test-check{width:18px;height:18px;accent-color:#42d9f5}.test-status-select{background:#0d1828;color:var(--text);border:1px solid #2a3b53;border-radius:7px;padding:5px 7px;font-size:11px}.notes{color:var(--muted);font-size:11px;margin-top:12px}.footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#627894;font-size:10px}.footer strong{color:#a5b8d0;font-weight:600}.toast{position:fixed;right:22px;bottom:22px;z-index:100;background:#12283a;border:1px solid #2f6176;color:#e7f8ff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;max-width:min(390px,calc(100vw - 40px));font-size:12px}.toast.show{opacity:1;transform:translateY(0)}.lightbox{display:none;position:fixed;inset:0;background:#020711ed;z-index:80;align-items:center;justify-content:center;padding:30px}.lightbox.open{display:flex}.lightbox-inner{max-width:min(1100px,95vw);max-height:90vh;display:flex;flex-direction:column;gap:10px}.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px}.lightbox-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#eaf4ff}.lightbox-close{position:fixed;top:20px;right:22px;width:42px;height:42px;border-radius:50%;border:1px solid #52647a;background:#142136;color:white;font-size:20px}.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px;border:1px dashed var(--line);border-radius:12px}
-
-/* ===== PDF MODE: estilos exclusivos de exportación ===== */
-.pdf-mode {
-  background: #ffffff !important;
-  color: #17243a !important;
-  font-size: 11px !important;
-  line-height: 1.45 !important;
-  -webkit-print-color-adjust: exact !important;
-  print-color-adjust: exact !important;
+:root {
+    --navy: #111827;
+    --navy2: #1f2937;
+    --accent: #3b82f6;
+    --accent-light: #eff6ff;
+    --bg: #f4f7fb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
 }
-.pdf-mode .sidebar,
-.pdf-mode .topbar,
-.pdf-mode .no-pdf,
-.pdf-mode .toast,
-.pdf-mode .lightbox,
-.pdf-mode .mobile-menu {
-  display: none !important;
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
 }
-.pdf-mode .main {
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
-  overflow: visible !important;
+button, input, select, textarea { font: inherit; }
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 255px;
+    background: var(--navy);
+    color: #e5e7eb;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: transform .25s ease;
 }
-.pdf-mode .hero {
-  background: #122b46 !important;
-  color: #ffffff !important;
-  box-shadow: none !important;
-  margin-bottom: 16px !important;
-  padding: 24px !important;
-  break-inside: avoid;
-  page-break-inside: avoid;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 22px;
+    border-bottom: 1px solid #293344;
 }
-.pdf-mode .hero h1 {
-  color: #ffffff !important;
-  font-size: 27px !important;
-  line-height: 1.2 !important;
+.brand-icon {
+    background: #2563eb;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
 }
-.pdf-mode .hero h1 span {
-  color: #42d9f5 !important;
+.brand h1 { font-size: 17px; font-weight: 750; margin: 0; color: white; }
+.brand small { font-size: 11px; color: #94a3b8; }
+.nav-heading {
+    padding: 24px 22px 9px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
 }
-.pdf-mode .hero p {
-  color: #d3e1f2 !important;
-  font-size: 11px !important;
+.sidebar .nav-link {
+    margin: 2px 12px;
+    padding: 12px 14px;
+    color: #aeb9c9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: .2s;
+    text-decoration: none;
+    cursor: pointer;
 }
-.pdf-mode .section {
-  display: block !important;
-  margin-top: 20px !important;
-  overflow: visible !important;
+.sidebar .nav-link i { width: 18px; text-align: center; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background: #263449;
+    color: white;
 }
-.pdf-mode .section-head {
-  margin-bottom: 10px !important;
-  break-after: avoid;
-  page-break-after: avoid;
+.sidebar .nav-link.active { box-shadow: inset 3px 0 #60a5fa; }
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    color: #94a3b8;
+    border-top: 1px solid #293344;
+    font-size: 11px;
 }
-.pdf-mode .section h2 {
-  color: #17243a !important;
-  font-size: 19px !important;
-  line-height: 1.3 !important;
+.main-wrapper { margin-left: 255px; min-width: 0; }
+.topbar {
+    height: 76px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-.pdf-mode .section-desc,
-.pdf-mode .stat-note,
-.pdf-mode .control-card p,
-.pdf-mode .evidence-info p {
-  color: #52647b !important;
+.topbar-title { font-size: 16px; font-weight: 750; margin: 0; }
+.topbar-subtitle { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.content { padding: 28px 30px 45px; max-width: 1700px; margin: auto; }
+.page-section { display: none; }
+.page-section.active { display: block; }
+.page-heading { margin-bottom: 24px; }
+.page-heading h2 { font-size: 24px; font-weight: 800; margin-bottom: 7px; letter-spacing: -.5px; }
+.page-heading p { color: var(--muted); margin: 0; }
+.card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.025);
+    margin-bottom: 22px;
+    overflow: hidden;
 }
-.pdf-mode .grid-2 {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  align-items: start !important;
+.card-header {
+    background: white;
+    padding: 19px 22px;
+    border-bottom: 1px solid var(--border);
 }
-.pdf-mode .cards {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
+.card-body { padding: 23px; }
+.section-title { font-size: 15px; font-weight: 750; margin: 0; }
+.section-description { color: var(--muted); font-size: 12px; margin-top: 5px; }
+.form-label { font-weight: 650; font-size: 12px; margin-bottom: 7px; }
+.form-control, .form-select {
+    border-color: #dbe3ed;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
 }
-.pdf-mode .control-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
+.form-control:focus, .form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(59,130,246,.12);
 }
-.pdf-mode .stat-card,
-.pdf-mode .panel,
-.pdf-mode .control-card,
-.pdf-mode .evidence-card {
-  background: #ffffff !important;
-  color: #17243a !important;
-  border: 1px solid #d7e0eb !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  overflow: visible !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
+textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
+.btn { border-radius: 8px; font-weight: 650; font-size: 12px; padding: 9px 14px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { background: #2563eb; }
+.btn-light { border: 1px solid var(--border); background: white; }
+.btn-light:hover { background: #f8fafc; }
+.btn-icon { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; }
+.stat-card { padding: 19px; display: flex; gap: 14px; align-items: center; height: 100%; }
+.stat-icon {
+    width: 46px; height: 46px; display: grid; place-items: center;
+    border-radius: 12px; font-size: 19px; flex-shrink: 0;
 }
-.pdf-mode .stat-card,
-.pdf-mode .control-card {
-  padding: 12px !important;
+.stat-label { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.stat-number { font-size: 25px; font-weight: 800; line-height: 1.1; }
+.stat-note { color: var(--muted); font-size: 10px; margin-top: 5px; }
+.table-responsive { max-height: 590px; }
+.table { font-size: 12px; margin: 0; vertical-align: middle; }
+.table thead th {
+    background: #f8fafc; color: #64748b; font-size: 10px;
+    text-transform: uppercase; letter-spacing: .5px;
+    padding: 13px 15px; white-space: nowrap; border-bottom: 1px solid var(--border);
 }
-.pdf-mode .panel {
-  padding: 15px !important;
+.table tbody td { padding: 13px 15px; border-color: #edf1f6; }
+.table tbody tr:hover { background: #f8fbff; }
+.control-id {
+    display: inline-block; background: #eff6ff; color: #1d4ed8;
+    font-weight: 750; padding: 5px 7px; border-radius: 5px; white-space: nowrap;
 }
-.pdf-mode .stat-value {
-  color: #17243a !important;
-  font-size: 24px !important;
+.badge-soft { padding: 6px 9px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+.status-pendiente { color: #92400e; background: #fef3c7; }
+.status-aprobada { color: #166534; background: #dcfce7; }
+.status-fallida { color: #991b1b; background: #fee2e2; }
+.progress { height: 7px; background: #e9eef5; border-radius: 10px; }
+.progress-bar { background: #2563eb; border-radius: 10px; }
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 17px; }
+.evidence-card {
+    border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+    background: white; transition: transform .2s,box-shadow .2s;
 }
-.pdf-mode .panel-title h3,
-.pdf-mode .control-card h3,
-.pdf-mode .evidence-info h3,
-.pdf-mode .req strong,
-.pdf-mode td strong {
-  color: #17243a !important;
+.evidence-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #0f172a12; }
+.evidence-image-wrap { height: 165px; position: relative; background: #e8edf4; overflow: hidden; }
+.evidence-image { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+.evidence-info { padding: 14px; }
+.evidence-info h3 { font-size: 13px; font-weight: 750; margin-bottom: 7px; overflow-wrap: anywhere; }
+.evidence-info p { color: var(--muted); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.evidence-delete {
+    position: absolute; top: 9px; right: 9px; z-index: 2;
+    width: 30px; height: 30px; display: grid; place-items: center;
+    background: #fff; color: #dc2626; border: 0; border-radius: 50%;
+    box-shadow: 0 2px 8px #0002;
 }
-.pdf-mode .problem-copy,
-.pdf-mode td,
-.pdf-mode .control-foot strong {
-  color: #334155 !important;
+.evidence-delete:hover { background: #fee2e2; }
+.test-item {
+    padding: 17px 20px; border-bottom: 1px solid #edf1f6;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.pdf-mode .problem-copy,
-.pdf-mode .req span,
-.pdf-mode .control-card p,
-.pdf-mode .notes {
-  font-size: 10px !important;
-  line-height: 1.55 !important;
+.test-item:last-child { border-bottom: 0; }
+.test-id {
+    background: #eff6ff; color: #1d4ed8; font-weight: 800;
+    padding: 8px 10px; border-radius: 8px; min-width: 44px; text-align: center;
 }
-.pdf-mode .insight {
-  background: #f2f7fb !important;
-  border-color: #d7e0eb !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
+.test-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.test-subtitle { font-size: 11px; color: var(--muted); }
+.empty-state { text-align: center; padding: 48px 15px; color: var(--muted); }
+.empty-state i { font-size: 34px; color: #cbd5e1; margin-bottom: 15px; }
+.empty-state h3 { font-size: 15px; color: #475569; font-weight: 700; }
+.empty-state p { font-size: 12px; }
+.modal-content { border: 0; border-radius: 14px; overflow: hidden; }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.modal-title { font-size: 17px; font-weight: 800; }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 15px 24px; border-top: 1px solid var(--border); }
+.lightbox-dialog { max-width: 95vw; }
+.lightbox-image { max-width: 100%; max-height: 78vh; object-fit: contain; }
+.toast-container { z-index: 3000; }
+.toast { border: 1px solid var(--border); border-radius: 10px; }
+.sidebar-overlay { display: none; }
+.mini-label { font-size: 10px; color: var(--muted); font-weight: 750; text-transform: uppercase; letter-spacing: .7px; }
+.text-muted-custom { color: var(--muted); }
+.clickable { cursor: pointer; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.pdf-document { display: none; }
+#pdfRoot { color: #1e293b; font-size: 10pt; line-height: 1.5; background: white; }
+#pdfRoot .pdf-cover { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 3px solid #2563eb; }
+#pdfRoot h1 { font-size: 23pt; font-weight: 800; }
+#pdfRoot h2 { font-size: 15pt; font-weight: 800; margin: 22px 0 10px; }
+#pdfRoot h3 { font-size: 11pt; font-weight: 750; margin: 10px 0 6px; }
+#pdfRoot .pdf-meta { font-size: 9pt; color: #475569; }
+#pdfRoot table { width: 100%; border-collapse: collapse; font-size: 7.5pt; table-layout: fixed; }
+#pdfRoot th, #pdfRoot td { border: 1px solid #dbe3ed; padding: 5px; vertical-align: top; overflow-wrap: anywhere; }
+#pdfRoot th { background: #eff6ff; }
+#pdfRoot .pdf-evidence { display: inline-block; width: 47%; vertical-align: top; margin: 1%; border: 1px solid #dbe3ed; padding: 8px; }
+#pdfRoot .pdf-evidence img { display: block; width: 100%; height: 180px; object-fit: contain; margin-bottom: 8px; }
+#pdfRoot .pdf-evidence p { overflow-wrap: anywhere; }
+.pdf-keep { break-inside: avoid; page-break-inside: avoid; }
+#pdfRoot .pdf-section { margin-bottom: 20px; }
+@media (max-width: 1100px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.show { display: block; position: fixed; inset: 0; background: #0007; z-index: 1030; }
+    .main-wrapper { margin-left: 0; }
+    .content { padding: 22px 18px 35px; }
+    .topbar { padding: 0 18px; }
 }
-.pdf-mode .insight span {
-  color: #52647b !important;
+@media (max-width: 600px) {
+    .topbar { height: auto; min-height: 68px; padding: 12px; }
+    .topbar-subtitle { display: none; }
+    .header-actions { gap: 5px; }
+    .header-actions .btn { padding: 8px; font-size: 11px; }
+    .header-actions .btn .button-text { display: none; }
+    .content { padding: 18px 12px 30px; }
+    .page-heading h2 { font-size: 21px; }
+    .card-body { padding: 17px; }
+    .card-header { padding: 16px; }
+    .test-item { padding: 14px 12px; }
 }
-.pdf-mode .tag {
-  color: #087a92 !important;
-  background: #e8f7fb !important;
-  border-color: #b8e8f1 !important;
-}
-
-/* ===== TABLAS: evitar filas partidas ===== */
-.pdf-mode .table-wrap {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow: visible !important;
-  border: 1px solid #d7e0eb !important;
-  border-radius: 5px !important;
-  break-inside: auto !important;
-  page-break-inside: auto !important;
-}
-.pdf-mode table {
-  width: 100% !important;
-  min-width: 0 !important;
-  border-collapse: collapse !important;
-  table-layout: auto !important;
-  font-size: 9px !important;
-}
-.pdf-mode thead {
-  display: table-header-group !important;
-}
-.pdf-mode tfoot {
-  display: table-footer-group !important;
-}
-.pdf-mode tr {
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
-}
-.pdf-mode th,
-.pdf-mode td {
-  padding: 7px 6px !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  word-break: normal !important;
-  vertical-align: top !important;
-  border-color: #d7e0eb !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
-}
-.pdf-mode th {
-  background: #edf3f9 !important;
-  color: #334155 !important;
-  font-size: 8px !important;
-}
-
-/* ===== GALERÍA: dos columnas e imágenes proporcionadas ===== */
-.pdf-mode .evidence-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  width: 100% !important;
-  align-items: start !important;
-  overflow: visible !important;
-}
-.pdf-mode .evidence-card {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  border-radius: 7px !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
-}
-.pdf-mode .evidence-image {
-  display: flex !important;
-  position: relative !important;
-  width: 100% !important;
-  height: 230px !important;
-  min-height: 0 !important;
-  padding: 6px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-  background: #f1f5f9 !important;
-  cursor: default !important;
-}
-.pdf-mode .evidence-image img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
-  margin: 0 auto !important;
-}
-.pdf-mode .evidence-image .image-fallback {
-  color: #52647b !important;
-}
-.pdf-mode .evidence-info {
-  padding: 9px !important;
-  overflow-wrap: anywhere !important;
-}
-.pdf-mode .evidence-info h3 {
-  font-size: 10px !important;
-  line-height: 1.4 !important;
-  margin: 0 0 4px !important;
-}
-.pdf-mode .evidence-info p {
-  font-size: 8px !important;
-  overflow-wrap: anywhere !important;
-}
-.pdf-mode .evidence-actions {
-  margin-top: 5px !important;
-}
-.pdf-mode .evidence-actions a {
-  color: #087a92 !important;
-  font-size: 9px !important;
-  overflow-wrap: anywhere !important;
-}
-.pdf-mode .evidence-actions span {
-  color: #52647b !important;
-  font-size: 8px !important;
-}
-
-/* ===== RESTO DE COMPONENTES ===== */
-.pdf-mode .status {
-  print-color-adjust: exact !important;
-  -webkit-print-color-adjust: exact !important;
-}
-.pdf-mode .progress {
-  background: #dce5ef !important;
-}
-.pdf-mode .progress span {
-  background: #2389bd !important;
-}
-.pdf-mode .footer {
-  color: #52647b !important;
-  font-size: 9px !important;
-  break-inside: avoid !important;
-  page-break-inside: avoid !important;
-}
-.pdf-mode .footer strong {
-  color: #334155 !important;
-}
-
-/* ===== IMPRESIÓN NATIVA ===== */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm 10mm 15mm;
-  }
-  html,
-  body {
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    color: #17243a !important;
-    font-family: Inter, Roboto, Arial, sans-serif !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .sidebar,
-  .topbar,
-  .no-pdf,
-  .toast,
-  .lightbox,
-  .mobile-menu {
-    display: none !important;
-  }
-  .main {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    overflow: visible !important;
-  }
-  .section {
-    display: block !important;
-    overflow: visible !important;
-  }
-  .panel,
-  .stat-card,
-  .control-card,
-  .evidence-card,
-  .hero,
-  .insight {
-    box-shadow: none !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  .table-wrap {
-    overflow: visible !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-  table {
-    width: 100% !important;
-    min-width: 0 !important;
-    border-collapse: collapse !important;
-  }
-  thead {
-    display: table-header-group !important;
-  }
-  tr,
-  th,
-  td {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-  .evidence-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-  }
-  .evidence-image {
-    height: 230px !important;
-    overflow: hidden !important;
-  }
-  .evidence-image img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    transform: none !important;
-  }
-  a {
-    color: inherit !important;
-    text-decoration: none !important;
-  }
+    body { background: white; }
+    .no-print { display: none !important; }
 }
-
-@media(max-width:1200px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.evidence-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0);box-shadow:20px 0 50px #0008}.main{margin-left:0;padding:20px 18px 40px}.mobile-menu{display:inline-flex}.grid-2{grid-template-columns:1fr}.topbar{margin-bottom:20px}}
-@media(max-width:600px){.topbar{align-items:flex-start}.top-actions{gap:6px}.top-actions .btn span{display:none}.top-actions .btn{width:40px;height:40px;padding:0}.hero{padding:24px 20px}.hero h1{letter-spacing:-1px}.cards{gap:10px}.stat-card{padding:14px;min-height:130px}.stat-value{font-size:24px}.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evidence-image{height:115px}.control-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.panel{padding:16px}.lightbox{padding:15px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark"><i class="fa-solid fa-shield-halved"></i></div><div><div class="brand-name">ValleSalud</div><div class="brand-sub">Security workspace</div></div></div>
-  <div class="nav-label">Workspace</div>
-  <nav class="nav" aria-label="Navegación principal">
-    <a class="active" href="#overview"><i class="fa-solid fa-grid-2"></i> Resumen general</a>
-    <a href="#problema"><i class="fa-solid fa-magnifying-glass-chart"></i> Análisis del problema</a>
-    <a href="#requerimientos"><i class="fa-solid fa-list-check"></i> Requerimientos</a>
-    <a href="#controles"><i class="fa-solid fa-shield"></i> Controles NIST / CIA</a>
-    <a href="#pruebas"><i class="fa-solid fa-flask"></i> Pruebas P1–P8</a>
-    <a href="#evidencias"><i class="fa-regular fa-images"></i> Evidencias</a>
-  </nav>
-  <div class="nav-label" style="margin-top:18px">Proyecto</div>
-  <nav class="nav">
-    <a href="#datos"><i class="fa-solid fa-sliders"></i> Datos del proyecto</a>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="secure-card"><div class="secure-title"><i class="fa-solid fa-lock" style="color:var(--cyan);margin-right:6px"></i> Entorno protegido</div><p>Panel técnico de gestión de seguridad de la información.</p><div class="secure-status"><span class="dot"></span> Workspace local activo</div></div>
-    <div class="side-foot">TI3062 · Gestión de Seguridad de la Información<br>Centro Médico ValleSalud · Lista 4</div>
-  </div>
+
+<aside class="sidebar no-print" id="sidebar">
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+            <h1>SecureProject</h1>
+            <small>Academic Management</small>
+        </div>
+    </div>
+
+    <div class="nav-heading">General</div>
+    <a class="nav-link active" data-section="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+    <a class="nav-link" data-section="proyecto"><i class="fa-solid fa-folder-open"></i> Datos del Proyecto</a>
+    <a class="nav-link" data-section="problema"><i class="fa-solid fa-triangle-exclamation"></i> Análisis del Problema</a>
+
+    <div class="nav-heading">Seguridad</div>
+    <a class="nav-link" data-section="nist"><i class="fa-solid fa-shield"></i> Matriz NIST CSF</a>
+    <a class="nav-link" data-section="cia"><i class="fa-solid fa-lock"></i> Análisis CIA</a>
+    <a class="nav-link" data-section="evidencias"><i class="fa-solid fa-images"></i> Galería de Evidencias</a>
+    <a class="nav-link" data-section="pruebas"><i class="fa-solid fa-list-check"></i> Pruebas P1–P8</a>
+
+    <div class="nav-heading">Datos</div>
+    <a class="nav-link" id="sidebarExport"><i class="fa-solid fa-file-export"></i> Exportar respaldo</a>
+    <a class="nav-link" id="sidebarImport"><i class="fa-solid fa-file-import"></i> Importar respaldo</a>
+
+    <div class="sidebar-footer">
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="fa-solid fa-circle-check text-success"></i>
+            <span>Almacenamiento local activo</span>
+        </div>
+        <span>SecureProject v1.0 · NIST CSF 2.0</span>
+    </div>
 </aside>
+<div class="sidebar-overlay no-print" id="sidebarOverlay"></div>
 
-<main class="main" id="pdf-content">
-  <header class="topbar no-pdf">
-    <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button><div class="crumb">Workspace / <span>Dashboard de seguridad</span></div></div>
-    <div class="top-actions">
-      <button class="btn subtle" id="importBtn" title="Importar proyecto JSON"><i class="fa-solid fa-file-import"></i><span> Importar JSON</span></button>
-      <input type="file" id="jsonFile" accept=".json,application/json" hidden>
-      <button class="btn subtle" id="exportBtn" title="Exportar proyecto JSON"><i class="fa-solid fa-file-export"></i><span> Exportar JSON</span></button>
-      <button class="btn primary" id="pdfBtn"><i class="fa-solid fa-file-pdf"></i><span> Descargar PDF</span></button>
-    </div>
-  </header>
-
-  <section class="hero" id="overview">
-    <div class="hero-content">
-      <div class="eyebrow"><i class="fa-solid fa-circle-nodes"></i> TI3062 · Security project</div>
-      <h1 id="heroTitle">Centro Médico <span>ValleSalud</span></h1>
-      <p id="heroDescription">Diseño e implementación de una arquitectura cloud segmentada y reforzada para proteger los activos tecnológicos y la información sensible de un entorno de atención médica.</p>
-      <div class="hero-meta">
-        <span class="pill"><i class="fa-solid fa-hashtag"></i> Lista <strong id="listNumber">04</strong></span>
-        <span class="pill"><i class="fa-solid fa-cloud"></i> AWS · EC2 · VPC</span>
-        <span class="pill"><i class="fa-solid fa-shield-halved"></i> NIST CSF + CIA</span>
-        <span class="pill"><i class="fa-regular fa-calendar"></i> <span id="projectPeriod">Proyecto académico 2026</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="metricsTitle">
-    <div class="section-head"><div><div class="section-kicker">At a glance</div><h2 id="metricsTitle">Resumen del proyecto</h2><p class="section-desc">Indicadores generales de implementación y verificación.</p></div><span class="tag"><i class="fa-solid fa-rotate"></i> Datos editables por JSON</span></div>
-    <div class="cards">
-      <article class="stat-card"><div class="stat-top"><span>Pruebas completadas</span><span class="stat-icon"><i class="fa-solid fa-vial-circle-check"></i></span></div><div class="stat-value" id="metricTests">0/8</div><div class="stat-note good" id="metricTestsNote">Actualizado desde el estado P1–P8</div></article>
-      <article class="stat-card"><div class="stat-top"><span>Evidencias documentadas</span><span class="stat-icon"><i class="fa-regular fa-images"></i></span></div><div class="stat-value" id="metricEvidence">18</div><div class="stat-note">Archivos referenciados en el repositorio</div></article>
-      <article class="stat-card"><div class="stat-top"><span>Capas de control</span><span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span></div><div class="stat-value">03</div><div class="stat-note">Red · Sistema operativo · Acceso</div></article>
-      <article class="stat-card"><div class="stat-top"><span>Marco de referencia</span><span class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></span></div><div class="stat-value">NIST</div><div class="stat-note">Confidencialidad · Integridad · Disponibilidad</div></article>
-    </div>
-  </section>
-
-  <div class="grid-2 section">
-    <section class="panel" id="problema">
-      <div class="panel-title"><div><h3><i class="fa-solid fa-magnifying-glass-chart" style="color:var(--cyan);margin-right:8px"></i>Análisis del Problema</h3><p>Contexto, riesgo y objetivo de seguridad</p></div><span class="tag">01 / Análisis</span></div>
-      <p class="problem-copy">El <strong>Centro Médico ValleSalud</strong> requiere una infraestructura tecnológica que permita operar servicios web y una base de datos con una separación de red adecuada. Una configuración sin segmentación, controles de acceso robustos, trazabilidad o protección de datos podría exponer información sensible y comprometer la continuidad operacional.</p>
-      <p class="problem-copy" style="margin-top:12px">El proyecto aborda estos riesgos mediante una arquitectura en AWS con redes públicas y privadas, reglas de seguridad de mínimo privilegio, administración controlada, endurecimiento del sistema operativo y mecanismos de respaldo y recuperación.</p>
-      <div class="insight"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Riesgo prioritario</strong><span>Acceso no autorizado a la base de datos, exposición de servicios administrativos y pérdida de disponibilidad por fallas o configuraciones inseguras.</span></div></div>
-    </section>
-    <section class="panel" id="requerimientos">
-      <div class="panel-title"><div><h3><i class="fa-solid fa-list-check" style="color:var(--cyan);margin-right:8px"></i>Requerimientos</h3><p>Objetivos técnicos de la solución</p></div><span class="tag">02 / Alcance</span></div>
-      <div class="requirement-list">
-        <div class="req"><div class="req-icon"><i class="fa-solid fa-network-wired"></i></div><div><strong>Segmentación de red</strong><span>VPC, subredes y rutas que separen los componentes expuestos de los recursos internos.</span></div></div>
-        <div class="req"><div class="req-icon"><i class="fa-solid fa-filter-circle-dollar"></i></div><div><strong>Acceso de mínimo privilegio</strong><span>Security Groups restrictivos y administración de base de datos a través de un bastion autorizado.</span></div></div>
-        <div class="req"><div class="req-icon"><i class="fa-solid fa-user-shield"></i></div><div><strong>Endurecimiento del servidor</strong><span>Usuarios y grupos definidos, sudoers controlado, MFA para SSH y firewall UFW.</span></div></div>
-        <div class="req"><div class="req-icon"><i class="fa-solid fa-database"></i></div><div><strong>Protección y recuperación</strong><span>Cifrado LUKS, snapshots y validación documentada del proceso de restauración.</span></div></div>
-      </div>
-    </section>
-  </div>
-
-  <section class="section" id="controles">
-    <div class="section-head"><div><div class="section-kicker">Security framework</div><h2>Controles NIST / CIA</h2><p class="section-desc">Relación entre las medidas implementadas y los objetivos de seguridad. Ajusta las referencias según la matriz final del informe.</p></div></div>
-    <div class="control-grid">
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-user-lock control-icon"></i><span class="tag">PR.AA</span></div><h3>Identidad y control de acceso</h3><p>Usuarios/grupos definidos, privilegios administrativos acotados y MFA para fortalecer el acceso remoto SSH.</p><div class="control-foot"><span class="mini-label">CIA · Confidencialidad</span><strong>Acceso restringido</strong></div></article>
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-diagram-project control-icon"></i><span class="tag">PR.IR</span></div><h3>Arquitectura y segmentación</h3><p>VPC, subred privada aislada, rutas y Security Groups para limitar exposición y movimiento entre componentes.</p><div class="control-foot"><span class="mini-label">CIA · C / D</span><strong>Superficie reducida</strong></div></article>
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-lock control-icon"></i><span class="tag">PR.DS</span></div><h3>Protección de datos</h3><p>Cifrado de almacenamiento mediante LUKS y controles de acceso para proteger la información persistente.</p><div class="control-foot"><span class="mini-label">CIA · Confidencialidad</span><strong>Datos protegidos</strong></div></article>
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-clipboard-check control-icon"></i><span class="tag">DE.CM</span></div><h3>Verificación y monitoreo</h3><p>Pruebas técnicas documentadas y revisión de reglas para comprobar que los controles respondan como se espera.</p><div class="control-foot"><span class="mini-label">CIA · Integridad</span><strong>Validación técnica</strong></div></article>
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-box-archive control-icon"></i><span class="tag">RC.RP</span></div><h3>Respaldo y recuperación</h3><p>Snapshots EBS y prueba de restauración como apoyo a la recuperación frente a fallas o pérdida de datos.</p><div class="control-foot"><span class="mini-label">CIA · Disponibilidad</span><strong>Recuperación prevista</strong></div></article>
-      <article class="control-card"><div class="control-head"><i class="fa-solid fa-fire-flame-curved control-icon"></i><span class="tag">PR.PS</span></div><h3>Seguridad de plataforma</h3><p>Firewall local UFW, configuración segura del host y reducción de servicios y puertos innecesarios.</p><div class="control-foot"><span class="mini-label">CIA · C / I</span><strong>Host reforzado</strong></div></article>
-    </div>
-  </section>
-
-  <section class="section" id="pruebas">
-    <div class="section-head"><div><div class="section-kicker">Validation matrix</div><h2>Pruebas técnicas P1–P8</h2><p class="section-desc">Marca cada prueba según el resultado real obtenido. El progreso se actualiza automáticamente.</p></div><span class="tag" id="testProgressTag">0 de 8 completadas</span></div>
-    <div class="panel">
-      <div class="test-summary"><strong id="testProgressText">Progreso de validación: 0%</strong><div class="progress"><span id="testProgressBar"></span></div><span class="status neutral" id="testProgressStatus">En revisión</span></div>
-      <div class="table-wrap"><table id="testsTable"><thead><tr><th style="width:75px">Prueba</th><th>Objetivo / validación</th><th>Evidencia asociada</th><th>Estado</th></tr></thead><tbody>
-        <tr data-test="P1"><td><strong>P1</strong></td><td>Verificar topología VPC, subredes y componentes desplegados.</td><td>01 · 04</td><td><select class="test-status-select" aria-label="Estado P1" data-status="P1"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P2"><td><strong>P2</strong></td><td>Validar las reglas de Security Groups del servidor web y la base de datos.</td><td>02 · 03 · 09</td><td><select class="test-status-select" aria-label="Estado P2" data-status="P2"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P3"><td><strong>P3</strong></td><td>Comprobar conectividad administrativa a través del bastion autorizado.</td><td>05 · 06 · 07</td><td><select class="test-status-select" aria-label="Estado P3" data-status="P3"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P4"><td><strong>P4</strong></td><td>Confirmar aislamiento de la ruta privada y ausencia de salida no requerida.</td><td>08 · 09</td><td><select class="test-status-select" aria-label="Estado P4" data-status="P4"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P5"><td><strong>P5</strong></td><td>Revisar usuarios, grupos, permisos administrativos y configuración sudoers.</td><td>10</td><td><select class="test-status-select" aria-label="Estado P5" data-status="P5"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P6"><td><strong>P6</strong></td><td>Validar MFA para SSH y reglas del firewall local UFW.</td><td>11 · 12 · 14</td><td><select class="test-status-select" aria-label="Estado P6" data-status="P6"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P7"><td><strong>P7</strong></td><td>Comprobar cifrado de almacenamiento mediante LUKS.</td><td>13</td><td><select class="test-status-select" aria-label="Estado P7" data-status="P7"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-        <tr data-test="P8"><td><strong>P8</strong></td><td>Verificar snapshot EBS y resultado de la prueba de restauración.</td><td>15 · 16</td><td><select class="test-status-select" aria-label="Estado P8" data-status="P8"><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="fallida">Fallida</option></select></td></tr>
-      </tbody></table></div>
-      <p class="notes"><i class="fa-solid fa-circle-check"></i> Matriz de validación completada. Todas las pruebas técnicas del laboratorio fueron ejecutadas y verificadas con éxito.</p>
-    </div>
-  </section>
-
-  <section class="section" id="evidencias">
-    <div class="section-head"><div><div class="section-kicker">Proof of implementation</div><h2>Galería de evidencias</h2><p class="section-desc">Capturas técnicas del despliegue. Selecciona una imagen para ampliarla.</p></div><span class="tag"><i class="fa-regular fa-images"></i> 18 evidencias</span></div>
-    <div class="evidence-toolbar no-pdf" style="margin-bottom:15px"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="evidenceSearch" type="search" placeholder="Buscar evidencia..." aria-label="Buscar evidencia"></div><span class="section-desc" id="evidenceCount">Mostrando 18 evidencias</span></div>
-    <div class="evidence-grid" id="evidenceGrid">
-      <article class="evidence-card" data-title="01 Topología VPC-4 mapa vpc red"><div class="evidence-image" data-full="evidencias-ti3062-4/01-mapa-vpc-4.png"><img loading="lazy" src="evidencias-ti3062-4/01-mapa-vpc-4.png" alt="01. Topología VPC-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-diagram-project"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>01. Topología VPC-4</h3><p>01-mapa-vpc-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/01-mapa-vpc-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Red</span></div></div></article>
-      <article class="evidence-card" data-title="02 security group web servidor web"><div class="evidence-image" data-full="evidencias-ti3062-4/02-sg-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/02-sg-web-4.png" alt="02. Security Group Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-shield-halved"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>02. Security Group Web-4</h3><p>02-sg-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/02-sg-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Acceso</span></div></div></article>
-      <article class="evidence-card" data-title="03 security group base de datos bd"><div class="evidence-image" data-full="evidencias-ti3062-4/03-sg-bd-4.png"><img loading="lazy" src="evidencias-ti3062-4/03-sg-bd-4.png" alt="03. Security Group BD-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-database"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>03. Security Group BD-4</h3><p>03-sg-bd-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/03-sg-bd-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Acceso</span></div></div></article>
-      <article class="evidence-card" data-title="04 instancias ec2 despliegue"><div class="evidence-image" data-full="evidencias-ti3062-4/04-instancias-ec2-4.png"><img loading="lazy" src="evidencias-ti3062-4/04-instancias-ec2-4.png" alt="04. Instancias EC2-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-brands fa-aws"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>04. Instancias EC2-4</h3><p>04-instancias-ec2-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/04-instancias-ec2-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Cómputo</span></div></div></article>
-      <article class="evidence-card" data-title="05 terminal web linux"><div class="evidence-image" data-full="evidencias-ti3062-4/05-terminal-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/05-terminal-web-4.png" alt="05. Terminal Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-terminal"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>05. Terminal Web-4</h3><p>05-terminal-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/05-terminal-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / Web</span></div></div></article>
-      <article class="evidence-card" data-title="06 terminal base de datos bd"><div class="evidence-image" data-full="evidencias-ti3062-4/06-terminal-bd-4.png"><img loading="lazy" src="evidencias-ti3062-4/06-terminal-bd-4.png" alt="06. Terminal BD-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-terminal"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>06. Terminal BD-4</h3><p>06-terminal-bd-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/06-terminal-bd-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / BD</span></div></div></article>
-      <article class="evidence-card" data-title="07 acceso bastion bd administración"><div class="evidence-image" data-full="evidencias-ti3062-4/07-acceso-bastion-bd-4.png"><img loading="lazy" src="evidencias-ti3062-4/07-acceso-bastion-bd-4.png" alt="07. Acceso Bastion a BD-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-route"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>07. Acceso Bastion a BD-4</h3><p>07-acceso-bastion-bd-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/07-acceso-bastion-bd-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Acceso / BD</span></div></div></article>
-      <article class="evidence-card" data-title="08 tabla de rutas privada aislada"><div class="evidence-image" data-full="evidencias-ti3062-4/08-rt-privada-aislada.png"><img loading="lazy" src="evidencias-ti3062-4/08-rt-privada-aislada.png" alt="08. Tabla de rutas privada aislada" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-arrows-left-right-to-line"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>08. Tabla de rutas privada aislada</h3><p>08-rt-privada-aislada.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/08-rt-privada-aislada.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Rutas</span></div></div></article>
-      <article class="evidence-card" data-title="09 sg bd sin salida egress"><div class="evidence-image" data-full="evidencias-ti3062-4/09-sg-bd-4-sin-salida.png"><img loading="lazy" src="evidencias-ti3062-4/09-sg-bd-4-sin-salida.png" alt="09. Security Group BD-4 sin salida" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-ban"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>09. Security Group BD-4 sin salida</h3><p>09-sg-bd-4-sin-salida.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/09-sg-bd-4-sin-salida.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Egress</span></div></div></article>
-      <article class="evidence-card" data-title="10 usuarios grupos sudoers permisos"><div class="evidence-image" data-full="evidencias-ti3062-4/10-usuarios-grupos-sudoers-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/10-usuarios-grupos-sudoers-web-4.png" alt="10. Usuarios, grupos y sudoers Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-users-gear"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>10. Usuarios, grupos y sudoers Web-4</h3><p>10-usuarios-grupos-sudoers-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/10-usuarios-grupos-sudoers-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / IAM</span></div></div></article>
-      <article class="evidence-card" data-title="11 mfa ssh web autenticación multifactor"><div class="evidence-image" data-full="evidencias-ti3062-4/11-mfa-ssh-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/11-mfa-ssh-web-4.png" alt="11. MFA para SSH Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-mobile-screen-button"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>11. MFA para SSH Web-4</h3><p>11-mfa-ssh-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/11-mfa-ssh-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / MFA</span></div></div></article>
-      <article class="evidence-card" data-title="12 ufw firewall web"><div class="evidence-image" data-full="evidencias-ti3062-4/12-ufw-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/12-ufw-web-4.png" alt="12. Firewall UFW Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-fire-wall"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>12. Firewall UFW Web-4</h3><p>12-ufw-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/12-ufw-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / Firewall</span></div></div></article>
-      <article class="evidence-card" data-title="13 luks cifrado almacenamiento"><div class="evidence-image" data-full="evidencias-ti3062-4/13-luks-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/13-luks-web-4.png" alt="13. Cifrado LUKS Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-lock"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>13. Cifrado LUKS Web-4</h3><p>13-luks-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/13-luks-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / Cifrado</span></div></div></article>
-      <article class="evidence-card" data-title="14 mfa ssh web verificación"><div class="evidence-image" data-full="evidencias-ti3062-4/14-mfa-ssh-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/14-mfa-ssh-web-4.png" alt="14. Verificación MFA SSH Web-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-shield"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>14. Verificación MFA SSH Web-4</h3><p>14-mfa-ssh-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/14-mfa-ssh-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Linux / MFA</span></div></div></article>
-      <article class="evidence-card" data-title="15 prueba restauración recuperación"><div class="evidence-image" data-full="evidencias-ti3062-4/15-prueba-restauracion-4.png"><img loading="lazy" src="evidencias-ti3062-4/15-prueba-restauracion-4.png" alt="15. Prueba de restauración-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-clock-rotate-left"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>15. Prueba de restauración-4</h3><p>15-prueba-restauracion-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/15-prueba-restauracion-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>Recuperación</span></div></div></article>
-      <article class="evidence-card" data-title="16 snapshot ebs respaldo"><div class="evidence-image" data-full="evidencias-ti3062-4/16-snapshot-ebs-4.png"><img loading="lazy" src="evidencias-ti3062-4/16-snapshot-ebs-4.png" alt="16. Snapshot EBS-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-box-archive"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>16. Snapshot EBS-4</h3><p>16-snapshot-ebs-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/16-snapshot-ebs-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Backup</span></div></div></article>
-      <article class="evidence-card" data-title="17 configuracion bd 4 base de datos"><div class="evidence-image" data-full="evidencias-ti3062-4/17-configuracion-bd-4.png"><img loading="lazy" src="evidencias-ti3062-4/17-configuracion-bd-4.png" alt="17. Configuración BD-4" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-database"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>17. Configuración BD-4</h3><p>17-configuracion-bd-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/17-configuracion-bd-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / BD</span></div></div></article>
-      <article class="evidence-card" data-title="18 app web 4 pagina vallesalud"><div class="evidence-image" data-full="evidencias-ti3062-4/18-app-web-4.png"><img loading="lazy" src="evidencias-ti3062-4/18-app-web-4.png" alt="18. App Web ValleSalud" onerror="this.style.display='none'"><div class="image-fallback"><i class="fa-solid fa-window-maximize"></i><span>Vista previa no disponible</span></div></div><div class="evidence-info"><h3>18. App Web ValleSalud</h3><p>18-app-web-4.png</p><div class="evidence-actions"><a href="evidencias-ti3062-4/18-app-web-4.png" target="_blank" rel="noopener">Ampliar evidencia ↗</a><span>AWS / Web</span></div></div></article>
-    </div>
-  </section>
-
-  <section class="section" id="datos">
-    <div class="section-head"><div><div class="section-kicker">Project metadata</div><h2>Datos del proyecto</h2><p class="section-desc">Información básica incluida al exportar e importar el archivo JSON.</p></div></div>
-    <div class="panel">
-      <div class="grid-2">
-        <div class="requirement-list">
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><strong>Asignatura</strong><span id="courseValue">TI3062 — Gestión de Seguridad de la Información</span></div></div>
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-hospital"></i></div><div><strong>Proyecto</strong><span id="projectValue">Centro Médico ValleSalud</span></div></div>
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-list-ol"></i></div><div><strong>Número de lista</strong><span id="listValue">4</span></div></div>
+<div class="main-wrapper">
+    <header class="topbar no-print">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-light btn-icon" id="menuToggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h2 class="topbar-title" id="headerTitle">Dashboard</h2>
+                <div class="topbar-subtitle">Sistema de gestión de proyectos académicos</div>
+            </div>
         </div>
-        <div class="requirement-list">
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-user"></i></div><div><strong>Alumno / responsable</strong><span id="studentValue">Por completar</span></div></div>
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-calendar-check"></i></div><div><strong>Estado general</strong><span id="projectStatusValue">En validación técnica</span></div></div>
-          <div class="req"><div class="req-icon"><i class="fa-solid fa-file-code"></i></div><div><strong>Archivo de intercambio</strong><span>proyecto-4.json</span></div></div>
+        <div class="header-actions">
+            <button class="btn btn-light" id="importBtn"><i class="fa-solid fa-file-import me-md-1"></i><span class="button-text">Importar JSON</span></button>
+            <button class="btn btn-light" id="exportBtn"><i class="fa-solid fa-download me-md-1"></i><span class="button-text">Exportar JSON</span></button>
+            <button class="btn btn-primary" id="pdfBtn"><i class="fa-solid fa-file-pdf me-md-1"></i><span class="button-text">Descargar PDF</span></button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <footer class="footer"><span><strong>ValleSalud Security Workspace</strong> · TI3062 · Lista 4</span><span>Dashboard técnico académico · <span id="footerYear">2026</span></span></footer>
-</main>
+    <main class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page-section active" id="section-dashboard">
+            <div class="page-heading">
+                <h2>Panel de control</h2>
+                <p>Bienvenido. Administra tu proyecto académico desde un solo lugar.</p>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card mb-0">
+                        <div class="stat-icon" style="background:#eff6ff;color:#2563eb"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div><div class="stat-label">Controles NIST</div><div class="stat-number" id="statNist">0</div><div class="stat-note">Controles registrados</div></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card mb-0">
+                        <div class="stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="fa-solid fa-images"></i></div>
+                        <div><div class="stat-label">Evidencias</div><div class="stat-number" id="statEvidence">0</div><div class="stat-note">Imágenes almacenadas</div></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card mb-0">
+                        <div class="stat-icon" style="background:#fff7ed;color:#ea580c"><i class="fa-solid fa-list-check"></i></div>
+                        <div><div class="stat-label">Pruebas aprobadas</div><div class="stat-number" id="statApproved">0/8</div><div class="stat-note">Pruebas técnicas P1–P8</div></div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card mb-0">
+                        <div class="stat-icon" style="background:#f5f3ff;color:#7c3aed"><i class="fa-solid fa-chart-line"></i></div>
+                        <div><div class="stat-label">Avance de pruebas</div><div class="stat-number" id="statProgress">0%</div><div class="stat-note">Aprobadas o fallidas</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div><h3 class="section-title">Resumen del proyecto</h3><div class="section-description">Información principal del trabajo académico.</div></div>
+                    <button class="btn btn-primary" data-go="proyecto"><i class="fa-solid fa-pen me-1"></i> Editar proyecto</button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6"><div class="mini-label mb-2">Nombre del alumno</div><div class="fw-bold" id="dashAlumno">Sin configurar</div></div>
+                        <div class="col-md-6"><div class="mini-label mb-2">Nombre del proyecto</div><div class="fw-bold" id="dashProyecto">Sin configurar</div></div>
+                        <div class="col-md-6"><div class="mini-label mb-2">Asignatura</div><div id="dashAsignatura">Sin configurar</div></div>
+                        <div class="col-md-6"><div class="mini-label mb-2">Número de lista</div><div id="dashLista">Sin configurar</div></div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2"><span class="fw-bold">Progreso de pruebas</span><span id="dashProgressText">0 de 8 completadas</span></div>
+                    <div class="progress"><div class="progress-bar" id="dashProgressBar" style="width:0%"></div></div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card h-100 mb-0">
+                        <div class="card-header"><h3 class="section-title"><i class="fa-solid fa-shield text-primary me-2"></i>Matriz NIST CSF 2.0</h3></div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3"><span class="text-muted-custom">Controles registrados</span><strong id="dashNistCount">0</strong></div>
+                            <button class="btn btn-light w-100" data-go="nist">Administrar controles <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100 mb-0">
+                        <div class="card-header"><h3 class="section-title"><i class="fa-solid fa-images text-primary me-2"></i>Evidencias técnicas</h3></div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3"><span class="text-muted-custom">Imágenes guardadas</span><strong id="dashEvidenceCount">0</strong></div>
+                            <button class="btn btn-light w-100" data-go="evidencias">Ver galería <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTO -->
+        <section class="page-section" id="section-proyecto">
+            <div class="page-heading"><h2>Datos del Proyecto</h2><p>Ingresa los datos generales que identificarán tu trabajo académico.</p></div>
+            <div class="card">
+                <div class="card-header"><h3 class="section-title">Información general</h3><div class="section-description">Estos datos se utilizarán en el dashboard y en el informe PDF.</div></div>
+                <div class="card-body">
+                    <form id="projectForm">
+                        <div class="row g-4">
+                            <div class="col-md-6"><label class="form-label" for="alumno">Nombre del Alumno</label><input class="form-control" id="alumno" name="alumno" placeholder="Ej. Juan Pérez" maxlength="180"></div>
+                            <div class="col-md-6"><label class="form-label" for="nombreProyecto">Nombre del Proyecto</label><input class="form-control" id="nombreProyecto" name="nombreProyecto" placeholder="Ej. Sistema de gestión segura" maxlength="250"></div>
+                            <div class="col-md-6"><label class="form-label" for="asignatura">Asignatura</label><input class="form-control" id="asignatura" name="asignatura" placeholder="Ej. Gestión de Seguridad de la Información" maxlength="180"></div>
+                            <div class="col-md-6"><label class="form-label" for="numeroLista">Número de Lista</label><input class="form-control" id="numeroLista" name="numeroLista" placeholder="Ej. 4" maxlength="30"></div>
+                        </div>
+                        <div class="d-flex justify-content-end mt-4"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Guardar Datos</button></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMA -->
+        <section class="page-section" id="section-problema">
+            <div class="page-heading"><h2>Análisis del Problema</h2><p>Documenta el contexto, los riesgos y la justificación de las medidas de seguridad.</p></div>
+            <div class="card">
+                <div class="card-header"><h3 class="section-title">Contexto y evaluación de riesgos</h3><div class="section-description">Utiliza este espacio para describir la situación actual del sistema evaluado.</div></div>
+                <div class="card-body">
+                    <form id="problemForm">
+                        <div class="mb-4"><label class="form-label" for="contexto">Contexto del problema</label><textarea class="form-control" id="contexto" rows="7" maxlength="20000" placeholder="Describe el sistema, sus usuarios, los activos de información y la situación actual..."></textarea></div>
+                        <div class="mb-4"><label class="form-label" for="riesgos">Riesgos identificados</label><textarea class="form-control" id="riesgos" rows="6" maxlength="20000" placeholder="Describe las vulnerabilidades, amenazas, impactos potenciales y medidas de mitigación..."></textarea></div>
+                        <div class="d-flex justify-content-end"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i>Guardar Análisis</button></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIST -->
+        <section class="page-section" id="section-nist">
+            <div class="page-heading"><h2>Matriz NIST CSF 2.0</h2><p>Administra las subcategorías del marco de ciberseguridad y documenta los controles seleccionados.</p></div>
+            <div class="row g-3 mb-3" id="nistFunctionCards"></div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div><h3 class="section-title">Catálogo de controles</h3><div class="section-description">El catálogo se inicializa con las subcategorías oficiales incluidas en esta aplicación. Puedes añadir, editar y eliminar registros.</div></div>
+                        <button class="btn btn-primary" id="addNistBtn"><i class="fa-solid fa-plus me-1"></i> Añadir Control</button>
+                    </div>
+                    <div class="row g-2 mt-3">
+                        <div class="col-md-7"><div class="input-group"><span class="input-group-text bg-white"><i class="fa-solid fa-search text-muted"></i></span><input id="nistSearch" class="form-control" placeholder="Buscar por ID, nombre o descripción..."></div></div>
+                        <div class="col-md-5"><select id="nistFunctionFilter" class="form-select"><option value="">Todas las funciones</option><option value="GV">GV — Govern</option><option value="ID">ID — Identify</option><option value="PR">PR — Protect</option><option value="DE">DE — Detect</option><option value="RS">RS — Respond</option><option value="RC">RC — Recover</option></select></div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead><tr><th style="width:110px">ID</th><th style="width:25%">Nombre</th><th>Descripción</th><th style="width:90px">Acciones</th></tr></thead>
+                        <tbody id="nistTable"></tbody>
+                    </table>
+                </div>
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <span class="text-muted-custom" id="nistCountLabel">0 controles</span>
+                    <span class="text-muted-custom" style="font-size:11px">Los cambios se guardan automáticamente.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CIA -->
+        <section class="page-section" id="section-cia">
+            <div class="page-heading"><h2>Análisis CIA</h2><p>Documenta cómo se protegen la confidencialidad, integridad y disponibilidad de la información.</p></div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4"><div class="card stat-card"><div class="stat-icon" style="background:#eff6ff;color:#2563eb"><i class="fa-solid fa-user-lock"></i></div><div><div class="stat-label">Confidencialidad</div><div class="fw-bold">Acceso autorizado</div></div></div></div>
+                <div class="col-md-4"><div class="card stat-card"><div class="stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="fa-solid fa-file-shield"></i></div><div><div class="stat-label">Integridad</div><div class="fw-bold">Datos confiables</div></div></div></div>
+                <div class="col-md-4"><div class="card stat-card"><div class="stat-icon" style="background:#fff7ed;color:#ea580c"><i class="fa-solid fa-server"></i></div><div><div class="stat-label">Disponibilidad</div><div class="fw-bold">Acceso oportuno</div></div></div></div>
+            </div>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"><div><h3 class="section-title">Matriz de seguridad CIA</h3><div class="section-description">Edita las evaluaciones precargadas o incorpora nuevas filas.</div></div><button class="btn btn-primary" id="addCiaBtn"><i class="fa-solid fa-plus me-1"></i> Añadir análisis</button></div>
+                <div class="table-responsive"><table class="table"><thead><tr><th>Dimensión</th><th>Descripción</th><th>Riesgo o impacto</th><th>Medida de protección</th><th style="width:90px">Acciones</th></tr></thead><tbody id="ciaTable"></tbody></table></div>
+                <div class="card-body"><span class="text-muted-custom" id="ciaCountLabel">0 registros</span></div>
+            </div>
+        </section>
+
+        <!-- EVIDENCIAS -->
+        <section class="page-section" id="section-evidencias">
+            <div class="page-heading"><h2>Galería de Evidencias</h2><p>Organiza las capturas de pantalla y fotografías que respaldan tus pruebas técnicas.</p></div>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div><h3 class="section-title">Evidencias del proyecto</h3><div class="section-description">Las imágenes se guardan en IndexedDB, separadas de los datos de texto.</div></div>
+                    <button class="btn btn-primary" id="addEvidenceBtn"><i class="fa-solid fa-cloud-arrow-up me-1"></i> Subir Nueva Evidencia</button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-8"><input id="evidenceSearch" class="form-control" placeholder="Buscar evidencia por título o descripción..."></div>
+                        <div class="col-md-4"><select id="evidenceFilter" class="form-select"><option value="">Todas las pruebas</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option><option>P7</option><option>P8</option></select></div>
+                    </div>
+                    <div id="evidenceGrid" class="evidence-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRUEBAS -->
+        <section class="page-section" id="section-pruebas">
+            <div class="page-heading"><h2>Pruebas Técnicas P1–P8</h2><p>Controla el estado de las verificaciones y relaciona las evidencias con cada prueba.</p></div>
+            <div class="card">
+                <div class="card-header"><h3 class="section-title">Plan de pruebas</h3><div class="section-description">Selecciona el estado correspondiente a cada verificación.</div></div>
+                <div id="testsList"></div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2"><span class="fw-bold">Avance general</span><strong id="testsProgressText">0%</strong></div>
+                    <div class="progress"><div class="progress-bar" id="testsProgressBar" style="width:0%"></div></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de evidencia">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-  <div class="lightbox-inner"><img id="lightboxImg" src="" alt=""><div class="lightbox-caption"><strong id="lightboxTitle"></strong><a id="lightboxOpen" class="btn small" href="#" target="_blank" rel="noopener">Abrir original <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+<!-- MODAL NIST -->
+<div class="modal fade" id="nistModal" tabindex="-1" aria-labelledby="nistModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form id="nistForm">
+                <div class="modal-header"><div><h2 class="modal-title" id="nistModalTitle">Añadir control</h2><div class="section-description">Completa los datos del control.</div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                <div class="modal-body">
+                    <input type="hidden" id="nistOriginalId">
+                    <div class="row g-3">
+                        <div class="col-md-4"><label class="form-label" for="nistId">ID del control</label><input class="form-control" id="nistId" maxlength="60" required placeholder="Ej. GV.OC-01"></div>
+                        <div class="col-md-8"><label class="form-label" for="nistName">Nombre</label><input class="form-control" id="nistName" maxlength="250" required placeholder="Nombre del control"></div>
+                        <div class="col-12"><label class="form-label" for="nistDescription">Descripción</label><textarea class="form-control" id="nistDescription" maxlength="10000" rows="5" required placeholder="Describe el propósito y alcance del control..."></textarea></div>
+                    </div>
+                    <div class="form-text mt-3">Puedes registrar controles personalizados. Los registros personalizados no se validan automáticamente contra el catálogo oficial.</div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i> Guardar control</button></div>
+            </form>
+        </div>
+    </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- MODAL CIA -->
+<div class="modal fade" id="ciaModal" tabindex="-1" aria-labelledby="ciaModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="ciaForm">
+                <div class="modal-header"><h2 class="modal-title" id="ciaModalTitle">Añadir análisis CIA</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                <div class="modal-body">
+                    <input type="hidden" id="ciaOriginalId">
+                    <div class="mb-3"><label class="form-label" for="ciaDimension">Dimensión</label><select class="form-select" id="ciaDimension" required><option value="Confidencialidad">Confidencialidad</option><option value="Integridad">Integridad</option><option value="Disponibilidad">Disponibilidad</option><option value="Personalizado">Personalizado</option></select></div>
+                    <div class="mb-3" id="ciaCustomWrap" hidden><label class="form-label" for="ciaCustom">Nombre personalizado</label><input class="form-control" id="ciaCustom" maxlength="180"></div>
+                    <div class="mb-3"><label class="form-label" for="ciaDescription">Descripción</label><textarea class="form-control" id="ciaDescription" rows="3" maxlength="5000" required></textarea></div>
+                    <div class="mb-3"><label class="form-label" for="ciaRisk">Riesgo o impacto</label><textarea class="form-control" id="ciaRisk" rows="3" maxlength="5000"></textarea></div>
+                    <div><label class="form-label" for="ciaMeasure">Medida de protección</label><textarea class="form-control" id="ciaMeasure" rows="3" maxlength="5000"></textarea></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar análisis</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EVIDENCIA -->
+<div class="modal fade" id="evidenceModal" tabindex="-1" aria-labelledby="evidenceModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="evidenceForm">
+                <div class="modal-header"><div><h2 class="modal-title" id="evidenceModalTitle">Subir nueva evidencia</h2><div class="section-description">Selecciona una imagen y completa la información.</div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label" for="evidenceFile">Imagen de evidencia</label><input class="form-control" id="evidenceFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" required><div class="form-text">Formatos admitidos: JPG, PNG, WEBP, GIF y AVIF. Máximo recomendado: 15 MB por imagen.</div></div>
+                    <div id="evidencePreviewWrap" class="mb-3" hidden><img id="evidencePreview" alt="Vista previa" style="max-width:100%;max-height:230px;border-radius:8px;object-fit:contain"></div>
+                    <div class="mb-3"><label class="form-label" for="evidenceTitle">Título de la evidencia</label><input class="form-control" id="evidenceTitle" maxlength="250" required placeholder="Ej. Captura de configuración de seguridad"></div>
+                    <div class="mb-3"><label class="form-label" for="evidenceDescription">Descripción</label><textarea class="form-control" id="evidenceDescription" rows="3" maxlength="5000" placeholder="Describe lo que demuestra esta imagen..."></textarea></div>
+                    <div><label class="form-label" for="evidenceTest">Prueba técnica asociada</label><select class="form-select" id="evidenceTest" required><option value="P1">P1 — Configuración y acceso</option><option value="P2">P2 — Autenticación y permisos</option><option value="P3">P3 — Protección de datos</option><option value="P4">P4 — Integridad de la información</option><option value="P5">P5 — Disponibilidad y continuidad</option><option value="P6">P6 — Registro y auditoría</option><option value="P7">P7 — Detección y respuesta</option><option value="P8">P8 — Recuperación y validación</option></select></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary" id="saveEvidenceBtn"><i class="fa-solid fa-cloud-arrow-up me-1"></i> Guardar evidencia</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-label="Vista ampliada de evidencia">
+    <div class="modal-dialog modal-dialog-centered lightbox-dialog">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-secondary"><h2 class="modal-title fs-6" id="lightboxTitle">Evidencia</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body text-center"><img id="lightboxImage" class="lightbox-image" alt="Evidencia ampliada"><p id="lightboxDescription" class="mt-3 text-white-50"></p></div>
+        </div>
+    </div>
+</div>
+
+<!-- CONFIRMAR ELIMINACIÓN -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-6" id="confirmTitle">Confirmar eliminación</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body"><p id="confirmMessage" class="mb-0">¿Deseas eliminar este registro?</p></div>
+            <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal" type="button">Cancelar</button><button class="btn btn-danger" id="confirmDeleteBtn" type="button">Eliminar</button></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Documento de exportación: no muestra el sidebar ni los controles de edición -->
+<div class="pdf-document" id="pdfContainer" aria-hidden="true">
+    <div id="pdfRoot"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
 
 <script>
-(() => {
-  "use strict";
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const toast = (message) => {
-    const el = $("#toast"); el.textContent = message; el.classList.add("show");
-    clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 3200);
-  };
-  const defaultProject = {
-    alumno: "Por completar",
-    lista: 4,
-    proyecto: "Centro Médico ValleSalud",
-    asignatura: "TI3062 — Gestión de Seguridad de la Información",
-    periodo: "Proyecto académico 2026",
-    descripcion: "Diseño e implementación de una arquitectura cloud segmentada y reforzada para proteger los activos tecnológicos y la información sensible de un entorno de atención médica.",
-    estado: "En validación técnica",
-    pruebas: {
-      P1: "pendiente", P2: "pendiente", P3: "pendiente", P4: "pendiente",
-      P5: "pendiente", P6: "pendiente", P7: "pendiente", P8: "pendiente"
+"use strict";
+
+/*
+ * SecureProject
+ * Texto y configuración: localStorage.
+ * Fotografías: IndexedDB.
+ *
+ * El catálogo se incluye como datos iniciales de la aplicación.
+ * Los textos de los controles son resúmenes en español de sus objetivos.
+ * Para uso de cumplimiento formal, verificar cada texto contra la publicación
+ * oficial NIST CSWP 29 y sus subcategorías.
+ */
+
+const STORAGE_KEY = "secureproject_data_v1";
+const DB_NAME = "SecureProjectEvidenceDB";
+const DB_VERSION = 1;
+const STORE_NAME = "evidences";
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+const MAX_IMPORT_BYTES = 30 * 1024 * 1024;
+
+const TEST_DEFINITIONS = [
+    { id:"P1", title:"Configuración y control de acceso", description:"Verificar la configuración de seguridad y los mecanismos de acceso." },
+    { id:"P2", title:"Autenticación y permisos", description:"Comprobar la autenticación y la asignación de privilegios." },
+    { id:"P3", title:"Protección de datos", description:"Evaluar las medidas de protección de la información." },
+    { id:"P4", title:"Integridad de la información", description:"Verificar que los datos no se modifiquen sin autorización." },
+    { id:"P5", title:"Disponibilidad y continuidad", description:"Evaluar la disponibilidad y los mecanismos de continuidad." },
+    { id:"P6", title:"Registro y auditoría", description:"Comprobar el registro de eventos y la trazabilidad." },
+    { id:"P7", title:"Detección y respuesta", description:"Verificar la identificación y gestión de incidentes." },
+    { id:"P8", title:"Recuperación y validación", description:"Comprobar los procedimientos de recuperación y la validación final." }
+];
+
+const FUNCTION_NAMES = {
+    GV:"Govern",
+    ID:"Identify",
+    PR:"Protect",
+    DE:"Detect",
+    RS:"Respond",
+    RC:"Recover"
+};
+
+/*
+ * Los ID y nombres son las referencias principales del catálogo.
+ * Las descripciones son explicaciones breves, no sustituyen el texto normativo.
+ */
+const NIST_CATALOG = [
+["GV.OC-01","Contexto organizacional","Se comprenden las circunstancias, misión y objetivos que condicionan la gestión del riesgo de ciberseguridad."],
+["GV.OC-02","Partes interesadas","Se identifican las partes interesadas y sus expectativas relacionadas con la ciberseguridad."],
+["GV.OC-03","Requisitos legales y regulatorios","Se conocen y gestionan las obligaciones legales, regulatorias y contractuales aplicables."],
+["GV.OC-04","Servicios y productos críticos","Se identifican y comunican los servicios y productos que dependen de la ciberseguridad."],
+["GV.OC-05","Dependencias externas","Se identifican las dependencias y los requisitos críticos de los servicios externos."],
+["GV.RM-01","Objetivos de gestión del riesgo","Los objetivos de gestión del riesgo se establecen y acuerdan con las partes interesadas."],
+["GV.RM-02","Apetito y tolerancia al riesgo","Se establecen y comunican el apetito y la tolerancia al riesgo de ciberseguridad."],
+["GV.RM-03","Actividades de riesgo integradas","Las actividades de ciberseguridad se integran en la gestión general del riesgo empresarial."],
+["GV.RM-04","Dirección estratégica del riesgo","Se establece una dirección estratégica para identificar y responder al riesgo."],
+["GV.RM-05","Líneas de comunicación del riesgo","Se establecen canales para comunicar información sobre el riesgo entre las partes interesadas."],
+["GV.RM-06","Método estandarizado de evaluación","Se utiliza un método estandarizado para calcular, documentar, categorizar y priorizar riesgos."],
+["GV.RM-07","Oportunidades y aspectos positivos","Se identifican y registran oportunidades que surgen de la incertidumbre y del riesgo."],
+["GV.RR-01","Responsabilidades y autoridades","Las responsabilidades y autoridades de ciberseguridad se establecen, comunican y comprenden."],
+["GV.RR-02","Recursos y responsabilidades","Se asignan recursos y responsabilidades para la gestión del riesgo de ciberseguridad."],
+["GV.RR-03","Recursos humanos y ciberseguridad","Se incorporan consideraciones de ciberseguridad en las prácticas de recursos humanos."],
+["GV.RR-04","Responsabilidades en el ciclo laboral","Las prácticas de recursos humanos contemplan las responsabilidades de ciberseguridad durante el ciclo de empleo."],
+["GV.PO-01","Política de gestión del riesgo","Se establece y comunica una política de gestión del riesgo de ciberseguridad."],
+["GV.PO-02","Revisión de políticas","Las políticas de ciberseguridad se revisan, actualizan y comunican según los cambios y necesidades."],
+["GV.OV-01","Supervisión de resultados","Los resultados de la estrategia de gestión del riesgo se revisan para informar decisiones."],
+["GV.OV-02","Revisión de la estrategia","La estrategia de ciberseguridad se revisa y ajusta para reflejar cambios en requisitos y riesgos."],
+["GV.OV-03","Evaluación del desempeño","Se evalúa el desempeño de la gestión del riesgo y se realizan ajustes pertinentes."],
+["GV.SC-01","Programa de riesgo de proveedores","Se establece un programa de gestión del riesgo de ciberseguridad de la cadena de suministro."],
+["GV.SC-02","Funciones de proveedores","Se definen las funciones y responsabilidades de ciberseguridad de los proveedores."],
+["GV.SC-03","Integración con gestión de riesgos","La gestión del riesgo de la cadena de suministro se integra con la gestión de riesgos de la organización."],
+["GV.SC-04","Identificación de proveedores","Se identifican y priorizan proveedores y otros terceros relevantes para el riesgo."],
+["GV.SC-05","Requisitos contractuales de seguridad","Se incorporan requisitos de ciberseguridad en contratos y acuerdos con proveedores."],
+["GV.SC-06","Evaluación de proveedores","Se evalúan los riesgos de ciberseguridad de proveedores y terceros antes de establecer relaciones."],
+
+["ID.AM-01","Inventario de hardware","Se mantiene un inventario de los dispositivos físicos administrados por la organización."],
+["ID.AM-02","Inventario de software y servicios","Se mantiene un inventario de software, sistemas, servicios y aplicaciones."],
+["ID.AM-03","Representación de comunicaciones","Se documentan las comunicaciones y los flujos de datos autorizados."],
+["ID.AM-04","Inventario de servicios externos","Se mantiene un inventario de los servicios prestados por proveedores."],
+["ID.AM-05","Clasificación de activos","Los activos se priorizan según clasificación, criticidad, recursos y valor para la organización."],
+["ID.AM-07","Inventario de datos","Se mantienen inventarios de datos y metadatos relevantes, incluyendo su sensibilidad y ubicación."],
+["ID.AM-08","Gestión del ciclo de vida","Los activos se gestionan durante su adquisición, uso, mantenimiento y eliminación."],
+["ID.AM-09","Servicios y sistemas autorizados","Se identifican los sistemas y servicios autorizados que soportan las operaciones."],
+["ID.RA-01","Identificación de vulnerabilidades","Se identifican y documentan vulnerabilidades de los activos."],
+["ID.RA-02","Inteligencia de amenazas","Se recibe y analiza información sobre amenazas para comprender el riesgo."],
+["ID.RA-03","Identificación de amenazas internas y externas","Se identifican amenazas internas y externas relevantes para los activos."],
+["ID.RA-04","Impacto y probabilidad","Se estiman la probabilidad y el impacto de los escenarios de riesgo."],
+["ID.RA-05","Análisis del riesgo","Se identifican y priorizan los riesgos de ciberseguridad."],
+["ID.RA-06","Respuesta al riesgo","Se eligen, priorizan, planifican y supervisan respuestas al riesgo."],
+["ID.RA-07","Cambios y excepciones","Se gestionan las excepciones y los cambios que pueden afectar al riesgo."],
+["ID.RA-08","Divulgación de vulnerabilidades","Se recibe, evalúa y gestiona la información sobre divulgación de vulnerabilidades."],
+["ID.RA-09","Autenticidad e integridad de hardware y software","Se evalúa la autenticidad e integridad de los componentes antes de su adquisición o uso."],
+["ID.RA-10","Evaluación de proveedores","Se evalúa el riesgo de ciberseguridad de los proveedores y de sus productos y servicios."],
+["ID.IM-01","Mejora a partir de evaluaciones","Se identifican mejoras a partir de evaluaciones, pruebas y revisiones."],
+["ID.IM-02","Mejora a partir de incidentes","Se identifican mejoras a partir de pruebas y ejercicios de respuesta a incidentes."],
+["ID.IM-03","Mejora a partir de operaciones","Se identifican mejoras a partir de la ejecución de procesos operativos."],
+["ID.IM-04","Planes y procedimientos","Se establecen, comunican, mantienen y mejoran planes de ciberseguridad."],
+
+["PR.AA-01","Gestión de identidades","Se gestionan las identidades y credenciales de usuarios, servicios y dispositivos autorizados."],
+["PR.AA-02","Prueba de identidad","Se comprueba la identidad de los usuarios, servicios y dispositivos antes de conceder acceso."],
+["PR.AA-03","Autenticación de usuarios","Los usuarios se autentican de acuerdo con los riesgos y requisitos aplicables."],
+["PR.AA-04","Autenticación resistente a ataques","Se utilizan mecanismos de autenticación apropiados al riesgo y a la sensibilidad de los recursos."],
+["PR.AA-05","Permisos y privilegios","Los permisos y privilegios se definen, administran, revisan y aplican según el mínimo privilegio."],
+["PR.AA-06","Acceso físico","El acceso físico a los activos se gestiona, supervisa y aplica según el riesgo."],
+["PR.AT-01","Concienciación del personal","El personal recibe formación para comprender sus responsabilidades de ciberseguridad."],
+["PR.AT-02","Formación especializada","Las personas con responsabilidades especializadas reciben formación adecuada a sus funciones."],
+["PR.DS-01","Datos en reposo","Se protege la confidencialidad, integridad y disponibilidad de los datos almacenados."],
+["PR.DS-02","Datos en tránsito","Se protege la confidencialidad, integridad y disponibilidad de los datos transmitidos."],
+["PR.DS-10","Datos en uso","Se protege la confidencialidad, integridad y disponibilidad de los datos en uso."],
+["PR.DS-11","Copias de seguridad","Se crean y protegen copias de seguridad de datos y activos conforme al riesgo."],
+["PR.PS-01","Configuración segura","Se establecen y mantienen configuraciones seguras para los activos."],
+["PR.PS-02","Mantenimiento de software","Se mantiene y reemplaza software conforme a políticas de seguridad y gestión del riesgo."],
+["PR.PS-03","Mantenimiento de hardware","Se mantiene y reemplaza hardware conforme a políticas de seguridad y gestión del riesgo."],
+["PR.PS-04","Registros de actividad","Se generan y conservan registros para facilitar la supervisión y la investigación."],
+["PR.PS-05","Prevención de software no autorizado","Se previene la instalación y ejecución de software no autorizado."],
+["PR.PS-06","Desarrollo seguro","Se integran prácticas de desarrollo seguro en el ciclo de vida del software."],
+["PR.IR-01","Protección de redes","Las redes y los entornos se protegen contra accesos y usos no autorizados."],
+["PR.IR-02","Resiliencia tecnológica","Los activos tecnológicos se protegen frente a amenazas ambientales y otros eventos físicos."],
+["PR.IR-03","Mecanismos de resiliencia","Se implementan mecanismos para cumplir los requisitos de resiliencia en situaciones adversas."],
+
+["DE.CM-01","Supervisión de redes","Se supervisan las redes y los servicios de red para detectar eventos potencialmente adversos."],
+["DE.CM-02","Supervisión del entorno físico","Se supervisan las instalaciones físicas para detectar eventos potencialmente adversos."],
+["DE.CM-03","Supervisión de actividades del personal","Se supervisan actividades de usuarios, servicios y tecnología para identificar eventos adversos."],
+["DE.CM-06","Supervisión de proveedores","Se supervisan las actividades y los servicios de proveedores externos relevantes."],
+["DE.CM-09","Supervisión de sistemas y datos","Se supervisan los activos, servicios y datos para identificar anomalías y amenazas."],
+["DE.AE-02","Análisis de eventos","Se analizan eventos potencialmente adversos para comprender sus características."],
+["DE.AE-03","Correlación de eventos","Se correlaciona información de distintas fuentes para identificar actividades sospechosas."],
+["DE.AE-04","Impacto de eventos","Se estima el impacto y el alcance de los eventos potencialmente adversos."],
+["DE.AE-06","Comunicación de eventos","Se proporciona información sobre los eventos a las personas y herramientas pertinentes."],
+["DE.AE-07","Integración de inteligencia de amenazas","Se integra información sobre amenazas en el análisis de eventos."],
+["DE.AE-08","Declaración de incidentes","Se declara un incidente cuando un evento satisface los criterios definidos."],
+
+["RS.MA-01","Ejecución del plan de respuesta","Se ejecuta el plan de respuesta a incidentes con las partes interesadas pertinentes."],
+["RS.MA-02","Notificación de incidentes","Se coordina la respuesta con proveedores y terceros cuando corresponde."],
+["RS.MA-03","Clasificación y priorización","Se clasifican y priorizan los incidentes según el impacto y los criterios establecidos."],
+["RS.MA-04","Escalamiento de incidentes","Se escala y deriva la respuesta conforme a los procedimientos definidos."],
+["RS.MA-05","Cierre de incidentes","Se aplica un proceso para cerrar los incidentes y documentar sus resultados."],
+["RS.AN-03","Análisis de datos del incidente","Se analiza la información disponible para determinar las causas y características del incidente."],
+["RS.AN-06","Registro de acciones","Se registran las acciones realizadas durante las investigaciones y la respuesta."],
+["RS.AN-07","Recopilación de evidencia","Se recopilan y preservan datos y metadatos para respaldar la investigación."],
+["RS.AN-08","Estimación del impacto","Se estima el impacto y el alcance del incidente."],
+["RS.AN-09","Integridad de la evidencia","Se preserva la integridad y procedencia de la evidencia de investigación."],
+["RS.AN-10","Análisis de incidentes","Se analizan los incidentes para determinar su origen, alcance y consecuencias."],
+["RS.CO-02","Notificación a partes interesadas","Se notifican incidentes a las partes interesadas internas y externas apropiadas."],
+["RS.CO-03","Información para la comunicación","Se comparte información pertinente para apoyar la coordinación de la respuesta."],
+["RS.MI-01","Contención de incidentes","Se contienen los incidentes para limitar su propagación e impacto."],
+["RS.MI-02","Erradicación de amenazas","Se erradican las causas y los componentes maliciosos de los incidentes."],
+
+["RC.RP-01","Ejecución de recuperación","Se ejecuta la parte de recuperación del plan de respuesta a incidentes."],
+["RC.RP-02","Selección de acciones de recuperación","Se seleccionan y priorizan las acciones de recuperación según los criterios establecidos."],
+["RC.RP-03","Verificación de respaldos","Se verifica la integridad de los respaldos y otros activos necesarios para la recuperación."],
+["RC.RP-04","Restauración de activos","Se restauran los activos afectados y se comprueba su funcionamiento."],
+["RC.RP-05","Confirmación de recuperación","Se verifica que los activos recuperados funcionan conforme a los criterios establecidos."],
+["RC.RP-06","Cierre de recuperación","Se cierra la recuperación y se documentan sus resultados y acciones pendientes."],
+["RC.CO-03","Comunicación del progreso","Se comunica el progreso de la recuperación a las partes interesadas pertinentes."],
+["RC.CO-04","Comunicación pública","Se coordinan las comunicaciones públicas relacionadas con la recuperación."]
+];
+
+const CIA_DEFAULTS = [
+    {id:"cia-conf", dimension:"Confidencialidad", description:"Garantizar que solo las personas y procesos autorizados puedan consultar la información.", risk:"Divulgación no autorizada, fuga de datos o acceso indebido.", measure:"Control de acceso basado en roles, autenticación robusta, cifrado y revisión de permisos."},
+    {id:"cia-int", dimension:"Integridad", description:"Garantizar que la información permanezca exacta, completa y protegida contra modificaciones no autorizadas.", risk:"Alteración de registros, corrupción de datos o manipulación de resultados.", measure:"Validación de entradas, controles de cambios, auditoría, hashes y permisos de escritura restringidos."},
+    {id:"cia-disp", dimension:"Disponibilidad", description:"Garantizar que los usuarios autorizados accedan a los servicios y datos cuando los necesiten.", risk:"Interrupciones, pérdida de acceso, fallos técnicos o ataques de denegación de servicio.", measure:"Copias de seguridad verificadas, monitoreo, redundancia y planes de recuperación."}
+];
+
+function freshState() {
+    return {
+        version: 1,
+        project: {alumno:"", nombreProyecto:"", asignatura:"", numeroLista:""},
+        problem: {contexto:"", riesgos:""},
+        nist: NIST_CATALOG.map(([id,name,description]) => ({id,name,description,custom:false})),
+        cia: CIA_DEFAULTS.map(item => ({...item})),
+        tests: TEST_DEFINITIONS.map(test => ({...test, status:"Pendiente"})),
+        evidenceMeta: [],
+        updatedAt: new Date().toISOString()
+    };
+}
+
+let state = freshState();
+let db = null;
+let dbReady = false;
+let currentEvidenceUrl = null;
+let confirmAction = null;
+let pendingPreviewUrl = null;
+let savingEvidence = false;
+let evidenceObjectUrls = new Map();
+
+const bsModals = {};
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[char]));
+}
+
+function safeText(value, max=20000) {
+    return String(value ?? "").slice(0, max);
+}
+
+function toast(message, type="success") {
+    const id = "toast-" + Math.random().toString(36).slice(2, 10);
+    const icon = type === "success" ? "fa-circle-check" : type === "warning" ? "fa-triangle-exclamation" : "fa-circle-xmark";
+    const color = type === "success" ? "text-success" : type === "warning" ? "text-warning" : "text-danger";
+    const html = `<div id="${id}" class="toast align-items-center show mb-2" role="status"><div class="d-flex"><div class="toast-body"><i class="fa-solid ${icon} ${color} me-2"></i>${escapeHTML(message)}</div><button type="button" class="btn-close me-3 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div></div>`;
+    $("toastContainer").insertAdjacentHTML("beforeend", html);
+    const element = $(id);
+    setTimeout(() => {
+        if (element) {
+            bootstrap.Toast.getOrCreateInstance(element, {autohide:true, delay:3500}).hide();
+            setTimeout(() => element.remove(), 500);
+        }
+    }, 3500);
+}
+
+function persist() {
+    try {
+        state.updatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+    } catch (error) {
+        console.error("Error guardando datos", error);
+        toast("No se pudieron guardar los datos. Comprueba el espacio disponible del navegador.", "error");
+        return false;
     }
-  };
-  let project = structuredClone(defaultProject);
+}
 
-  function updateTestMetrics() {
-    const selects = $$("[data-status]");
-    const approved = selects.filter(s => s.value === "aprobada").length;
-    const failed = selects.filter(s => s.value === "fallida").length;
-    const total = selects.length;
-    const pct = Math.round(approved / total * 100);
-    $("#metricTests").textContent = `${approved}/${total}`;
-    $("#metricTestsNote").textContent = failed ? `${failed} prueba(s) fallida(s); revisar acciones correctivas` : "Pruebas marcadas como aprobadas";
-    $("#testProgressText").textContent = `Pruebas aprobadas: ${approved} de ${total} (${pct}%)`;
-    $("#testProgressBar").style.width = `${pct}%`;
-    $("#testProgressTag").textContent = `${approved} de ${total} aprobadas`;
-    const status = $("#testProgressStatus");
-    status.textContent = failed ? `${failed} fallida(s)` : approved === total ? "Todas aprobadas" : "En revisión";
-    status.className = `status ${failed ? "pending" : approved === total ? "done" : "neutral"}`;
-    selects.forEach(s => {
-      const row = s.closest("tr");
-      const old = row.querySelector(".status");
-      if (old) old.remove();
-      s.title = `Estado actual: ${s.options[s.selectedIndex].text}`;
-    });
-    project.pruebas = Object.fromEntries(selects.map(s => [s.dataset.status, s.value]));
-  }
-  $$("[data-status]").forEach(s => s.addEventListener("change", updateTestMetrics));
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            state = freshState();
+            persist();
+            return;
+        }
+        const parsed = JSON.parse(raw);
+        state = normalizeImportedData(parsed);
+        persist();
+    } catch (error) {
+        console.error(error);
+        state = freshState();
+        toast("No se pudieron leer los datos guardados. Se inició un proyecto nuevo.", "warning");
+        persist();
+    }
+}
 
-  function applyProject(data) {
-    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("El JSON debe contener un objeto de proyecto.");
-    const incoming = data.proyecto && typeof data.proyecto === "object" ? data.proyecto : data;
-    const get = (key, fallback) => incoming[key] ?? data[key] ?? fallback;
-    project = {
-      ...defaultProject,
-      alumno: String(get("alumno", defaultProject.alumno)),
-      lista: Number(get("lista", defaultProject.lista)) || 4,
-      proyecto: String(get("nombreProyecto", get("proyectoNombre", typeof incoming.proyecto === "string" ? incoming.proyecto : defaultProject.proyecto))),
-      asignatura: String(get("asignatura", defaultProject.asignatura)),
-      periodo: String(get("periodo", defaultProject.periodo)),
-      descripcion: String(get("descripcion", defaultProject.descripcion)),
-      estado: String(get("estado", defaultProject.estado)),
-      pruebas: {...defaultProject.pruebas, ...(incoming.pruebas || data.pruebas || data.estadoPruebas || {})}
+function normalizeImportedData(raw) {
+    const base = freshState();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
+
+    const pick = (...values) => values.find(v => v !== undefined && v !== null);
+    const oldProject = raw.project || raw.proyecto || raw.datosProyecto || raw.datos || {};
+    const oldProblem = raw.problem || raw.problema || raw.analisis || raw.analisisProblema || {};
+    const get = (obj, keys, fallback="") => {
+        for (const key of keys) {
+            if (obj && obj[key] !== undefined && obj[key] !== null) return obj[key];
+        }
+        return fallback;
     };
-    $("#heroTitle").innerHTML = "";
-    const titleText = document.createTextNode(project.proyecto.replace(/ValleSalud/gi, "").trim() + " ");
-    const titleSpan = document.createElement("span");
-    const match = project.proyecto.match(/ValleSalud/i);
-    titleSpan.textContent = match ? match[0] : "";
-    $("#heroTitle").append(titleText, titleSpan);
-    $("#heroDescription").textContent = project.descripcion;
-    $("#listNumber").textContent = String(project.lista).padStart(2, "0");
-    $("#projectPeriod").textContent = project.periodo;
-    $("#courseValue").textContent = project.asignatura;
-    $("#projectValue").textContent = project.proyecto;
-    $("#listValue").textContent = String(project.lista);
-    $("#studentValue").textContent = project.alumno;
-    $("#projectStatusValue").textContent = project.estado;
-    $("#footerYear").textContent = (project.periodo.match(/\d{4}/) || ["2026"])[0];
-    $$("[data-status]").forEach(s => {
-      const v = project.pruebas[s.dataset.status];
-      s.value = ["pendiente", "aprobada", "fallida"].includes(v) ? v : "pendiente";
-    });
-    updateTestMetrics();
-  }
 
-  $("#exportBtn").addEventListener("click", () => {
-    updateTestMetrics();
-    const payload = {
-      alumno: project.alumno,
-      lista: project.lista,
-      proyecto: project.proyecto,
-      asignatura: project.asignatura,
-      periodo: project.periodo,
-      descripcion: project.descripcion,
-      estado: project.estado,
-      estadoPruebas: project.pruebas,
-      exportadoEn: new Date().toISOString(),
-      version: 1
+    base.project = {
+        alumno: safeText(get(oldProject, ["alumno","nombreAlumno","estudiante","nombreEstudiante","studentName"], get(raw, ["alumno","nombreAlumno"], "")),180),
+        nombreProyecto: safeText(get(oldProject, ["nombreProyecto","proyecto","nombre","titulo","projectName"], get(raw, ["nombreProyecto","proyecto"], "")),250),
+        asignatura: safeText(get(oldProject, ["asignatura","curso","materia","subject"], get(raw, ["asignatura","curso"], "")),180),
+        numeroLista: safeText(get(oldProject, ["numeroLista","nLista","lista","numero","listNumber"], get(raw, ["numeroLista","nLista"], "")),30)
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json;charset=utf-8"});
+
+    base.problem = {
+        contexto: safeText(get(oldProblem, ["contexto","descripcion","context","problema","analisisContexto"], ""),20000),
+        riesgos: safeText(get(oldProblem, ["riesgos","riesgo","risk","amenazas","vulnerabilidades"], ""),20000)
+    };
+
+    const nistSource = pick(raw.nist, raw.controlesNIST, raw.controlesNist, raw.controles, raw.matrizNIST, raw.matrizNist, raw.nistControls);
+    if (Array.isArray(nistSource)) {
+        base.nist = nistSource.filter(item => item && typeof item === "object").map((item,index) => ({
+            id: safeText(get(item, ["id","ID","codigo","controlId","identificador"],"CUSTOM-"+(index+1)),60),
+            name: safeText(get(item, ["name","nombre","titulo","title","control"],"Control sin nombre"),250),
+            description: safeText(get(item, ["description","descripcion","detalle","objetivo"],""),10000),
+            custom: Boolean(item.custom ?? true)
+        }));
+    }
+
+    const ciaSource = pick(raw.cia, raw.matrizCIA, raw.matrizCia, raw.analisisCIA, raw.analisisCia, raw.ciaAnalysis);
+    if (Array.isArray(ciaSource)) {
+        base.cia = ciaSource.filter(item => item && typeof item === "object").map((item,index) => ({
+            id: safeText(item.id || "cia-import-"+index,100),
+            dimension: safeText(get(item, ["dimension","nombre","tipo","name"],"Personalizado"),180),
+            description: safeText(get(item, ["description","descripcion"],""),5000),
+            risk: safeText(get(item, ["risk","riesgo","impacto"],""),5000),
+            measure: safeText(get(item, ["measure","medida","proteccion","control"],""),5000)
+        }));
+    }
+
+    const testsSource = pick(raw.tests, raw.pruebas, raw.pruebasTecnicas, raw.testResults);
+    if (Array.isArray(testsSource)) {
+        for (let i=0;i<8;i++) {
+            const original = testsSource.find(item => item && (
+                String(item.id || item.codigo || item.prueba || "").toUpperCase() === "P"+(i+1)
+            )) || testsSource[i];
+            if (original && typeof original === "object") {
+                const rawStatus = String(original.status || original.estado || original.resultado || "Pendiente").toLowerCase();
+                const status = rawStatus.includes("aprob") || rawStatus.includes("pass") || rawStatus.includes("complet") ? "Aprobada" :
+                    rawStatus.includes("fall") || rawStatus.includes("fail") || rawStatus.includes("rechaz") ? "Fallida" : "Pendiente";
+                base.tests[i].status = status;
+                if (original.title || original.titulo || original.nombre) {
+                    base.tests[i].title = safeText(original.title || original.titulo || original.nombre,250);
+                }
+                if (original.description || original.descripcion) {
+                    base.tests[i].description = safeText(original.description || original.descripcion,2000);
+                }
+            }
+        }
+    } else if (testsSource && typeof testsSource === "object") {
+        for (let i=0;i<8;i++) {
+            const original = testsSource["P"+(i+1)];
+            if (original) {
+                const value = typeof original === "string" ? original : (original.status || original.estado);
+                const normalized = String(value || "").toLowerCase();
+                base.tests[i].status = normalized.includes("aprob") ? "Aprobada" : normalized.includes("fall") ? "Fallida" : "Pendiente";
+            }
+        }
+    }
+
+    /*
+     * Importa solo metadatos de imágenes. Los archivos binarios requieren
+     * una transferencia de IndexedDB que se realiza en la función de importación.
+     */
+    const evidenceSource = pick(raw.evidenceMeta, raw.evidencias, raw.evidence, raw.galeria, raw.imagenes, raw.gallery);
+    if (Array.isArray(evidenceSource)) {
+        base.evidenceMeta = evidenceSource.filter(item => item && typeof item === "object").map((item,index) => ({
+            id: safeText(item.id || item.evidenceId || "legacy-"+Date.now()+"-"+index,150),
+            title: safeText(item.title || item.titulo || item.nombre || "Evidencia importada",250),
+            description: safeText(item.description || item.descripcion || "",5000),
+            test: /^P[1-8]$/.test(String(item.test || item.prueba || item.pruebaTecnica || "").toUpperCase()) ? String(item.test || item.prueba || item.pruebaTecnica).toUpperCase() : "P1",
+            mimeType: safeText(item.mimeType || item.type || "image/jpeg",100),
+            legacyImage: typeof item.dataUrl === "string" ? item.dataUrl : (typeof item.base64 === "string" ? item.base64 : (typeof item.image === "string" && item.image.startsWith("data:image/") ? item.image : null)),
+            missingBlob: true
+        }));
+    }
+
+    base.updatedAt = new Date().toISOString();
+    return base;
+}
+
+function openDatabase() {
+    return new Promise((resolve,reject) => {
+        if (!("indexedDB" in window)) {
+            reject(new Error("Este navegador no permite IndexedDB."));
+            return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = event => {
+            const database = event.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+                const store = database.createObjectStore(STORE_NAME,{keyPath:"id"});
+                store.createIndex("test","test",{unique:false});
+            }
+        };
+        request.onsuccess = () => {
+            db = request.result;
+            dbReady = true;
+            db.onversionchange = () => db.close();
+            resolve(db);
+        };
+        request.onerror = () => reject(request.error || new Error("No se pudo abrir la base de datos de imágenes."));
+        request.onblocked = () => console.warn("IndexedDB bloqueada por otra pestaña.");
+    });
+}
+
+function idbRequest(mode, action) {
+    return new Promise((resolve,reject) => {
+        if (!dbReady || !db) {
+            reject(new Error("El almacenamiento de imágenes todavía no está disponible."));
+            return;
+        }
+        let transaction;
+        try {
+            transaction = db.transaction(STORE_NAME,mode);
+            const store = transaction.objectStore(STORE_NAME);
+            const request = action(store);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error || new Error("Error en la base de datos de imágenes."));
+            transaction.onabort = () => reject(transaction.error || new Error("Operación cancelada."));
+        } catch (error) {
+            reject(error);
+        }
+    });
+}
+
+function saveBlob(id, blob, metadata) {
+    return idbRequest("readwrite", store => store.put({
+        id,
+        blob,
+        title: metadata.title,
+        description: metadata.description,
+        test: metadata.test,
+        mimeType: blob.type || "application/octet-stream",
+        updatedAt: new Date().toISOString()
+    }));
+}
+
+function getBlobRecord(id) {
+    return idbRequest("readonly", store => store.get(id));
+}
+
+function deleteBlob(id) {
+    return idbRequest("readwrite", store => store.delete(id));
+}
+
+function getAllBlobRecords() {
+    return idbRequest("readonly", store => store.getAll());
+}
+
+function revokeObjectUrl(id) {
+    const url = evidenceObjectUrls.get(id);
+    if (url) {
+        URL.revokeObjectURL(url);
+        evidenceObjectUrls.delete(id);
+    }
+}
+
+async function getEvidenceUrl(id) {
+    const record = await getBlobRecord(id);
+    if (!record || !(record.blob instanceof Blob)) return null;
+    revokeObjectUrl(id);
+    const url = URL.createObjectURL(record.blob);
+    evidenceObjectUrls.set(id,url);
+    return url;
+}
+
+function cleanEvidenceUrls() {
+    for (const [id] of evidenceObjectUrls) revokeObjectUrl(id);
+}
+
+function setupModals() {
+    for (const id of ["nistModal","ciaModal","evidenceModal","lightboxModal","confirmModal"]) {
+        bsModals[id] = bootstrap.Modal.getOrCreateInstance($(id));
+    }
+}
+
+function navigate(section) {
+    const allowed = ["dashboard","proyecto","problema","nist","cia","evidencias","pruebas"];
+    if (!allowed.includes(section)) section = "dashboard";
+    document.querySelectorAll(".page-section").forEach(element => element.classList.toggle("active",element.id === "section-"+section));
+    document.querySelectorAll(".sidebar .nav-link[data-section]").forEach(element => element.classList.toggle("active",element.dataset.section === section));
+    const labels = {
+        dashboard:"Dashboard",
+        proyecto:"Datos del Proyecto",
+        problema:"Análisis del Problema",
+        nist:"Matriz NIST CSF 2.0",
+        cia:"Análisis CIA",
+        evidencias:"Galería de Evidencias",
+        pruebas:"Pruebas Técnicas P1–P8"
+    };
+    $("headerTitle").textContent = labels[section];
+    $("sidebar").classList.remove("open");
+    $("sidebarOverlay").classList.remove("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+    if (section === "evidencias") renderEvidenceGallery();
+}
+
+function fillProjectForm() {
+    $("alumno").value = state.project.alumno;
+    $("nombreProyecto").value = state.project.nombreProyecto;
+    $("asignatura").value = state.project.asignatura;
+    $("numeroLista").value = state.project.numeroLista;
+    $("contexto").value = state.problem.contexto;
+    $("riesgos").value = state.problem.riesgos;
+}
+
+function renderDashboard() {
+    $("dashAlumno").textContent = state.project.alumno || "Sin configurar";
+    $("dashProyecto").textContent = state.project.nombreProyecto || "Sin configurar";
+    $("dashAsignatura").textContent = state.project.asignatura || "Sin configurar";
+    $("dashLista").textContent = state.project.numeroLista || "Sin configurar";
+    $("statNist").textContent = state.nist.length;
+    $("dashNistCount").textContent = state.nist.length;
+    $("statEvidence").textContent = state.evidenceMeta.length;
+    $("dashEvidenceCount").textContent = state.evidenceMeta.length;
+    const approved = state.tests.filter(test => test.status === "Aprobada").length;
+    const completed = state.tests.filter(test => test.status !== "Pendiente").length;
+    const percent = Math.round(completed / 8 * 100);
+    $("statApproved").textContent = approved + "/8";
+    $("statProgress").textContent = percent + "%";
+    $("dashProgressText").textContent = completed + " de 8 completadas";
+    $("dashProgressBar").style.width = percent + "%";
+    $("testsProgressText").textContent = percent + "%";
+    $("testsProgressBar").style.width = percent + "%";
+}
+
+function renderNistFunctionCards() {
+    const counts = {GV:0,ID:0,PR:0,DE:0,RS:0,RC:0};
+    state.nist.forEach(item => {
+        const prefix = String(item.id).split(".")[0].toUpperCase();
+        if (Object.hasOwn(counts,prefix)) counts[prefix]++;
+    });
+    const colors = {
+        GV:["#eff6ff","#2563eb","fa-scale-balanced"],
+        ID:["#f5f3ff","#7c3aed","fa-magnifying-glass-chart"],
+        PR:["#f0fdf4","#15803d","fa-shield-halved"],
+        DE:["#fff7ed","#c2410c","fa-radar"],
+        RS:["#fef2f2","#dc2626","fa-bolt"],
+        RC:["#ecfeff","#0e7490","fa-rotate"]
+    };
+    $("nistFunctionCards").innerHTML = Object.entries(FUNCTION_NAMES).map(([key,name]) => {
+        const [bg,color,icon] = colors[key];
+        return `<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card mb-0"><div class="stat-icon" style="background:${bg};color:${color}"><i class="fa-solid ${icon}"></i></div><div><div class="stat-label">${name}</div><div class="stat-number">${counts[key]}</div></div></div></div>`;
+    }).join("");
+}
+
+function renderNist() {
+    renderNistFunctionCards();
+    const search = $("nistSearch").value.trim().toLowerCase();
+    const filter = $("nistFunctionFilter").value;
+    const rows = state.nist.filter(item => {
+        const text = (item.id+" "+item.name+" "+item.description).toLowerCase();
+        return text.includes(search) && (!filter || item.id.toUpperCase().startsWith(filter+"."));
+    });
+    $("nistTable").innerHTML = rows.length ? rows.map(item => `
+        <tr>
+            <td><span class="control-id">${escapeHTML(item.id)}</span></td>
+            <td><div class="fw-bold">${escapeHTML(item.name)}</div>${item.custom ? '<div class="text-muted-custom mt-1" style="font-size:10px">Personalizado / importado</div>' : ''}</td>
+            <td style="min-width:250px;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.description)}</td>
+            <td><div class="d-flex gap-1">
+                <button class="btn btn-light btn-icon" data-action="edit-nist" data-id="${escapeHTML(item.id)}" aria-label="Editar control ${escapeHTML(item.id)}" title="Editar"><i class="fa-solid fa-pen text-primary"></i></button>
+                <button class="btn btn-light btn-icon" data-action="delete-nist" data-id="${escapeHTML(item.id)}" aria-label="Eliminar control ${escapeHTML(item.id)}" title="Eliminar"><i class="fa-solid fa-trash text-danger"></i></button>
+            </div></td>
+        </tr>`).join("") : `<tr><td colspan="4"><div class="empty-state"><i class="fa-solid fa-magnifying-glass d-block"></i><h3>No se encontraron controles</h3><p>Prueba con otra búsqueda o cambia el filtro.</p></div></td></tr>`;
+    $("nistCountLabel").textContent = `${rows.length} de ${state.nist.length} controles`;
+}
+
+function openNistEditor(id=null) {
+    $("nistForm").reset();
+    $("nistOriginalId").value = id || "";
+    $("nistModalTitle").textContent = id ? "Editar control" : "Añadir control";
+    if (id !== null) {
+        const item = state.nist.find(item => item.id === id);
+        if (!item) return;
+        $("nistId").value = item.id;
+        $("nistName").value = item.name;
+        $("nistDescription").value = item.description;
+    }
+    bsModals.nistModal.show();
+}
+
+function renderCIA() {
+    $("ciaTable").innerHTML = state.cia.length ? state.cia.map(item => `
+        <tr>
+            <td><span class="fw-bold">${escapeHTML(item.dimension)}</span></td>
+            <td style="min-width:180px;white-space:pre-wrap">${escapeHTML(item.description)}</td>
+            <td style="min-width:180px;white-space:pre-wrap">${escapeHTML(item.risk || "No especificado")}</td>
+            <td style="min-width:180px;white-space:pre-wrap">${escapeHTML(item.measure || "No especificada")}</td>
+            <td><div class="d-flex gap-1">
+                <button class="btn btn-light btn-icon" data-action="edit-cia" data-id="${escapeHTML(item.id)}" aria-label="Editar análisis"><i class="fa-solid fa-pen text-primary"></i></button>
+                <button class="btn btn-light btn-icon" data-action="delete-cia" data-id="${escapeHTML(item.id)}" aria-label="Eliminar análisis"><i class="fa-solid fa-trash text-danger"></i></button>
+            </div></td>
+        </tr>`).join("") : `<tr><td colspan="5"><div class="empty-state"><i class="fa-solid fa-lock d-block"></i><h3>Sin análisis CIA</h3><p>Añade un registro para documentar la seguridad de tus datos.</p></div></td></tr>`;
+    $("ciaCountLabel").textContent = state.cia.length + " registros";
+}
+
+function openCiaEditor(id=null) {
+    $("ciaForm").reset();
+    $("ciaOriginalId").value = id || "";
+    $("ciaModalTitle").textContent = id ? "Editar análisis CIA" : "Añadir análisis CIA";
+    if (id) {
+        const item = state.cia.find(item => item.id === id);
+        if (!item) return;
+        const allowed = ["Confidencialidad","Integridad","Disponibilidad"];
+        $("ciaDimension").value = allowed.includes(item.dimension) ? item.dimension : "Personalizado";
+        $("ciaCustom").value = allowed.includes(item.dimension) ? "" : item.dimension;
+        $("ciaDescription").value = item.description;
+        $("ciaRisk").value = item.risk;
+        $("ciaMeasure").value = item.measure;
+    }
+    $("ciaCustomWrap").hidden = $("ciaDimension").value !== "Personalizado";
+    bsModals.ciaModal.show();
+}
+
+function renderTests() {
+    $("testsList").innerHTML = state.tests.map(test => {
+        const evidenceCount = state.evidenceMeta.filter(item => item.test === test.id).length;
+        const statusClass = test.status === "Aprobada" ? "status-aprobada" : test.status === "Fallida" ? "status-fallida" : "status-pendiente";
+        return `<div class="test-item">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+                <div class="test-id">${escapeHTML(test.id)}</div>
+                <div><div class="test-title">${escapeHTML(test.title)}</div><div class="test-subtitle">${escapeHTML(test.description)}</div><div class="test-subtitle mt-1"><i class="fa-solid fa-image me-1"></i>${evidenceCount} evidencia(s)</div></div>
+            </div>
+            <div style="min-width:135px">
+                <label class="form-label d-block mb-1" for="status-${test.id}">Estado</label>
+                <select class="form-select test-status ${statusClass}" id="status-${test.id}" data-test-id="${test.id}" aria-label="Estado de ${test.id}">
+                    ${["Pendiente","Aprobada","Fallida"].map(status => `<option value="${status}" ${test.status===status?"selected":""}>${status}</option>`).join("")}
+                </select>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function updateStateViews() {
+    renderDashboard();
+    renderNist();
+    renderCIA();
+    renderTests();
+}
+
+function renderEvidenceSkeleton(items) {
+    $("evidenceGrid").innerHTML = items.length ? items.map(item => `
+        <article class="evidence-card" data-evidence-card="${escapeHTML(item.id)}">
+            <div class="evidence-image-wrap">
+                <div class="evidence-placeholder d-flex align-items-center justify-content-center h-100 text-secondary"><i class="fa-solid fa-image fa-2x"></i></div>
+                <button class="evidence-delete" data-action="delete-evidence" data-id="${escapeHTML(item.id)}" aria-label="Eliminar evidencia" title="Eliminar evidencia"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="evidence-info">
+                <div class="d-flex justify-content-between gap-2 align-items-start mb-2"><h3>${escapeHTML(item.title)}</h3><span class="badge text-bg-primary">${escapeHTML(item.test)}</span></div>
+                <p>${escapeHTML(item.description || "Sin descripción")}</p>
+                <div class="text-muted-custom" style="font-size:10px" data-evidence-status="${escapeHTML(item.id)}">Cargando imagen...</div>
+            </div>
+        </article>`).join("") : `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-images d-block"></i><h3>Aún no hay evidencias</h3><p>Sube tu primera imagen para documentar las pruebas técnicas.</p><button class="btn btn-primary mt-2" data-action="new-evidence"><i class="fa-solid fa-plus me-1"></i> Subir evidencia</button></div>`;
+}
+
+async function renderEvidenceGallery() {
+    const search = $("evidenceSearch").value.trim().toLowerCase();
+    const filter = $("evidenceFilter").value;
+    const items = state.evidenceMeta.filter(item =>
+        (item.title+" "+item.description).toLowerCase().includes(search) &&
+        (!filter || item.test === filter)
+    );
+    cleanEvidenceUrls();
+    renderEvidenceSkeleton(items);
+    const jobs = items.map(async item => {
+        const card = $("evidenceGrid").querySelector(`[data-evidence-card="${CSS.escape(item.id)}"]`);
+        if (!card) return;
+        let url = null;
+        try {
+            const record = await getBlobRecord(item.id);
+            if (record && record.blob instanceof Blob) {
+                revokeObjectUrl(item.id);
+                url = URL.createObjectURL(record.blob);
+                evidenceObjectUrls.set(item.id,url);
+            } else if (item.legacyImage && item.legacyImage.startsWith("data:image/")) {
+                url = item.legacyImage;
+            }
+        } catch (error) {
+            console.error(error);
+        }
+        const wrap = card.querySelector(".evidence-image-wrap");
+        const placeholder = wrap.querySelector(".evidence-placeholder");
+        const status = card.querySelector(`[data-evidence-status="${CSS.escape(item.id)}"]`);
+        if (url) {
+            if (placeholder) placeholder.remove();
+            const image = document.createElement("img");
+            image.className = "evidence-image";
+            image.src = url;
+            image.alt = item.title;
+            image.loading = "lazy";
+            image.dataset.action = "open-evidence";
+            image.dataset.id = item.id;
+            wrap.prepend(image);
+            if (status) status.textContent = "Imagen disponible";
+        } else {
+            if (status) status.textContent = "Archivo no disponible. Vuelve a importar el respaldo con las imágenes.";
+            if (placeholder) placeholder.innerHTML = '<i class="fa-solid fa-triangle-exclamation fa-2x text-warning"></i>';
+        }
+    });
+    await Promise.all(jobs);
+}
+
+async function openLightbox(id) {
+    const item = state.evidenceMeta.find(item => item.id === id);
+    if (!item) return;
+    let url = null;
+    try {
+        const record = await getBlobRecord(id);
+        if (record && record.blob instanceof Blob) {
+            currentEvidenceUrl = URL.createObjectURL(record.blob);
+            url = currentEvidenceUrl;
+        } else if (item.legacyImage && item.legacyImage.startsWith("data:image/")) {
+            url = item.legacyImage;
+        }
+    } catch (error) {
+        console.error(error);
+    }
+    if (!url) {
+        toast("No se encuentra el archivo de esta evidencia.", "error");
+        return;
+    }
+    $("lightboxTitle").textContent = item.title;
+    $("lightboxImage").src = url;
+    $("lightboxDescription").textContent = item.description || item.test;
+    bsModals.lightboxModal.show();
+}
+
+function validateImage(file) {
+    if (!file) throw new Error("Selecciona una imagen.");
+    if (!file.type || !/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type)) {
+        throw new Error("El formato no está permitido. Utiliza JPG, PNG, WEBP, GIF o AVIF.");
+    }
+    if (file.size > MAX_IMAGE_BYTES) throw new Error("La imagen supera el máximo de 15 MB.");
+    if (file.size === 0) throw new Error("El archivo está vacío.");
+}
+
+function loadImagePreview(file) {
+    if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
+    pendingPreviewUrl = URL.createObjectURL(file);
+    $("evidencePreview").src = pendingPreviewUrl;
+    $("evidencePreviewWrap").hidden = false;
+}
+
+async function addEvidence(file,title,description,test) {
+    validateImage(file);
+    if (!dbReady) throw new Error("El almacenamiento de imágenes no está disponible.");
+    const id = "ev-" + crypto.randomUUID();
+    const item = {
+        id,
+        title:safeText(title,250).trim(),
+        description:safeText(description,5000).trim(),
+        test:/^P[1-8]$/.test(test) ? test : "P1",
+        mimeType:file.type,
+        createdAt:new Date().toISOString()
+    };
+    await saveBlob(id,file,item);
+    state.evidenceMeta.unshift(item);
+    if (!persist()) {
+        state.evidenceMeta = state.evidenceMeta.filter(evidence => evidence.id !== id);
+        await deleteBlob(id).catch(console.error);
+        throw new Error("No se pudieron guardar los metadatos de la evidencia.");
+    }
+}
+
+function askConfirmation(message, callback) {
+    $("confirmMessage").textContent = message;
+    confirmAction = callback;
+    bsModals.confirmModal.show();
+}
+
+async function performConfirmedAction() {
+    const action = confirmAction;
+    confirmAction = null;
+    bsModals.confirmModal.hide();
+    if (typeof action === "function") {
+        try { await action(); }
+        catch (error) { console.error(error); toast(error.message || "No se pudo completar la operación.", "error"); }
+    }
+}
+
+function deleteNist(id) {
+    askConfirmation(`¿Deseas eliminar el control ${id}?`, () => {
+        state.nist = state.nist.filter(item => item.id !== id);
+        persist();
+        updateStateViews();
+        toast("Control eliminado.");
+    });
+}
+
+function deleteCia(id) {
+    askConfirmation("¿Deseas eliminar este análisis CIA?", () => {
+        state.cia = state.cia.filter(item => item.id !== id);
+        persist();
+        renderCIA();
+        toast("Análisis eliminado.");
+    });
+}
+
+function deleteEvidence(id) {
+    const item = state.evidenceMeta.find(item => item.id === id);
+    askConfirmation(`¿Deseas eliminar la evidencia "${item?.title || "seleccionada"}"? Esta acción no se puede deshacer.`, async () => {
+        if (dbReady) await deleteBlob(id);
+        state.evidenceMeta = state.evidenceMeta.filter(item => item.id !== id);
+        persist();
+        revokeObjectUrl(id);
+        await renderEvidenceGallery();
+        updateStateViews();
+        toast("Evidencia eliminada.");
+    });
+}
+
+function renderImportedState() {
+    fillProjectForm();
+    updateStateViews();
+    renderEvidenceGallery();
+}
+
+/*
+ * Exporta texto y binarios. Las imágenes se incorporan al JSON como data URL
+ * únicamente durante la exportación; no se guardan como Base64 en localStorage.
+ */
+function blobToDataURL(blob) {
+    return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error || new Error("No se pudo leer una imagen."));
+        reader.readAsDataURL(blob);
+    });
+}
+
+async function exportJSON() {
+    try {
+        const exportData = JSON.parse(JSON.stringify(state));
+        exportData.exportedAt = new Date().toISOString();
+        exportData.format = "SecureProject JSON";
+        exportData.version = 1;
+        exportData.evidenceMeta = [];
+        for (const item of state.evidenceMeta) {
+            const copy = {...item};
+            try {
+                const record = await getBlobRecord(item.id);
+                if (record && record.blob instanceof Blob) {
+                    copy.dataUrl = await blobToDataURL(record.blob);
+                    copy.mimeType = record.blob.type || copy.mimeType || "image/jpeg";
+                    delete copy.missingBlob;
+                } else if (item.legacyImage && item.legacyImage.startsWith("data:image/")) {
+                    copy.dataUrl = item.legacyImage;
+                } else {
+                    copy.missingBlob = true;
+                }
+            } catch (error) {
+                console.warn("Imagen omitida", item.id, error);
+                copy.missingBlob = true;
+            }
+            exportData.evidenceMeta.push(copy);
+        }
+
+        const blob = new Blob([JSON.stringify(exportData,null,2)],{type:"application/json;charset=utf-8"});
+        if (blob.size > MAX_IMPORT_BYTES * 3) {
+            toast("El respaldo es muy grande. Considera exportar menos imágenes.", "warning");
+        }
+        downloadBlob(blob, `secureproject-respaldo-${dateStamp()}.json`);
+        toast("Respaldo JSON generado.");
+    } catch (error) {
+        console.error(error);
+        toast("No se pudo generar el respaldo JSON.", "error");
+    }
+}
+
+function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "proyecto-4.json";
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    toast("Archivo proyecto-4.json exportado.");
-  });
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),3000);
+}
 
-  $("#importBtn").addEventListener("click", () => $("#jsonFile").click());
-  $("#jsonFile").addEventListener("change", async (event) => {
-    const file = event.target.files?.[0]; if (!file) return;
-    try {
-      const parsed = JSON.parse(await file.text());
-      applyProject(parsed);
-      toast("Proyecto importado. Los datos se actualizaron en pantalla.");
-    } catch (error) {
-      toast(`No se pudo importar el JSON: ${error.message || "formato inválido"}`);
-    } finally { event.target.value = ""; }
-  });
+function dateStamp() {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
 
-  $("#pdfBtn").addEventListener("click", async () => {
-    const button = $("#pdfBtn");
-    const content = $("#pdf-content");
-
-    if (typeof html2pdf === "undefined") {
-      toast("No se pudo cargar html2pdf.js. Revisa tu conexión e inténtalo de nuevo.");
-      return;
+function dataUrlToBlob(dataUrl) {
+    if (typeof dataUrl !== "string" || !/^data:image\/(jpeg|png|webp|gif|avif);base64,/i.test(dataUrl)) {
+        throw new Error("El respaldo contiene una imagen no válida.");
     }
+    const comma = dataUrl.indexOf(",");
+    const header = dataUrl.slice(0,comma);
+    const mime = header.slice(5,header.indexOf(";"));
+    const base64 = dataUrl.slice(comma+1);
+    const binary = atob(base64);
+    if (binary.length > MAX_IMAGE_BYTES) throw new Error("Una imagen importada supera los 15 MB.");
+    const bytes = new Uint8Array(binary.length);
+    for (let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes],{type:mime});
+}
 
-    if (button.disabled) return;
-
-    const originalButtonHTML = button.innerHTML;
-    const previousScroll = window.scrollY;
-
-    button.disabled = true;
-    button.innerHTML =
-      '<i class="fa-solid fa-spinner fa-spin"></i><span> Preparando PDF…</span>';
-
-    document.body.classList.add("pdf-mode");
-
-    // Esperar a que el navegador recalcule el diseño de exportación.
-    const nextFrame = () =>
-      new Promise(resolve => requestAnimationFrame(resolve));
-
+async function importJSONFile(file) {
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+        toast("El archivo JSON supera el máximo de 30 MB.", "error");
+        return;
+    }
     try {
-      await nextFrame();
-      await nextFrame();
+        const rawText = await file.text();
+        const importedRaw = JSON.parse(rawText);
+        if (!importedRaw || typeof importedRaw !== "object" || Array.isArray(importedRaw)) throw new Error("El archivo no contiene un objeto JSON válido.");
 
-      // Esperar imágenes cargadas; no bloquear indefinidamente por una ruta rota.
-      const images = [...content.querySelectorAll("img")];
+        const importedState = normalizeImportedData(importedRaw);
+        const evidenceRecords = importedState.evidenceMeta.slice();
+        const importedIds = new Set();
+        const recordsToSave = [];
 
-      await Promise.all(
-        images.map(async img => {
-          if (img.complete) {
-            if (img.naturalWidth > 0) return;
-          } else {
-            await new Promise(resolve => {
-              const finish = () => resolve();
-              img.addEventListener("load", finish, { once: true });
-              img.addEventListener("error", finish, { once: true });
-              setTimeout(finish, 5000);
+        for (const item of evidenceRecords) {
+            if (!item.legacyImage) continue;
+            const blob = dataUrlToBlob(item.legacyImage);
+            const id = "ev-" + crypto.randomUUID();
+            recordsToSave.push({
+                id, blob,
+                title:item.title,
+                description:item.description,
+                test:item.test,
+                mimeType:blob.type,
+                updatedAt:new Date().toISOString()
             });
-          }
-
-          // Si no existe el archivo, la tarjeta conserva su espacio de evidencia.
-        })
-      );
-
-      await nextFrame();
-
-      const options = {
-        margin: [12, 10, 16, 10],
-
-        filename: "Centro-Medico-ValleSalud-TI3062-Lista-4.pdf",
-
-        image: {
-          type: "jpeg",
-          quality: 0.95
-        },
-
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: "#ffffff",
-          logging: false,
-          imageTimeout: 10000,
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: content.scrollWidth
-        },
-
-        jsPDF: {
-          unit: "mm",
-          format: "a4",
-          orientation: "portrait",
-          compress: true,
-          putOnlyUsedFonts: true
-        },
-
-        pagebreak: {
-          mode: ["css", "legacy"],
-          avoid: [
-            ".hero",
-            ".stat-card",
-            ".panel",
-            ".control-card",
-            ".evidence-card",
-            ".insight",
-            ".req",
-            "tr",
-            "th",
-            "td",
-            ".footer"
-          ]
+            item.id = id;
+            item.mimeType = blob.type;
+            delete item.legacyImage;
+            delete item.missingBlob;
+            importedIds.add(id);
         }
-      };
 
-      const worker = html2pdf()
-        .set(options)
-        .from(content)
-        .toPdf();
+        if (importedState.evidenceMeta.length > 500) throw new Error("El respaldo contiene demasiadas evidencias (máximo 500).");
 
-      await worker.get("pdf").then(pdf => {
-        const pageCount = pdf.internal.getNumberOfPages();
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-
-        for (let page = 1; page <= pageCount; page++) {
-          pdf.setPage(page);
-          pdf.setFont("helvetica", "normal");
-          pdf.setFontSize(8);
-          pdf.setTextColor(100, 116, 139);
-
-          pdf.text(
-            `Centro Médico ValleSalud · TI3062 · Lista 4 | Página ${page} de ${pageCount}`,
-            pageWidth / 2,
-            pageHeight - 7,
-            { align: "center" }
-          );
+        const previousState = state;
+        state = importedState;
+        if (!persist()) {
+            state = previousState;
+            throw new Error("No se pudo guardar el proyecto importado.");
         }
-      });
 
-      await worker.save();
+        try {
+            for (const record of recordsToSave) {
+                await idbRequest("readwrite",store => store.put(record));
+            }
+        } catch (error) {
+            console.error("Error importando imágenes",error);
+            toast("Los datos se importaron, pero alguna imagen no pudo guardarse. Revisa el espacio disponible.", "warning");
+        }
 
-      toast("PDF técnico generado correctamente.");
+        /*
+         * Se conservan los archivos de IndexedDB que pertenecen a otras
+         * evidencias locales. No se borran indiscriminadamente las imágenes
+         * cuando se importa un JSON antiguo sin galería.
+         */
+        fillProjectForm();
+        updateStateViews();
+        await renderEvidenceGallery();
+        navigate("dashboard");
+        toast(`Respaldo importado. ${recordsToSave.length} imagen(es) recuperadas.`);
     } catch (error) {
-      console.error("Error al exportar el PDF:", error);
-
-      toast(
-        "No se pudo generar el PDF. Comprueba las imágenes y vuelve a intentarlo."
-      );
+        console.error(error);
+        toast(error.message || "No se pudo importar el JSON.", "error");
     } finally {
-      document.body.classList.remove("pdf-mode");
-
-      button.disabled = false;
-      button.innerHTML = originalButtonHTML;
-
-      window.scrollTo(0, previousScroll);
+        $("importFile").value = "";
     }
-  });
+}
 
-  $("#evidenceSearch").addEventListener("input", event => {
-    const term = event.target.value.trim().toLocaleLowerCase("es");
-    let visible = 0;
-    $$(".evidence-card").forEach(card => {
-      const show = card.dataset.title.toLocaleLowerCase("es").includes(term);
-      card.style.display = show ? "" : "none"; if (show) visible++;
+/* Construcción del informe PDF. El informe se genera desde una vista aislada. */
+function buildPDFDocument() {
+    const root = $("pdfRoot");
+    root.replaceChildren();
+
+    function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function appendText(parent,tag,className,text) {
+        const node = element(tag,className,text);
+        parent.appendChild(node);
+        return node;
+    }
+
+    function createTable(headers, rows) {
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const tr = document.createElement("tr");
+        headers.forEach(header => tr.appendChild(element("th","",header)));
+        thead.appendChild(tr);
+        table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        rows.forEach(row => {
+            const rowElement = document.createElement("tr");
+            row.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = String(value ?? "");
+                rowElement.appendChild(cell);
+            });
+            tbody.appendChild(rowElement);
+        });
+        table.appendChild(tbody);
+        return table;
+    }
+
+    const cover = element("div","pdf-cover");
+    appendText(cover,"div","pdf-meta","INFORME ACADÉMICO · GESTIÓN DE CIBERSEGURIDAD");
+    appendText(cover,"h1","",state.project.nombreProyecto || "Informe del proyecto");
+    appendText(cover,"p","pdf-meta","Generado el " + new Date().toLocaleDateString("es-CL"));
+    const metadata = document.createElement("div");
+    metadata.className = "pdf-meta";
+    metadata.textContent = `Alumno: ${state.project.alumno || "No especificado"} · Asignatura: ${state.project.asignatura || "No especificada"} · Número de lista: ${state.project.numeroLista || "No especificado"}`;
+    cover.appendChild(metadata);
+    root.appendChild(cover);
+
+    const context = element("div","pdf-section pdf-keep");
+    appendText(context,"h2","", "1. Análisis del problema");
+    appendText(context,"h3","","Contexto");
+    appendText(context,"p","",state.problem.contexto || "No se ha registrado el contexto.");
+    appendText(context,"h3","","Riesgos identificados");
+    appendText(context,"p","",state.problem.riesgos || "No se han registrado riesgos.");
+    root.appendChild(context);
+
+    const nist = element("div","pdf-section");
+    appendText(nist,"h2","","2. Matriz NIST CSF 2.0");
+    appendText(nist,"p","pdf-meta",`Total de controles registrados: ${state.nist.length}. Las descripciones personalizadas son responsabilidad del autor.`);
+    const nistTable = createTable(["ID","Función","Nombre","Descripción"],state.nist.map(item => [
+        item.id,
+        FUNCTION_NAMES[String(item.id).split(".")[0]] || "Personalizado",
+        item.name,
+        item.description
+    ]));
+    nist.appendChild(nistTable);
+    root.appendChild(nist);
+
+    const cia = element("div","pdf-section");
+    appendText(cia,"h2","","3. Análisis CIA");
+    cia.appendChild(createTable(["Dimensión","Descripción","Riesgo o impacto","Medida de protección"],state.cia.map(item => [
+        item.dimension,item.description,item.risk,item.measure
+    ])));
+    root.appendChild(cia);
+
+    const tests = element("div","pdf-section");
+    appendText(tests,"h2","","4. Pruebas técnicas P1–P8");
+    tests.appendChild(createTable(["Prueba","Título","Descripción","Estado","Evidencias"],state.tests.map(test => [
+        test.id,
+        test.title,
+        test.description,
+        test.status,
+        state.evidenceMeta.filter(item => item.test === test.id).length
+    ])));
+    root.appendChild(tests);
+
+    const evidenceSection = element("div","pdf-section");
+    appendText(evidenceSection,"h2","","5. Galería de evidencias");
+    if (!state.evidenceMeta.length) {
+        appendText(evidenceSection,"p","","No se han registrado evidencias.");
+    } else {
+        state.evidenceMeta.forEach(item => {
+            const card = element("div","pdf-evidence pdf-keep");
+            const title = appendText(card,"h3","",item.title);
+            const label = appendText(card,"p","pdf-meta",`Prueba asociada: ${item.test}`);
+            const description = appendText(card,"p","",item.description || "Sin descripción");
+            const image = document.createElement("img");
+            image.alt = item.title;
+            image.dataset.evidenceId = item.id;
+            image.style.background = "#f8fafc";
+            card.insertBefore(image,label);
+            evidenceSection.appendChild(card);
+        });
+    }
+    root.appendChild(evidenceSection);
+    return root;
+}
+
+async function generatePDF() {
+    if (typeof html2pdf !== "function") {
+        toast("No se pudo cargar html2pdf.js. Comprueba tu conexión a internet.", "error");
+        return;
+    }
+
+    const button = $("pdfBtn");
+    const original = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i><span class="button-text">Generando...</span>';
+
+    try {
+        const root = buildPDFDocument();
+        const imageNodes = [...root.querySelectorAll("img[data-evidence-id]")];
+        await Promise.all(imageNodes.map(async image => {
+            try {
+                const record = await getBlobRecord(image.dataset.evidenceId);
+                if (record && record.blob instanceof Blob) {
+                    image.src = await blobToDataURL(record.blob);
+                } else {
+                    const item = state.evidenceMeta.find(e => e.id === image.dataset.evidenceId);
+                    if (item?.legacyImage) image.src = item.legacyImage;
+                    else image.remove();
+                }
+            } catch (error) {
+                console.warn("No se pudo cargar imagen para PDF",error);
+                image.remove();
+            }
+        }));
+
+        root.style.display = "block";
+        root.style.width = "180mm";
+        root.style.padding = "10mm";
+        root.style.margin = "0";
+        root.style.background = "#ffffff";
+
+        /*
+         * Se evita que las tablas largas se corten arbitrariamente siempre
+         * que sea posible. Las filas pueden pasar a otra página si son altas.
+         */
+        const style = document.createElement("style");
+        style.textContent = `
+            #pdfRoot table { page-break-inside:auto; }
+            #pdfRoot thead { display:table-header-group; }
+            #pdfRoot tr { page-break-inside:avoid; }
+            #pdfRoot h2,#pdfRoot h3 { page-break-after:avoid; }
+            #pdfRoot p { overflow-wrap:anywhere; }
+            #pdfRoot .pdf-evidence { page-break-inside:avoid; break-inside:avoid; }
+            #pdfRoot img { max-width:100%; }
+        `;
+        root.appendChild(style);
+
+        await html2pdf().set({
+            margin:[8,8,10,8],
+            filename:`informe-${dateStamp()}.pdf`,
+            image:{type:"jpeg",quality:0.94},
+            html2canvas:{
+                scale:1.5,
+                useCORS:true,
+                allowTaint:false,
+                backgroundColor:"#ffffff",
+                logging:false,
+                scrollX:0,
+                scrollY:0
+            },
+            jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
+            pagebreak:{mode:["css","legacy"],avoid:[".pdf-keep",".pdf-evidence","tr"]}
+        }).from(root).save();
+
+        toast("PDF generado correctamente.");
+    } catch (error) {
+        console.error("Error generando PDF",error);
+        toast("No se pudo generar el PDF. Si hay muchas imágenes, intenta reducir su tamaño.", "error");
+    } finally {
+        $("pdfRoot").style.display = "none";
+        button.disabled = false;
+        button.innerHTML = original;
+    }
+}
+
+function bindEvents() {
+    document.querySelectorAll(".sidebar .nav-link[data-section]").forEach(link => {
+        link.addEventListener("click", () => navigate(link.dataset.section));
     });
-    $("#evidenceCount").textContent = `Mostrando ${visible} de 18 evidencias`;
-    if (!visible && !$("#evidenceEmpty")) {
-      const empty = document.createElement("div"); empty.id = "evidenceEmpty"; empty.className = "empty-state"; empty.textContent = "No se encontraron evidencias con esa búsqueda.";
-      $("#evidenceGrid").appendChild(empty);
-    } else if (visible && $("#evidenceEmpty")) $("#evidenceEmpty").remove();
-  });
 
-  const lightbox = $("#lightbox");
-  $$(".evidence-image").forEach(box => box.addEventListener("click", () => {
-    const img = $("img", box); if (!img || img.style.display === "none") { toast("No se encontró el archivo de imagen en esa ruta."); return; }
-    $("#lightboxImg").src = img.src;
-    $("#lightboxImg").alt = img.alt;
-    $("#lightboxTitle").textContent = img.alt;
-    $("#lightboxOpen").href = box.dataset.full;
-    lightbox.classList.add("open");
-  }));
-  function closeLightbox() { lightbox.classList.remove("open"); $("#lightboxImg").src = ""; }
-  $("#lightboxClose").addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    document.querySelectorAll("[data-go]").forEach(button => {
+        button.addEventListener("click", () => navigate(button.dataset.go));
+    });
 
-  $("#mobileMenu").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
-  $$(".nav a").forEach(a => a.addEventListener("click", () => {
-    $$(".nav a").forEach(n => n.classList.remove("active")); a.classList.add("active");
-    $("#sidebar").classList.remove("open");
-  }));
-  const sections = $$("main section[id]");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const link = $(`.nav a[href="#${entry.target.id}"]`);
-        if (link) { $$(".nav a").forEach(n => n.classList.remove("active")); link.classList.add("active"); }
-      }
-    }), {rootMargin: "-25% 0px -65% 0px"});
-    sections.forEach(section => observer.observe(section));
-  }
+    $("menuToggle").addEventListener("click",() => {
+        $("sidebar").classList.toggle("open");
+        $("sidebarOverlay").classList.toggle("show");
+    });
+    $("sidebarOverlay").addEventListener("click",() => {
+        $("sidebar").classList.remove("open");
+        $("sidebarOverlay").classList.remove("show");
+    });
 
-  applyProject(defaultProject);
-})();
+    $("projectForm").addEventListener("submit",event => {
+        event.preventDefault();
+        state.project = {
+            alumno:safeText($("alumno").value.trim(),180),
+            nombreProyecto:safeText($("nombreProyecto").value.trim(),250),
+            asignatura:safeText($("asignatura").value.trim(),180),
+            numeroLista:safeText($("numeroLista").value.trim(),30)
+        };
+        if (persist()) {
+            renderDashboard();
+            toast("Datos del proyecto guardados.");
+        }
+    });
+
+    $("problemForm").addEventListener("submit",event => {
+        event.preventDefault();
+        state.problem = {
+            contexto:safeText($("contexto").value,20000),
+            riesgos:safeText($("riesgos").value,20000)
+        };
+        if (persist()) toast("Análisis del problema guardado.");
+    });
+
+    $("addNistBtn").addEventListener("click",() => openNistEditor());
+    $("nistSearch").addEventListener("input",renderNist);
+    $("nistFunctionFilter").addEventListener("change",renderNist);
+
+    $("nistForm").addEventListener("submit",event => {
+        event.preventDefault();
+        const originalId = $("nistOriginalId").value;
+        const id = safeText($("nistId").value.trim(),60);
+        const name = safeText($("nistName").value.trim(),250);
+        const description = safeText($("nistDescription").value.trim(),10000);
+        if (!id || !name || !description) {
+            toast("Completa el ID, el nombre y la descripción.", "warning");
+            return;
+        }
+        if (state.nist.some(item => item.id.toLowerCase() === id.toLowerCase() && item.id !== originalId)) {
+            toast("Ya existe un control con ese ID.", "warning");
+            return;
+        }
+        if (originalId) {
+            const index = state.nist.findIndex(item => item.id === originalId);
+            if (index < 0) return;
+            state.nist[index] = {...state.nist[index],id,name,description};
+        } else {
+            state.nist.push({id,name,description,custom:true});
+        }
+        if (persist()) {
+            bsModals.nistModal.hide();
+            updateStateViews();
+            toast(originalId ? "Control actualizado." : "Control añadido.");
+        }
+    });
+
+    $("addCiaBtn").addEventListener("click",() => openCiaEditor());
+    $("ciaDimension").addEventListener("change",() => {
+        $("ciaCustomWrap").hidden = $("ciaDimension").value !== "Personalizado";
+        $("ciaCustom").required = $("ciaDimension").value === "Personalizado";
+    });
+
+    $("ciaForm").addEventListener("submit",event => {
+        event.preventDefault();
+        const originalId = $("ciaOriginalId").value;
+        const selectedDimension = $("ciaDimension").value;
+        const dimension = selectedDimension === "Personalizado" ? safeText($("ciaCustom").value.trim(),180) : selectedDimension;
+        const description = safeText($("ciaDescription").value.trim(),5000);
+        if (!dimension || !description) {
+            toast("Completa la dimensión y la descripción.", "warning");
+            return;
+        }
+        const item = {
+            id:originalId || "cia-"+crypto.randomUUID(),
+            dimension,
+            description,
+            risk:safeText($("ciaRisk").value.trim(),5000),
+            measure:safeText($("ciaMeasure").value.trim(),5000)
+        };
+        if (originalId) {
+            const index = state.cia.findIndex(existing => existing.id === originalId);
+            if (index < 0) return;
+            state.cia[index] = item;
+        } else {
+            state.cia.push(item);
+        }
+        if (persist()) {
+            bsModals.ciaModal.hide();
+            renderCIA();
+            toast(originalId ? "Análisis CIA actualizado." : "Análisis CIA añadido.");
+        }
+    });
+
+    $("addEvidenceBtn").addEventListener("click",() => {
+        $("evidenceForm").reset();
+        $("evidencePreviewWrap").hidden = true;
+        if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
+        pendingPreviewUrl = null;
+        bsModals.evidenceModal.show();
+    });
+
+    $("evidenceFile").addEventListener("change",event => {
+        const file = event.target.files?.[0];
+        if (!file) {
+            $("evidencePreviewWrap").hidden = true;
+            return;
+        }
+        try {
+            validateImage(file);
+            loadImagePreview(file);
+        } catch (error) {
+            event.target.value = "";
+            $("evidencePreviewWrap").hidden = true;
+            toast(error.message,"warning");
+        }
+    });
+
+    $("evidenceForm").addEventListener("submit",async event => {
+        event.preventDefault();
+        if (savingEvidence) return;
+        const file = $("evidenceFile").files?.[0];
+        const title = $("evidenceTitle").value.trim();
+        const description = $("evidenceDescription").value;
+        const test = $("evidenceTest").value;
+        if (!file || !title) {
+            toast("Selecciona una imagen e ingresa su título.", "warning");
+            return;
+        }
+        savingEvidence = true;
+        $("saveEvidenceBtn").disabled = true;
+        $("saveEvidenceBtn").innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Guardando...';
+        try {
+            await addEvidence(file,title,description,test);
+            bsModals.evidenceModal.hide();
+            await renderEvidenceGallery();
+            updateStateViews();
+            toast("Evidencia guardada correctamente.");
+        } catch (error) {
+            console.error(error);
+            toast(error.message || "No se pudo guardar la evidencia.", "error");
+        } finally {
+            savingEvidence = false;
+            $("saveEvidenceBtn").disabled = false;
+            $("saveEvidenceBtn").innerHTML = '<i class="fa-solid fa-cloud-arrow-up me-1"></i> Guardar evidencia';
+        }
+    });
+
+    $("evidenceSearch").addEventListener("input",renderEvidenceGallery);
+    $("evidenceFilter").addEventListener("change",renderEvidenceGallery);
+
+    $("testsList").addEventListener("change",event => {
+        const select = event.target.closest(".test-status");
+        if (!select) return;
+        const test = state.tests.find(item => item.id === select.dataset.testId);
+        if (!test) return;
+        test.status = ["Pendiente","Aprobada","Fallida"].includes(select.value) ? select.value : "Pendiente";
+        persist();
+        renderTests();
+        renderDashboard();
+        toast("Estado de la prueba actualizado.");
+    });
+
+    document.body.addEventListener("click",event => {
+        const actionElement = event.target.closest("[data-action]");
+        if (!actionElement) return;
+        const action = actionElement.dataset.action;
+        const id = actionElement.dataset.id;
+        if (action === "edit-nist") openNistEditor(id);
+        else if (action === "delete-nist") deleteNist(id);
+        else if (action === "edit-cia") openCiaEditor(id);
+        else if (action === "delete-cia") deleteCia(id);
+        else if (action === "delete-evidence") deleteEvidence(id);
+        else if (action === "open-evidence") openLightbox(id);
+        else if (action === "new-evidence") $("addEvidenceBtn").click();
+    });
+
+    $("confirmDeleteBtn").addEventListener("click",performConfirmedAction);
+    $("exportBtn").addEventListener("click",exportJSON);
+    $("sidebarExport").addEventListener("click",exportJSON);
+    $("importBtn").addEventListener("click",() => $("importFile").click());
+    $("sidebarImport").addEventListener("click",() => $("importFile").click());
+    $("importFile").addEventListener("change",event => importJSONFile(event.target.files?.[0]));
+    $("pdfBtn").addEventListener("click",generatePDF);
+
+    $("lightboxModal").addEventListener("hidden.bs.modal",() => {
+        if (currentEvidenceUrl && currentEvidenceUrl.startsWith("blob:")) URL.revokeObjectURL(currentEvidenceUrl);
+        currentEvidenceUrl = null;
+        $("lightboxImage").removeAttribute("src");
+    });
+    $("evidenceModal").addEventListener("hidden.bs.modal",() => {
+        if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
+        pendingPreviewUrl = null;
+        $("evidencePreview").removeAttribute("src");
+        $("evidencePreviewWrap").hidden = true;
+    });
+
+    window.addEventListener("beforeunload",cleanEvidenceUrls);
+}
+
+async function initialize() {
+    setupModals();
+    loadState();
+    fillProjectForm();
+    bindEvents();
+    updateStateViews();
+
+    try {
+        await openDatabase();
+        /*
+         * Reconcilia las evidencias con IndexedDB: los metadatos se mantienen
+         * aunque un archivo se haya borrado manualmente del navegador.
+         */
+        await renderEvidenceGallery();
+        toast("Proyecto listo. Los datos se almacenan en este navegador.");
+    } catch (error) {
+        console.error(error);
+        toast("No se pudo inicializar el almacenamiento de imágenes. Comprueba la configuración del navegador.", "error");
+        $("evidenceGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-database d-block"></i><h3>Almacenamiento no disponible</h3><p>Para gestionar evidencias, abre la aplicación en un navegador compatible y con almacenamiento habilitado.</p></div>`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded",initialize);
 </script>
 </body>
 </html>
