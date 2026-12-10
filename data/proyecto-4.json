@@ -1,1 +1,646 @@
-{}
+{
+  "project": {
+    "alumno": "Roger César Campos Guthrie",
+    "nombreProyecto": "Centro Médico ValleSalud",
+    "asignatura": "TI3062 Gestión de Seguridad de la Información",
+    "numeroLista": "4"
+  },
+  "problem": {
+    "contexto": "Proyecto académico de gestión de atenciones médicas en AWS Academy. Apache/PHP público y MariaDB privada, con segmentación, roles, MFA y respaldos. Solo datos ficticios.",
+    "riesgos": "Exposición de información clínica, acceso no autorizado, alteración de registros, pérdida de datos y caída del servicio. Riesgos residuales: HTTP sin autenticación, auditoría y recuperación SQL pendientes."
+  },
+  "extras": {
+    "plan": [
+      [
+        "Diseño y segmentación VPC",
+        "Roger",
+        "08/12/2026",
+        "Completada",
+        "E01–09: dos subredes, SG y rutas."
+      ],
+      [
+        "Despliegue Apache/PHP y MariaDB",
+        "Roger",
+        "08–10/12/2026",
+        "Completada",
+        "E17–20; ValleSalud V2."
+      ],
+      [
+        "Roles, MFA y firewall",
+        "Roger",
+        "08/12/2026",
+        "Parcial",
+        "E10–14; falta prueba negativa y UFW BD."
+      ],
+      [
+        "Cifrado y respaldos",
+        "Roger",
+        "08/12/2026",
+        "Parcial",
+        "E13,15,16; falta prueba LUKS cerrado y restauración SQL."
+      ],
+      [
+        "Validación de red",
+        "Roger",
+        "10/12/2026",
+        "Completada",
+        "E20–23; E19 es prueba local."
+      ],
+      [
+        "Auditoría y cierre",
+        "Roger",
+        "10/12/2026",
+        "Pendiente",
+        "Validar auditd, sudo denegado y pruebas restantes."
+      ]
+    ],
+    "req": [
+      [
+        "RF01",
+        "RF",
+        "Registrar y listar atenciones",
+        "P1: inserción y listado desde navegador"
+      ],
+      [
+        "RF02",
+        "RF",
+        "Gestionar pacientes y especialidades",
+        "E18,20: 3 pacientes y 55 especialidades"
+      ],
+      [
+        "RF03",
+        "RF",
+        "Consultar MariaDB desde web",
+        "P3: E20"
+      ],
+      [
+        "RNF01",
+        "RNF",
+        "BD privada sin Internet",
+        "P2/P4: E03,04,08,09,21,22"
+      ],
+      [
+        "RNF02",
+        "RNF",
+        "Acceso administrativo restringido y MFA",
+        "E10–14; P5/P6 pendientes"
+      ],
+      [
+        "RNF03",
+        "RNF",
+        "Cifrado y recuperación",
+        "E13,15,16; P8 pendiente"
+      ],
+      [
+        "RNF04",
+        "RNF",
+        "Auditoría y mínimo privilegio",
+        "E10,23; P7 pendiente"
+      ],
+      [
+        "RNF05",
+        "RNF",
+        "Confidencialidad clínica",
+        "Solo datos ficticios; HTTPS y autenticación web pendientes"
+      ]
+    ],
+    "cloud": [
+      [
+        "AWS",
+        "VPC, EC2, SG, EBS y snapshots; entorno académico disponible",
+        "Responsabilidad compartida; límites del laboratorio",
+        "Elegido por disponibilidad AWS Academy; costo real no medido."
+      ],
+      [
+        "Azure",
+        "VNet, VM, NSG y discos administrados",
+        "Requiere entorno y adaptación",
+        "Alternativa conceptual; sin cotización."
+      ],
+      [
+        "Google Cloud",
+        "VPC, Compute Engine y reglas de firewall",
+        "Requiere entorno y adaptación",
+        "Alternativa conceptual; sin cotización."
+      ]
+    ],
+    "arquitectura": [
+      [
+        "VPC-4",
+        "10.0.0.0/16",
+        "us-east-1a; segmentación pública/privada",
+        "E01,08"
+      ],
+      [
+        "subnet-publica-4",
+        "10.0.4.0/24",
+        "rt-publica-4 hacia IGW-4",
+        "E01,05"
+      ],
+      [
+        "subnet-privada-4",
+        "10.0.5.0/24",
+        "rt-privada-4 solo ruta local",
+        "E06,08"
+      ],
+      [
+        "web-4",
+        "10.0.4.229 / 52.206.242.22",
+        "Ubuntu, Apache, PHP; t3.micro",
+        "E04,05,18,20,22"
+      ],
+      [
+        "bd-4",
+        "10.0.5.30",
+        "Ubuntu, MariaDB 3306; sin IP pública",
+        "E03,04,06,17,20,21"
+      ],
+      [
+        "sg-web-4",
+        "sg-09ef7d78ee25e5fd7",
+        "80/443 públicos; SSH restringido según captura histórica; revisar regla actual",
+        "E02,12"
+      ],
+      [
+        "sg-bd-4",
+        "sg-0f4937f2ec0ac36d1",
+        "22 y 3306 desde SG web; sin reglas de salida",
+        "E03,09"
+      ],
+      [
+        "EBS y LUKS",
+        "/respaldos",
+        "LUKS2 en web; snapshot de respaldo BD completado",
+        "E13,16"
+      ]
+    ],
+    "controles": [
+      [
+        "AC-2",
+        "Administración de cuentas",
+        "Cuentas admin4, dev4 y auditor4 separadas; falta ciclo de vida formal.",
+        "Parcial",
+        "E10"
+      ],
+      [
+        "AC-3",
+        "Control de acceso",
+        "SG restringe BD; usuario SQL limitado por origen. Aplicación pública sin autenticación.",
+        "Parcial",
+        "E03,20,22,23"
+      ],
+      [
+        "AC-6",
+        "Mínimo privilegio",
+        "sudoers por rol y usuario SQL SELECT/INSERT/UPDATE; revisar escapes de journalctl y prueba negativa.",
+        "Parcial",
+        "E10,20,23; P7 pendiente"
+      ],
+      [
+        "IA-2(1)",
+        "MFA para cuentas privilegiadas",
+        "Acceso admin web solicita contraseña y código; falta rechazo sin TOTP y alcance completo.",
+        "Parcial",
+        "E11,14"
+      ],
+      [
+        "SC-7",
+        "Protección de límites de red",
+        "Segmentación, SG BD sin salida y ruta local; pruebas de aislamiento exitosas.",
+        "Implementado en alcance de red probado",
+        "E01–09,20–22"
+      ],
+      [
+        "SC-28",
+        "Protección de información en reposo",
+        "LUKS2 montado en web; no acredita cifrado de todos los datos ni prueba cerrado.",
+        "Parcial",
+        "E13"
+      ],
+      [
+        "AU-2",
+        "Registro de eventos",
+        "UFW logging low y permisos de consulta de logs; falta política y eventos auditd.",
+        "Parcial",
+        "E10,12"
+      ],
+      [
+        "AU-12",
+        "Generación de registros de auditoría",
+        "No hay captura de auditd ni eventos generados.",
+        "Pendiente",
+        "P7 pendiente"
+      ],
+      [
+        "CP-9",
+        "Respaldo de información",
+        "Archivo tar de MariaDB y snapshot EBS completado; verificar periodicidad y consistencia.",
+        "Parcial",
+        "E15,16"
+      ],
+      [
+        "CP-10",
+        "Recuperación del sistema",
+        "Restauración de archivo de prueba exitosa al segundo intento; falta recuperación funcional SQL.",
+        "Parcial",
+        "E15"
+      ]
+    ],
+    "bitacora": [
+      [
+        "08/12/2026",
+        "AWS",
+        "Creación de VPC, EC2 y SG",
+        "E01–09"
+      ],
+      [
+        "08/12/2026",
+        "web-4",
+        "Roles, sudoers, MFA, UFW y LUKS",
+        "E10–14"
+      ],
+      [
+        "08/12/2026",
+        "bd-4",
+        "Backup, restauración de archivo y snapshot",
+        "E15–17"
+      ],
+      [
+        "10/12/2026",
+        "web-4",
+        "ValleSalud V2 y configuración PDO fuera del docroot",
+        "E18,20; 3 pacientes, 55 especialidades, 4 atenciones"
+      ],
+      [
+        "10/12/2026",
+        "bd-4 / Windows",
+        "Pruebas de aislamiento y acceso restringido",
+        "E21–23; E19 solo local"
+      ]
+    ],
+    "residual": [
+      [
+        "HTTP sin autenticación clínica",
+        "Alta",
+        "Alto",
+        "Datos exclusivamente ficticios",
+        "Alto para uso real"
+      ],
+      [
+        "Credenciales previamente expuestas",
+        "Media",
+        "Alto",
+        "Configuración fuera de docroot",
+        "Medio/alto hasta rotación"
+      ],
+      [
+        "Fallo de instancia única",
+        "Media",
+        "Alto",
+        "Backup y snapshot",
+        "Medio/alto"
+      ],
+      [
+        "Auditoría incompleta",
+        "Media",
+        "Alto",
+        "Logs UFW y roles",
+        "Medio/alto"
+      ],
+      [
+        "Restauración SQL no validada",
+        "Media",
+        "Alto",
+        "Backup y prueba de archivo",
+        "Medio/alto"
+      ]
+    ],
+    "gobierno": [
+      [
+        "Administración de infraestructura",
+        "admin4",
+        "Cambios autorizados, MFA y revisión de SG",
+        "Revisión por cambio"
+      ],
+      [
+        "Desarrollo",
+        "dev4",
+        "Reinicio Apache y consulta de logs según sudoers",
+        "Revisar privilegios"
+      ],
+      [
+        "Auditoría",
+        "auditor4",
+        "Consulta de logs; sin cambios autorizados",
+        "Revisión periódica propuesta"
+      ],
+      [
+        "Datos clínicos",
+        "Responsable del proyecto",
+        "Solo datos ficticios; no publicar secretos",
+        "Antes de cada publicación"
+      ],
+      [
+        "Continuidad",
+        "Administrador",
+        "Verificar backups, snapshots y restauración",
+        "Periodicidad a formalizar"
+      ]
+    ],
+    "mejoras": [
+      [
+        "HTTP y acceso anónimo",
+        "Implementar TLS y autenticación antes de uso real",
+        "Roger",
+        "Antes de producción",
+        "Pendiente"
+      ],
+      [
+        "E19 local",
+        "Reemplazar por captura desde web-4",
+        "Roger",
+        "Cierre evaluación",
+        "Pendiente"
+      ],
+      [
+        "P2 sin nmap",
+        "Ejecutar escaneo autorizado y documentar ausencia de IP pública",
+        "Roger",
+        "Cierre evaluación",
+        "Pendiente"
+      ],
+      [
+        "P5/P6/P7/P8",
+        "Ejecutar pruebas negativas y auditd; LUKS cerrado en ventana segura",
+        "Roger",
+        "Cierre evaluación",
+        "Pendiente"
+      ],
+      [
+        "Credenciales expuestas",
+        "Rotar contraseña SQL y revisar permisos",
+        "Roger",
+        "Prioritario",
+        "Pendiente"
+      ],
+      [
+        "Backup físico",
+        "Validar restauración SQL en entorno separado y cron",
+        "Roger",
+        "Antes de producción",
+        "Pendiente"
+      ]
+    ]
+  },
+  "officialTests": [
+    {
+      "command": "Navegador HTTP; registrar y listar atención ficticia",
+      "result": "E18 muestra resumen con 4 atenciones; falta captura de inserción y listado de la misma atención.",
+      "controls": "AC-3",
+      "status": "Pendiente"
+    },
+    {
+      "command": "Test-NetConnection IP pública y privada -Port 3306",
+      "result": "E22: 80 True, 3306 False en ambos destinos; E03/04 sin IP pública. Falta nmap exigido.",
+      "controls": "SC-7",
+      "status": "Pendiente"
+    },
+    {
+      "command": "mysql -h 10.0.5.30 -u user_web_4 -p ti3062_4; SELECT @@hostname; SELECT CURRENT_USER(); SHOW TABLES; SELECT COUNT(*)",
+      "result": "E20: bd-4, usuario autorizado desde 10.0.4.229; 3 pacientes, 55 especialidades, 4 atenciones. PDO también verificado en sesión.",
+      "controls": "AC-3, AC-6, SC-7",
+      "status": "Aprobada"
+    },
+    {
+      "command": "ping -c 4 -W 2 8.8.8.8; curl -I --max-time 10 https://www.google.com; nc -zv -w 5 1.1.1.1 443",
+      "result": "E21: 100% pérdida ICMP y timeout HTTPS/TCP desde bd-4.",
+      "controls": "SC-7",
+      "status": "Aprobada"
+    },
+    {
+      "command": "Probar SSH solo contraseña y root",
+      "result": "No consta prueba específica; rechazo de ubuntu no equivale a ambas pruebas.",
+      "controls": "AC-2, AC-3",
+      "status": "Pendiente"
+    },
+    {
+      "command": "Intentar SSH admin sin TOTP",
+      "result": "E11/14 muestran acceso exitoso con código; falta rechazo sin código.",
+      "controls": "IA-2(1)",
+      "status": "Pendiente"
+    },
+    {
+      "command": "Probar sudo no autorizado y consultar auditd",
+      "result": "E10 muestra configuración sudoers; falta denegación auditada.",
+      "controls": "AC-6, AU-2, AU-12",
+      "status": "Pendiente"
+    },
+    {
+      "command": "Verificar lectura de volumen LUKS cerrado",
+      "result": "E13 muestra LUKS2 abierto y montado; falta prueba cerrado.",
+      "controls": "SC-28",
+      "status": "Pendiente"
+    }
+  ],
+  "evidenceMeta": [
+    {
+      "id": "repo-ev-01",
+      "title": "01-mapa-vpc-4",
+      "description": "Mapa VPC y rutas",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/01-mapa-vpc-4.png"
+    },
+    {
+      "id": "repo-ev-02",
+      "title": "02-sg-web-4",
+      "description": "SG web histórico; SSH /32, HTTP/HTTPS públicos",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/02-sg-web-4.png"
+    },
+    {
+      "id": "repo-ev-03",
+      "title": "03-sg-bd-4",
+      "description": "SG BD: 22/3306 desde SG web",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/03-sg-bd-4.png"
+    },
+    {
+      "id": "repo-ev-04",
+      "title": "04-instancias-ec2-4",
+      "description": "EC2 activas; BD sin IP pública",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/04-instancias-ec2-4.png"
+    },
+    {
+      "id": "repo-ev-05",
+      "title": "05-terminal-web-4",
+      "description": "IP privada web",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/05-terminal-web-4.png"
+    },
+    {
+      "id": "repo-ev-06",
+      "title": "06-terminal-bd-4",
+      "description": "IP privada BD",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/06-terminal-bd-4.png"
+    },
+    {
+      "id": "repo-ev-07",
+      "title": "07-acceso-bastion-bd-4",
+      "description": "Acceso SSH mediante alias; captura histórica",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/07-acceso-bastion-bd-4.png"
+    },
+    {
+      "id": "repo-ev-08",
+      "title": "08-rt-privada-aislada",
+      "description": "Ruta privada solo local",
+      "test": "P4",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/08-rt-privada-aislada.png"
+    },
+    {
+      "id": "repo-ev-09",
+      "title": "09-sg-bd-4-sin-salida",
+      "description": "SG BD sin salida",
+      "test": "P4",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/09-sg-bd-4-sin-salida.png"
+    },
+    {
+      "id": "repo-ev-10",
+      "title": "10-usuarios-grupos-sudoers-web-4",
+      "description": "Tres roles y sudoers",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/10-usuarios-grupos-sudoers-web-4.png"
+    },
+    {
+      "id": "repo-ev-11",
+      "title": "11-mfa-ssh-web-4",
+      "description": "MFA web exitoso",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/11-mfa-ssh-web-4.png"
+    },
+    {
+      "id": "repo-ev-12",
+      "title": "12-ufw-web-4",
+      "description": "UFW web activo",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/12-ufw-web-4.png"
+    },
+    {
+      "id": "repo-ev-13",
+      "title": "13-luks-web-4",
+      "description": "LUKS2 abierto y montado",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/13-luks-web-4.png"
+    },
+    {
+      "id": "repo-ev-14",
+      "title": "14-mfa-ssh-web-4",
+      "description": "Segundo acceso MFA web",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/14-mfa-ssh-web-4.png"
+    },
+    {
+      "id": "repo-ev-15",
+      "title": "15-prueba-restauracion-4",
+      "description": "Restauración de archivo de prueba; no SQL",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/15-prueba-restauracion-4.png"
+    },
+    {
+      "id": "repo-ev-16",
+      "title": "16-snapshot-ebs-4",
+      "description": "Snapshot EBS completado",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/16-snapshot-ebs-4.png"
+    },
+    {
+      "id": "repo-ev-17",
+      "title": "17-configuracion-bd-4",
+      "description": "MariaDB escucha 3306",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/17-configuracion-bd-4.png"
+    },
+    {
+      "id": "repo-ev-18",
+      "title": "18-app-web-4",
+      "description": "ValleSalud V2; resumen 4/3/55",
+      "test": "P1",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/18-app-web-4.png"
+    },
+    {
+      "id": "repo-ev-19",
+      "title": "19-conectividad-web-bd-4",
+      "description": "Prueba local bd-4 hacia sí misma; no demuestra enlace web",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/19-conectividad-web-bd-4.png"
+    },
+    {
+      "id": "repo-ev-20",
+      "title": "20-conexion-mariadb-4",
+      "description": "SQL desde web a bd-4; P3 aprobado",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/20-conexion-mariadb-4.png"
+    },
+    {
+      "id": "repo-ev-21",
+      "title": "21-prueba-bd-sin-internet-4",
+      "description": "BD sin Internet; P4 aprobado",
+      "test": "P4",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/21-prueba-bd-sin-internet-4.png"
+    },
+    {
+      "id": "repo-ev-22",
+      "title": "22-prueba-acceso-externo-4",
+      "description": "HTTP accesible; 3306 no accesible; falta nmap",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/22-prueba-acceso-externo-4.png"
+    },
+    {
+      "id": "repo-ev-23",
+      "title": "23-restriccion-usuario-mariadb-4",
+      "description": "MariaDB rechaza origen bd-4 para usuario web",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/23-restriccion-usuario-mariadb-4.png"
+    }
+  ],
+  "selectedNist": [
+    "GV.OC-01",
+    "GV.RR-01",
+    "ID.AM-01",
+    "ID.AM-02",
+    "ID.AM-03",
+    "ID.RA-01",
+    "PR.AA-01",
+    "PR.AA-03",
+    "PR.AA-05",
+    "PR.DS-01",
+    "PR.DS-11",
+    "PR.IR-01",
+    "RC.RP-01"
+  ]
+}
