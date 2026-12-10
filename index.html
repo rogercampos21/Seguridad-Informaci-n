@@ -321,6 +321,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 @media(prefers-reduced-motion:reduce) { .sidebar,.sidebar .nav-link,.evidence-card,.btn { transition:none; } .evidence-card:hover { transform:none; } }
 }
 
+@media screen {.sidebar{overflow-y:auto}.page-section .form-label:has(textarea),.page-section .form-label:has(select){display:block;width:100%}.page-section .form-label textarea,.page-section .form-label select{margin-top:6px}.page-section details summary{cursor:pointer;padding:12px}.page-section [data-extra] textarea{min-height:80px}}
 </style>
 </head>
 <body>
@@ -344,6 +345,15 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
     <a class="nav-link" href="#section-cia" data-section="cia"><i class="fa-solid fa-lock"></i> Análisis CIA</a>
     <a class="nav-link" href="#section-evidencias" data-section="evidencias"><i class="fa-solid fa-images"></i> Galería de Evidencias</a>
     <a class="nav-link" href="#section-pruebas" data-section="pruebas"><i class="fa-solid fa-list-check"></i> Pruebas P1–P8</a>
+<a class="nav-link" href="#section-plan" data-section="plan"><i class="fa-solid fa-folder-open"></i> Planificación</a>
+<a class="nav-link" href="#section-req" data-section="req"><i class="fa-solid fa-folder-open"></i> Requerimientos RF/RNF</a>
+<a class="nav-link" href="#section-cloud" data-section="cloud"><i class="fa-solid fa-folder-open"></i> Alternativas cloud</a>
+<a class="nav-link" href="#section-arquitectura" data-section="arquitectura"><i class="fa-solid fa-folder-open"></i> Arquitectura AWS</a>
+<a class="nav-link" href="#section-controles" data-section="controles"><i class="fa-solid fa-folder-open"></i> NIST SP 800-53 Rev. 5</a>
+<a class="nav-link" href="#section-bitacora" data-section="bitacora"><i class="fa-solid fa-folder-open"></i> Bitácora de implementación</a>
+<a class="nav-link" href="#section-residual" data-section="residual"><i class="fa-solid fa-folder-open"></i> Riesgos residuales</a>
+<a class="nav-link" href="#section-gobierno" data-section="gobierno"><i class="fa-solid fa-folder-open"></i> Gobierno TI</a>
+<a class="nav-link" href="#section-mejoras" data-section="mejoras"><i class="fa-solid fa-folder-open"></i> Acciones de mejora</a>
 
     <div class="nav-heading">Datos</div>
     <a class="nav-link" id="sidebarExport"><i class="fa-solid fa-file-export"></i> Exportar respaldo</a>
@@ -489,7 +499,16 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
         </section>
 
         <!-- NIST -->
-        <section class="page-section" id="section-nist">
+        <section class="page-section" id="section-plan"><div class="page-heading"><h2>Planificación</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="plan">+ Agregar ficha</button><div id="extra-plan"></div></section>
+<section class="page-section" id="section-req"><div class="page-heading"><h2>Requerimientos RF/RNF</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="req">+ Agregar ficha</button><div id="extra-req"></div></section>
+<section class="page-section" id="section-cloud"><div class="page-heading"><h2>Alternativas cloud</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="cloud">+ Agregar ficha</button><div id="extra-cloud"></div></section>
+<section class="page-section" id="section-arquitectura"><div class="page-heading"><h2>Arquitectura AWS</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="arquitectura">+ Agregar ficha</button><div id="extra-arquitectura"></div></section>
+<section class="page-section" id="section-controles"><div class="page-heading"><h2>NIST SP 800-53 Rev. 5</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><div class="card mb-3"><div class="card-body"><p>Selección inicial de controles pertinentes (no es el catálogo completo). Puedes agregar otros manualmente.</p><select id="officialControlSelect" class="form-select mb-2"><option value="0">AC-2 — Administración de cuentas</option><option value="1">AC-3 — Control de acceso</option><option value="2">AC-6 — Mínimo privilegio</option><option value="3">IA-2(1) — MFA para cuentas privilegiadas</option><option value="4">SC-7 — Protección de límites de red</option><option value="5">SC-28 — Protección de información en reposo</option><option value="6">AU-2 — Registro de eventos</option><option value="7">AU-12 — Generación de registros de auditoría</option><option value="8">CP-9 — Respaldo de información</option><option value="9">CP-10 — Recuperación del sistema</option></select><button id="addOfficialControl" class="btn btn-primary">Incorporar control</button></div></div><button class="btn btn-primary mb-3" data-add-extra="controles">+ Agregar ficha</button><div id="extra-controles"></div></section>
+<section class="page-section" id="section-bitacora"><div class="page-heading"><h2>Bitácora de implementación</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="bitacora">+ Agregar ficha</button><div id="extra-bitacora"></div></section>
+<section class="page-section" id="section-residual"><div class="page-heading"><h2>Riesgos residuales</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="residual">+ Agregar ficha</button><div id="extra-residual"></div></section>
+<section class="page-section" id="section-gobierno"><div class="page-heading"><h2>Gobierno TI</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="gobierno">+ Agregar ficha</button><div id="extra-gobierno"></div></section>
+<section class="page-section" id="section-mejoras"><div class="page-heading"><h2>Acciones de mejora</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="mejoras">+ Agregar ficha</button><div id="extra-mejoras"></div></section>
+<section class="page-section" id="section-nist">
             <div class="page-heading"><h2>Matriz NIST CSF 2.0</h2><p>Administra las subcategorías del marco de ciberseguridad y documenta los controles seleccionados.</p></div>
             <div class="row g-3 mb-3" id="nistFunctionCards"></div>
             <div class="card">
@@ -554,7 +573,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
             <div class="page-heading"><h2>Pruebas Técnicas P1–P8</h2><p>Controla el estado de las verificaciones y relaciona las evidencias con cada prueba.</p></div>
             <div class="card">
                 <div class="card-header"><h3 class="section-title">Plan de pruebas</h3><div class="section-description">Selecciona el estado correspondiente a cada verificación.</div></div>
-                <div id="testsList"></div>
+                <h3 class="section-title mb-3">Pruebas oficiales de la pauta</h3><div id="officialTests"></div><details><summary>Registros anteriores (conservar para revisión)</summary><div id="testsList"></div></details>
                 <div class="card-body">
                     <div class="d-flex justify-content-between mb-2"><span class="fw-bold">Avance general</span><strong id="testsProgressText">0%</strong></div>
                     <div class="progress"><div class="progress-bar" id="testsProgressBar" style="width:0%"></div></div>
@@ -819,9 +838,32 @@ const CIA_DEFAULTS = [
     {id:"cia-disp", dimension:"Disponibilidad", description:"Garantizar que los usuarios autorizados accedan a los servicios y datos cuando los necesiten.", risk:"Interrupciones, pérdida de acceso, fallos técnicos o ataques de denegación de servicio.", measure:"Copias de seguridad verificadas, monitoreo, redundancia y planes de recuperación."}
 ];
 
+
+const EXTRA_MODULES=[["plan","Planificación",["Tarea","Responsable","Fecha","Estado","Detalle"]],["req","Requerimientos RF/RNF",["Código","Tipo (RF/RNF)","Requerimiento","Criterio de aceptación"]],["cloud","Alternativas cloud",["Proveedor","Ventajas","Desventajas","Costos y justificación"]],["arquitectura","Arquitectura AWS",["Recurso","Dirección o identificador","Configuración","Verificación"]],["controles","NIST SP 800-53 Rev. 5",["Control","Nombre","Aplicación y justificación","Estado","Pruebas y evidencias"]],["bitacora","Bitácora de implementación",["Fecha","Servidor o recurso","Actividad","Resultado"]],["residual","Riesgos residuales",["Riesgo","Probabilidad","Impacto","Control mitigador","Riesgo residual"]],["gobierno","Gobierno TI",["Política o responsabilidad","Responsable","Procedimiento","Seguimiento"]],["mejoras","Acciones de mejora",["Hallazgo","Acción","Responsable","Plazo","Estado"]]];
+const OFFICIAL_TESTS=[["Acceso a la aplicación desde Internet","Inserta y lista registros"],["Escaneo externo de la BD con nmap","Sin acceso"],["Conexión web a BD","Exitosa desde web-4"],["Salida a Internet desde bd-4","Falla"],["SSH con contraseña o como root","Rechazado"],["SSH administrativo sin TOTP","Rechazado"],["Comando no autorizado en sudoers","Denegado y auditado"],["Lectura del volumen LUKS cerrado","Datos ilegibles"]];
+const CONTROL_OPTIONS=[["AC-2","Administración de cuentas"],["AC-3","Control de acceso"],["AC-6","Mínimo privilegio"],["IA-2(1)","MFA para cuentas privilegiadas"],["SC-7","Protección de límites de red"],["SC-28","Protección de información en reposo"],["AU-2","Registro de eventos"],["AU-12","Generación de registros de auditoría"],["CP-9","Respaldo de información"],["CP-10","Recuperación del sistema"]];
+function normalizeExtras(raw,base){
+ base.extras={}; for(const [key,,fields] of EXTRA_MODULES){const rows=raw.extras?.[key];base.extras[key]=Array.isArray(rows)?rows.filter(Array.isArray).map(row=>fields.map((_,i)=>safeText(row[i],20000))):[];}
+ base.officialTests=OFFICIAL_TESTS.map((_,i)=>{const t=raw.officialTests?.[i]||{};return {command:safeText(t.command),result:safeText(t.result),controls:safeText(t.controls),status:["Pendiente","Aprobada","Fallida"].includes(t.status)?t.status:"Pendiente"};});
+}
+function renderExtras(){
+ for(const [key,title,fields] of EXTRA_MODULES){
+ const host=$("extra-"+key);if(!host)continue;
+ const rows=state.extras[key];
+ host.innerHTML='<p class="text-muted-custom">'+rows.length+' registros guardados. Puedes agregar, editar o eliminar cada ficha.</p>'+rows.map((row,i)=>'<div class="card mb-3"><div class="card-body"><form data-extra="'+key+'" data-row="'+i+'"><div class="row g-3">'+fields.map((label,j)=>'<div class="col-md-6"><label class="form-label">'+escapeHTML(label)+'<textarea class="form-control" rows="2" name="f'+j+'">'+escapeHTML(row[j])+'</textarea></label></div>').join("")+'</div><div class="d-flex gap-2 mt-3"><button class="btn btn-primary" type="submit">Guardar cambios</button><button class="btn btn-outline-danger" type="button" data-remove-extra="'+key+'" data-row="'+i+'">Eliminar</button></div></form></div></div>').join("");
+ }
+ $("officialTests").innerHTML=OFFICIAL_TESTS.map(([title,expected],i)=>{const t=state.officialTests[i];return '<div class="card mb-3"><div class="card-body"><h3 class="section-title">P'+(i+1)+' · '+escapeHTML(title)+'</h3><p>Resultado esperado: '+escapeHTML(expected)+'</p><form data-official="'+i+'"><div class="row g-3">'+[["command","Comando o procedimiento"],["result","Resultado obtenido"],["controls","Controles NIST asociados"]].map(([k,l])=>'<div class="col-md-6"><label class="form-label">'+l+'<textarea class="form-control" name="'+k+'" rows="3">'+escapeHTML(t[k])+'</textarea></label></div>').join("")+'<div class="col-md-6"><label class="form-label">Estado<select class="form-select" name="status">'+["Pendiente","Aprobada","Fallida"].map(v=>'<option '+(t.status===v?'selected':'')+'>'+v+'</option>').join("")+'</select></label></div></div><p class="mt-2">Evidencias con etiqueta P'+(i+1)+': '+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+' (revisar correspondencia de capturas anteriores).</p><button class="btn btn-primary">Guardar prueba</button></form></div></div>';}).join("");
+}
+function bindExtras(){
+ document.addEventListener("submit",e=>{const f=e.target;if(f.matches("[data-extra]")){e.preventDefault();const key=f.dataset.extra,i=Number(f.dataset.row),fields=EXTRA_MODULES.find(m=>m[0]===key)[2];state.extras[key][i]=fields.map((_,j)=>safeText(f.elements["f"+j].value));if(persist())toast("Ficha guardada.");}else if(f.matches("[data-official]")){e.preventDefault();const i=Number(f.dataset.official);state.officialTests[i]=Object.fromEntries(["command","result","controls","status"].map(k=>[k,safeText(f.elements[k].value)]));if(persist()){renderDashboard();toast("Prueba guardada.");}}});
+ document.addEventListener("click",e=>{const a=e.target.closest("[data-add-extra],[data-remove-extra],#addOfficialControl");if(!a)return;if(a.id==="addOfficialControl"){const c=CONTROL_OPTIONS[Number($("officialControlSelect").value)];if(c&&!state.extras.controles.some(r=>r[0]===c[0]))state.extras.controles.push([...c,"","Pendiente",""]);else return;}else if(a.dataset.addExtra){const k=a.dataset.addExtra;state.extras[k].push(EXTRA_MODULES.find(m=>m[0]===k)[2].map(()=>""));}else if(confirm("¿Eliminar esta ficha?"))state.extras[a.dataset.removeExtra].splice(Number(a.dataset.row),1);else return;persist();renderExtras();});
+}
+
 function freshState() {
     return {
         version: 1,
+        extras: Object.fromEntries(EXTRA_MODULES.map(m=>[m[0],[]])),
+        officialTests: OFFICIAL_TESTS.map(()=>({command:"",result:"",controls:"",status:"Pendiente"})),
         project: {alumno:"", nombreProyecto:"", asignatura:"", numeroLista:""},
         problem: {contexto:"", riesgos:""},
         selectedNist: [],
@@ -999,6 +1041,7 @@ function normalizeImportedData(raw) {
     }
 
     base.updatedAt = typeof raw.updatedAt === "string" && !Number.isNaN(Date.parse(raw.updatedAt)) ? raw.updatedAt : new Date().toISOString();
+    normalizeExtras(raw,base);
     return base;
 }
 
@@ -1099,7 +1142,7 @@ function setupModals() {
 }
 
 function navigate(section) {
-    const allowed = ["dashboard","proyecto","problema","nist","cia","evidencias","pruebas"];
+    const allowed = ["dashboard","proyecto","problema","nist","cia","evidencias","pruebas",...EXTRA_MODULES.map(m=>m[0])];
     if (!allowed.includes(section)) section = "dashboard";
     document.querySelectorAll(".page-section").forEach(element => element.classList.toggle("active",element.id === "section-"+section));
     document.querySelectorAll(".sidebar .nav-link[data-section]").forEach(element => element.classList.toggle("active",element.dataset.section === section));
@@ -1112,10 +1155,11 @@ function navigate(section) {
         evidencias:"Galería de Evidencias",
         pruebas:"Pruebas Técnicas P1–P8"
     };
-    $("headerTitle").textContent = labels[section];
+    $("headerTitle").textContent = labels[section] || EXTRA_MODULES.find(m=>m[0]===section)?.[1];
     $("sidebar").classList.remove("open");
     $("sidebarOverlay").classList.remove("show");
     window.scrollTo({top:0,behavior:"smooth"});
+    if (section === "pruebas" || EXTRA_MODULES.some(m=>m[0]===section)) renderExtras();
     if (section === "evidencias") renderEvidenceGallery();
 }
 
@@ -1137,8 +1181,8 @@ function renderDashboard() {
     $("dashNistCount").textContent = state.selectedNist.length;
     $("statEvidence").textContent = state.evidenceMeta.length;
     $("dashEvidenceCount").textContent = state.evidenceMeta.length;
-    const approved = state.tests.filter(test => test.status === "Aprobada").length;
-    const completed = state.tests.filter(test => test.status !== "Pendiente").length;
+    const approved = state.officialTests.filter(test => test.status === "Aprobada").length;
+    const completed = state.officialTests.filter(test => test.status !== "Pendiente").length;
     const percent = Math.round(completed / 8 * 100);
     $("statApproved").textContent = approved + "/8";
     $("statProgress").textContent = percent + "%";
@@ -1441,6 +1485,7 @@ function renderImportedState() {
     fillProjectForm();
     updateStateViews();
     renderEvidenceGallery();
+    renderExtras();
 }
 
 /*
@@ -1664,8 +1709,8 @@ async function generatePDF() {
         // Reservar índice y completar cuando se conozcan las páginas.
         page(); const indexPage=doc.getNumberOfPages();
         start("1. Resumen ejecutivo");
-        const approved=snapshot.tests.filter(t=>t.status==="Aprobada").length, failed=snapshot.tests.filter(t=>t.status==="Fallida").length;
-        table(["Indicador","Resultado"],[["Controles NIST seleccionados",selected.length],["Registros CIA",snapshot.cia.length],["Pruebas aprobadas",approved],["Pruebas fallidas",failed],["Pruebas pendientes",snapshot.tests.length-approved-failed],["Evidencias registradas",evidence.length]],[120,54]);
+        const approved=snapshot.officialTests.filter(t=>t.status==="Aprobada").length, failed=snapshot.officialTests.filter(t=>t.status==="Fallida").length;
+        table(["Indicador","Resultado"],[["Controles NIST seleccionados",selected.length],["Registros CIA",snapshot.cia.length],["Pruebas aprobadas",approved],["Pruebas fallidas",failed],["Pruebas pendientes",snapshot.officialTests.length-approved-failed],["Evidencias registradas",evidence.length]],[120,54]);
         paragraph("Alcance: registros guardados en SecureProject al momento de emitir el informe. La selección de controles NIST no acredita por sí sola su implementación ni cumplimiento. Los estados de pruebas corresponden a lo registrado por el usuario.");
         start("2. Análisis del problema");
         heading("Contexto");paragraph(snapshot.problem.contexto);heading("Riesgos identificados");paragraph(snapshot.problem.riesgos);
@@ -1676,7 +1721,10 @@ async function generatePDF() {
         start("4. Análisis CIA");
         if(snapshot.cia.length) for(const c of snapshot.cia){heading(c.dimension);field("Descripción",c.description);field("Riesgo o impacto",c.risk);field("Medida de protección",c.measure);}
         else paragraph("No hay registros CIA.");
-        start("5. Pruebas técnicas P1-P8");
+        for(const [key,title,fields] of EXTRA_MODULES){start(title);if(!snapshot.extras[key].length)paragraph("Sin registros.");for(const row of snapshot.extras[key]){heading(row[0]||"Ficha");fields.forEach((label,i)=>field(label,row[i]));}}
+        start("Pruebas oficiales P1-P8");
+        OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);field("Evidencias etiquetadas (verificar correspondencia)",evidence.filter(e=>e.test==="P"+(i+1)).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias");});
+        start("Registros anteriores de pruebas");
         table(["Prueba","Estado","Evidencias"],snapshot.tests.map(t=>[t.id,t.status,evidence.filter(e=>e.test===t.id).length]),[35,85,54]);
         for(const t of snapshot.tests){heading(t.id+" - "+t.title);field("Descripción",t.description);field("Estado registrado",t.status);field("Referencias de evidencia",evidence.filter(e=>e.test===t.id).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias asociadas");}
         start("6. Anexo fotográfico");
@@ -1706,7 +1754,7 @@ async function generatePDF() {
             y+=5;
         }
         doc.setPage(indexPage);y=28;paragraph("Índice de contenidos",{size:22,bold:true,gap:12});
-        for(const entry of index){font(12);doc.text(entry.title,left,y);doc.text(String(entry.page),right,y,{align:"right"});doc.setDrawColor(220,229,239);doc.line(left,y+3,right,y+3);y+=15;}
+        for(const entry of index){font(12);doc.text(entry.title,left,y);doc.text(String(entry.page),right,y,{align:"right"});doc.setDrawColor(220,229,239);doc.line(left,y+3,right,y+3);y+=9;}
         const total=doc.getNumberOfPages();
         for(let p=1;p<=total;p++){doc.setPage(p);if(p>1){font(8,true,muted);doc.text("SECUREPROJECT  /  INFORME TÉCNICO",left,12);doc.setDrawColor(220,229,239);doc.line(left,15,right,15);}doc.setDrawColor(220,229,239);doc.line(left,282,right,282);font(8,false,muted);doc.text("Gestión de seguridad de la información",left,288);doc.text(p+" / "+total,right,288,{align:"right"});}
         doc.save("informe-tecnico-"+dateStamp()+".pdf");
@@ -1843,7 +1891,7 @@ function bindEvents() {
         pendingPreviewUrl = null;
         $("evidenceFile").required = !item;
         $("evidenceFile").disabled = Boolean(item);
-        $("evidenceTest").replaceChildren(new Option("Selecciona una prueba técnica",""), ...state.tests.map(test => new Option(`${test.id} — ${test.title}`,test.id)));
+        $("evidenceTest").replaceChildren(new Option("Selecciona una prueba técnica",""), ...OFFICIAL_TESTS.map(([title],i) => new Option(`P${i+1} — ${title}`,`P${i+1}`)));
         if (item) { $("evidenceTitle").value = item.title; $("evidenceDescription").value = item.description; $("evidenceTest").value = item.test; }
         bsModals.evidenceModal.show();
     }
@@ -1962,6 +2010,8 @@ async function initialize() {
     loadState();
     fillProjectForm();
     bindEvents();
+    bindExtras();
+    renderExtras();
     updateStateViews();
 
     try {
