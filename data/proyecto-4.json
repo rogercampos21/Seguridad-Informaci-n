@@ -1,7 +1,7 @@
 {
   "project": {
     "alumno": "Roger César Campos Guthrie",
-    "nombreProyecto": "Centro Médico ValleSalud",
+    "nombreProyecto": "Clínica NovaMed",
     "asignatura": "TI3062 Gestión de Seguridad de la Información",
     "numeroLista": "4"
   },
@@ -23,7 +23,7 @@
         "Roger",
         "08–10/12/2026",
         "Completada",
-        "E17–20; ValleSalud V2."
+        "E17–20; NovaMed V2."
       ],
       [
         "Roles, MFA y firewall",
@@ -268,7 +268,7 @@
       [
         "10/12/2026",
         "web-4",
-        "ValleSalud V2 y configuración PDO fuera del docroot",
+        "NovaMed V2 y configuración PDO fuera del docroot",
         "E18,20; 3 pacientes, 55 especialidades, 4 atenciones"
       ],
       [
@@ -582,7 +582,7 @@
     {
       "id": "repo-ev-18",
       "title": "18-app-web-4",
-      "description": "ValleSalud V2; resumen 4/3/55",
+      "description": "NovaMed V2; resumen 4/3/55",
       "test": "P1",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/18-app-web-4.png"
