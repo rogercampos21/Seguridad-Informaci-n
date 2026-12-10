@@ -998,7 +998,7 @@ function normalizeImportedData(raw) {
         }));
     }
 
-    base.updatedAt = new Date().toISOString();
+    base.updatedAt = typeof raw.updatedAt === "string" && !Number.isNaN(Date.parse(raw.updatedAt)) ? raw.updatedAt : new Date().toISOString();
     return base;
 }
 
@@ -1717,7 +1717,7 @@ async function generatePDF() {
 
 function bindEvents() {
     document.querySelectorAll(".sidebar .nav-link[data-section]").forEach(link => {
-        link.addEventListener("click", () => navigate(link.dataset.section));
+        link.addEventListener("click", event => { event.preventDefault(); navigate(link.dataset.section); });
     });
 
     document.querySelectorAll("[data-go]").forEach(button => {
