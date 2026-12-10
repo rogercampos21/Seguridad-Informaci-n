@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111827">
-<title>SecureProject | Gestión Académica</title>
+<title>NovaMed | SecureProject</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
@@ -322,6 +322,32 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 }
 
 @media screen {.sidebar{overflow-y:auto}.page-section .form-label:has(textarea),.page-section .form-label:has(select){display:block;width:100%}.page-section .form-label textarea,.page-section .form-label select{margin-top:6px}.page-section details summary{cursor:pointer;padding:12px}.page-section [data-extra] textarea{min-height:80px}}
+
+:root{--navy:#172554;--navy2:#24346a;--accent:#4f46e5;--accent-light:#eef2ff;--bg:#f8fafc}
+.brand-icon,.btn-primary{background:#4f46e5;border-color:#4f46e5}
+.btn-primary:hover{background:#3730a3;border-color:#3730a3}
+.nova-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.nova-tools input{flex:1;min-width:150px}
+.nova-card{border:1px solid #dce2ef!important;border-radius:14px!important;overflow:hidden;box-shadow:0 3px 12px #17255408}
+.nova-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 20px;background:#fff}
+.nova-card summary::-webkit-details-marker{display:none}
+.nova-card summary:hover{background:#f5f7ff}
+.nova-card summary:focus-visible{outline:2px solid #4f46e5;outline-offset:-3px}
+.nova-card[open] summary{border-bottom:1px solid #e2e8f0;background:#f8faff}
+.nova-card[open] .nova-chevron{transform:rotate(180deg)}
+.nova-chevron{margin-left:auto;color:#64748b;transition:transform .2s}
+.nova-number{background:#eef2ff;color:#4338ca;border-radius:10px;padding:10px;min-width:44px;text-align:center;font-weight:800}
+.nova-title{font-weight:750;color:#172554;overflow-wrap:anywhere}
+.nova-sub{font-size:12px;color:#64748b;overflow-wrap:anywhere}
+.nova-card .form-label{display:block;width:100%;font-weight:650}
+.nova-card textarea{margin-top:6px;resize:vertical;min-height:76px}
+.nova-status{font-size:12px;font-weight:700;border-radius:20px;padding:5px 10px;background:#f1f5f9;color:#475569}
+.nova-status[data-status="Aprobada"]{background:#dcfce7;color:#166534}
+.nova-status[data-status="Fallida"]{background:#fee2e2;color:#991b1b}
+.nova-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.nova-metrics div{padding:15px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.nova-metrics strong{display:block;font-size:24px;color:#172554}
+@media(max-width:600px){.nova-card summary{padding:12px;gap:8px;flex-wrap:wrap}.nova-metrics div{padding:9px}.nova-status{font-size:11px}}
 </style>
 </head>
 <body>
@@ -330,7 +356,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
     <div class="brand">
         <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
         <div>
-            <h1>SecureProject</h1>
+            <h1>NovaMed</h1>
             <small>Gestión de ciberseguridad</small>
         </div>
     </div>
@@ -364,7 +390,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
             <i class="fa-solid fa-circle-check text-success"></i>
             <span>Almacenamiento local activo</span>
         </div>
-        <span>SecureProject v1.0 · NIST CSF 2.0</span>
+        <span>NovaMed · SecureProject · TI3062</span>
     </div>
 </aside>
 <div class="sidebar-overlay no-print" id="sidebarOverlay"></div>
@@ -855,6 +881,7 @@ function renderExtras(){
  }
  filterSavedSP();
  $("officialTests").innerHTML=OFFICIAL_TESTS.map(([title,expected],i)=>{const t=state.officialTests[i];return '<div class="card mb-3"><div class="card-body"><h3 class="section-title">P'+(i+1)+' · '+escapeHTML(title)+'</h3><p>Resultado esperado: '+escapeHTML(expected)+'</p><form data-official="'+i+'"><div class="row g-3">'+[["command","Comando o procedimiento"],["result","Resultado obtenido"],["controls","Controles NIST asociados"]].map(([k,l])=>'<div class="col-md-6"><label class="form-label">'+l+'<textarea class="form-control" name="'+k+'" rows="3">'+escapeHTML(t[k])+'</textarea></label></div>').join("")+'<div class="col-md-6"><label class="form-label">Estado<select class="form-select" name="status">'+["Pendiente","Aprobada","Fallida"].map(v=>'<option '+(t.status===v?'selected':'')+'>'+v+'</option>').join("")+'</select></label></div></div><p class="mt-2">Evidencias con etiqueta P'+(i+1)+': '+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+' (revisar correspondencia de capturas anteriores).</p><button class="btn btn-primary">Guardar prueba</button></form></div></div>';}).join("");
+ novaDecorate();
 }
 function filterSP(){
  const q=$("spSearch").value.toLowerCase().trim(), family=$("spFamily").value;
@@ -948,7 +975,7 @@ function loadState() {
             return;
         }
         const parsed = JSON.parse(raw);
-        state = normalizeImportedData(parsed);
+        state = novaBrand(normalizeImportedData(parsed));
         persist();
     } catch (error) {
         console.error(error);
@@ -2076,6 +2103,55 @@ async function initialize() {
         $("evidenceGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-database d-block"></i><h3>Almacenamiento no disponible</h3><p>Para gestionar evidencias, abre la aplicación en un navegador compatible y con almacenamiento habilitado.</p></div>`;
     }
 }
+
+
+function novaBrand(value){
+ if(typeof value==="string")return value.replace(/Centro Médico ValleSalud/gi,"Clínica NovaMed").replace(/ValleSalud/gi,"NovaMed");
+ if(Array.isArray(value))return value.map(novaBrand);
+ if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,novaBrand(v)]));
+ return value;
+}
+function novaDecorate(){
+ for(const [key] of EXTRA_MODULES){
+  const host=$("extra-"+key);if(!host)continue;
+  const cards=[...host.querySelectorAll(":scope > .card")];
+  cards.forEach((card,i)=>{
+   const form=card.querySelector("form"), row=state.extras[key][i];if(!form||!row)return;
+   const detail=document.createElement("details");detail.className="card mb-3 nova-card";detail.hidden=card.hidden;
+   const summary=document.createElement("summary");
+   summary.innerHTML='<span class="nova-number">'+String(i+1).padStart(2,"0")+'</span><span class="flex-grow-1"><span class="nova-title d-block">'+escapeHTML(row[0]||"Nueva ficha")+'</span><span class="nova-sub">'+escapeHTML((row[1]||"Completa los campos").slice(0,120))+'</span></span><i class="fa-solid fa-chevron-down nova-chevron" aria-hidden="true"></i>';
+   detail.append(summary,...card.childNodes);card.replaceWith(detail);
+   if(!row.some(Boolean))detail.open=true;
+  });
+  novaToolbar(host,false,key);
+ }
+ const host=$("officialTests");
+ [...host.querySelectorAll(":scope > .card")].forEach((card,i)=>{
+  const t=state.officialTests[i], detail=document.createElement("details");detail.className="card mb-3 nova-card";
+  const summary=document.createElement("summary");
+  summary.innerHTML='<span class="nova-number">P'+(i+1)+'</span><span class="flex-grow-1"><span class="nova-title d-block">'+escapeHTML(OFFICIAL_TESTS[i][0])+'</span><span class="nova-sub">'+escapeHTML(OFFICIAL_TESTS[i][1])+' · '+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+' evidencias etiquetadas</span></span><span class="nova-status" data-status="'+t.status+'">'+t.status+'</span><i class="fa-solid fa-chevron-down nova-chevron" aria-hidden="true"></i>';
+  detail.append(summary,...card.childNodes);card.replaceWith(detail);
+  const b=document.createElement("button");b.type="button";b.className="btn btn-outline-primary btn-sm ms-2";b.textContent="Ver evidencias";b.onclick=()=>{navigate("evidencias");$("evidenceFilter").value="P"+(i+1);renderEvidenceGallery();};detail.querySelector("form").append(b);
+ });
+ const metrics=document.createElement("div");metrics.className="nova-metrics";metrics.id="novaMetrics";host.prepend(metrics);novaMetrics();
+ novaToolbar(host,true,"official");
+}
+function novaMetrics(){const m=$("novaMetrics");if(m)m.innerHTML=["Aprobada","Pendiente","Fallida"].map(x=>'<div><strong>'+state.officialTests.filter(t=>t.status===x).length+'</strong>'+x+'s</div>').join("");}
+function novaToolbar(host,official,key){
+ const bar=document.createElement("div");bar.className="nova-tools";
+ const input=document.createElement("input");input.className="form-control";input.placeholder="Buscar fichas…";input.setAttribute("aria-label","Buscar fichas");
+ const filter=document.createElement("select");filter.className="form-select w-auto";filter.setAttribute("aria-label","Filtrar estado");filter.innerHTML='<option value="">Todos los estados</option><option>Aprobada</option><option>Pendiente</option><option>Fallida</option>';
+ const apply=()=>{host.querySelectorAll(":scope > details").forEach(d=>{const q=input.value.toLowerCase();d.hidden=!(d.textContent+" "+[...d.querySelectorAll("textarea")].map(x=>x.value).join(" ")).toLowerCase().includes(q)||(official&&filter.value&&d.querySelector(".nova-status").dataset.status!==filter.value);});};
+ input.oninput=apply;filter.onchange=apply;
+ bar.append(input);if(official)bar.append(filter);
+ for(const [label,open] of [["Expandir todo",true],["Contraer todo",false]]){const b=document.createElement("button");b.type="button";b.className="btn btn-light btn-sm";b.textContent=label;b.onclick=()=>host.querySelectorAll(":scope > details:not([hidden])").forEach(d=>d.open=open);bar.append(b);}
+ host.prepend(bar);
+}
+window.addEventListener("submit",e=>{
+ const f=e.target,d=f.closest(".nova-card");if(!d)return;
+ if(f.matches("[data-extra]")){const row=state.extras[f.dataset.extra][Number(f.dataset.row)];d.querySelector(".nova-title").textContent=row[0]||"Nueva ficha";d.querySelector(".nova-sub").textContent=(row[1]||"Completa los campos").slice(0,120);}
+ if(f.matches("[data-official]")){const t=state.officialTests[Number(f.dataset.official)],b=d.querySelector(".nova-status");b.textContent=t.status;b.dataset.status=t.status;novaMetrics();}
+});
 
 document.addEventListener("DOMContentLoaded",initialize);
 </script>
