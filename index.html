@@ -544,7 +544,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
                         <div class="col-md-8"><input id="evidenceSearch" class="form-control" placeholder="Buscar evidencia por título o descripción..."></div>
                         <div class="col-md-4"><select id="evidenceFilter" class="form-select"><option value="">Todas las pruebas</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option><option>P7</option><option>P8</option></select></div>
                     </div>
-                    <div id="evidenceGrid" class="evidence-grid"></div>
+                    <div id="evidenceSummary" class="d-flex flex-wrap gap-2 mb-3" aria-label="Evidencias por prueba"></div><p id="evidenceCount" class="text-muted-custom small" aria-live="polite"></p><div id="evidenceGrid" class="evidence-grid"></div>
                 </div>
             </div>
         </section>
@@ -616,8 +616,8 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
                     <div class="mb-3"><label class="form-label" for="evidenceFile">Imagen de evidencia</label><input class="form-control" id="evidenceFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" required><div class="form-text">Formatos admitidos: JPG, PNG, WEBP, GIF y AVIF. Máximo recomendado: 15 MB por imagen.</div></div>
                     <div id="evidencePreviewWrap" class="mb-3" hidden><img id="evidencePreview" alt="Vista previa" style="max-width:100%;max-height:230px;border-radius:8px;object-fit:contain"></div>
                     <div class="mb-3"><label class="form-label" for="evidenceTitle">Título de la evidencia</label><input class="form-control" id="evidenceTitle" maxlength="250" required placeholder="Ej. Captura de configuración de seguridad"></div>
-                    <div class="mb-3"><label class="form-label" for="evidenceDescription">Descripción</label><textarea class="form-control" id="evidenceDescription" rows="3" maxlength="5000" placeholder="Describe lo que demuestra esta imagen..."></textarea></div>
-                    <div><label class="form-label" for="evidenceTest">Prueba técnica asociada</label><select class="form-select" id="evidenceTest" required><option value="P1">P1 — Configuración y acceso</option><option value="P2">P2 — Autenticación y permisos</option><option value="P3">P3 — Protección de datos</option><option value="P4">P4 — Integridad de la información</option><option value="P5">P5 — Disponibilidad y continuidad</option><option value="P6">P6 — Registro y auditoría</option><option value="P7">P7 — Detección y respuesta</option><option value="P8">P8 — Recuperación y validación</option></select></div>
+                    <div class="mb-3"><label class="form-label" for="evidenceDescription">Descripción</label><textarea class="form-control" id="evidenceDescription" required rows="4" maxlength="5000" placeholder="Describe el procedimiento, la configuración observada y el resultado que demuestra la captura."></textarea></div>
+                    <div><label class="form-label" for="evidenceTest">Prueba técnica asociada</label><select class="form-select" id="evidenceTest" required><option value="">Selecciona una prueba técnica</option><option value="P1">P1 — Configuración y acceso</option><option value="P2">P2 — Autenticación y permisos</option><option value="P3">P3 — Protección de datos</option><option value="P4">P4 — Integridad de la información</option><option value="P5">P5 — Disponibilidad y continuidad</option><option value="P6">P6 — Registro y auditoría</option><option value="P7">P7 — Detección y respuesta</option><option value="P8">P8 — Recuperación y validación</option></select></div>
                 </div>
                 <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary" id="saveEvidenceBtn"><i class="fa-solid fa-cloud-arrow-up me-1"></i> Guardar evidencia</button></div>
             </form>
@@ -840,6 +840,7 @@ let currentEvidenceUrl = null;
 let confirmAction = null;
 let pendingPreviewUrl = null;
 let savingEvidence = false;
+let editingEvidenceId = null;
 let evidenceObjectUrls = new Map();
 
 const bsModals = {};
@@ -1270,6 +1271,7 @@ function renderEvidenceSkeleton(items) {
             <div class="evidence-info">
                 <div class="d-flex justify-content-between gap-2 align-items-start mb-2"><h3>${escapeHTML(item.title)}</h3><span class="badge text-bg-primary">${escapeHTML(item.test)}</span></div>
                 <p>${escapeHTML(item.description || "Sin descripción")}</p>
+                <button type="button" class="btn btn-light btn-sm mb-2" data-action="edit-evidence" data-id="${escapeHTML(item.id)}"><i class="fa-solid fa-pen me-1"></i> Editar ficha</button>
                 <div class="text-muted-custom" style="font-size:10px" data-evidence-status="${escapeHTML(item.id)}">Cargando imagen...</div>
             </div>
         </article>`).join("") : `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-images d-block"></i><h3>Aún no hay evidencias</h3><p>Sube tu primera imagen para documentar las pruebas técnicas.</p><button class="btn btn-primary mt-2" data-action="new-evidence"><i class="fa-solid fa-plus me-1"></i> Subir evidencia</button></div>`;
@@ -1282,6 +1284,8 @@ async function renderEvidenceGallery() {
         (item.title+" "+item.description).toLowerCase().includes(search) &&
         (!filter || item.test === filter)
     );
+    $("evidenceSummary").innerHTML = state.tests.map(test => `<button type="button" class="btn ${filter === test.id ? "btn-primary" : "btn-light"}" data-action="filter-evidence" data-id="${escapeHTML(test.id)}">${escapeHTML(test.id)} · ${state.evidenceMeta.filter(e => e.test === test.id).length}</button>`).join("");
+    $("evidenceCount").textContent = `${items.length} de ${state.evidenceMeta.length} evidencias`;
     cleanEvidenceUrls();
     renderEvidenceSkeleton(items);
     const jobs = items.map(async item => {
@@ -1908,13 +1912,21 @@ function bindEvents() {
         }
     });
 
-    $("addEvidenceBtn").addEventListener("click",() => {
+    function openEvidenceForm(id = null) {
+        editingEvidenceId = id;
+        const item = state.evidenceMeta.find(e => e.id === id);
+        $("evidenceModalTitle").textContent = item ? "Editar ficha de evidencia" : "Subir nueva evidencia";
         $("evidenceForm").reset();
         $("evidencePreviewWrap").hidden = true;
         if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
         pendingPreviewUrl = null;
+        $("evidenceFile").required = !item;
+        $("evidenceFile").disabled = Boolean(item);
+        $("evidenceTest").replaceChildren(new Option("Selecciona una prueba técnica",""), ...state.tests.map(test => new Option(`${test.id} — ${test.title}`,test.id)));
+        if (item) { $("evidenceTitle").value = item.title; $("evidenceDescription").value = item.description; $("evidenceTest").value = item.test; }
         bsModals.evidenceModal.show();
-    });
+    }
+    $("addEvidenceBtn").addEventListener("click", () => openEvidenceForm());
 
     $("evidenceFile").addEventListener("change",event => {
         const file = event.target.files?.[0];
@@ -1937,17 +1949,25 @@ function bindEvents() {
         if (savingEvidence) return;
         const file = $("evidenceFile").files?.[0];
         const title = $("evidenceTitle").value.trim();
-        const description = $("evidenceDescription").value;
+        const description = $("evidenceDescription").value.trim();
         const test = $("evidenceTest").value;
-        if (!file || !title) {
-            toast("Selecciona una imagen e ingresa su título.", "warning");
+        if ((!file && !editingEvidenceId) || !title || !description || !/^P[1-8]$/.test(test)) {
+            toast("Completa la imagen, título, descripción y prueba asociada.", "warning");
             return;
         }
         savingEvidence = true;
         $("saveEvidenceBtn").disabled = true;
         $("saveEvidenceBtn").innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Guardando...';
         try {
-            await addEvidence(file,title,description,test);
+            if (editingEvidenceId) {
+                const item = state.evidenceMeta.find(e => e.id === editingEvidenceId);
+                if (!item) throw new Error("Evidencia no encontrada.");
+                const previous = {...item};
+                Object.assign(item,{title,description,test});
+                if (!persist()) { Object.assign(item,previous); throw new Error("No se pudo guardar la ficha."); }
+            } else {
+                await addEvidence(file,title,description,test);
+            }
             bsModals.evidenceModal.hide();
             await renderEvidenceGallery();
             updateStateViews();
@@ -1986,6 +2006,8 @@ function bindEvents() {
         else if (action === "delete-nist") deleteNist(id);
         else if (action === "edit-cia") openCiaEditor(id);
         else if (action === "delete-cia") deleteCia(id);
+        else if (action === "edit-evidence") openEvidenceForm(id);
+        else if (action === "filter-evidence") { $("evidenceFilter").value = $("evidenceFilter").value === id ? "" : id; renderEvidenceGallery(); }
         else if (action === "delete-evidence") deleteEvidence(id);
         else if (action === "open-evidence") openLightbox(id);
         else if (action === "new-evidence") $("addEvidenceBtn").click();
