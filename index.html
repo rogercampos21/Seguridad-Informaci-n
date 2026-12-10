@@ -233,9 +233,14 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 #pdfRoot .pdf-meta { font-size: 9pt; color: #475569; }
 #pdfRoot table { width: 100%; border-collapse: collapse; font-size: 7.5pt; table-layout: fixed; }
 #pdfRoot th, #pdfRoot td { border: 1px solid #dbe3ed; padding: 5px; vertical-align: top; overflow-wrap: anywhere; }
-#pdfRoot th { background: #eff6ff; }
+#pdfRoot th { background: #1e3a5f; color: white; }
+#pdfRoot tbody tr:nth-child(even) { background: #f1f5f9; }
+#pdfRoot p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#pdfRoot h2 { color: #1e3a5f; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+#pdfRoot .pdf-cover { background: #eff6ff; padding: 20px; }
+#pdfRoot .pdf-evidence { border-radius: 5px; }
 #pdfRoot .pdf-evidence { display: inline-block; width: 47%; vertical-align: top; margin: 1%; border: 1px solid #dbe3ed; padding: 8px; }
-#pdfRoot .pdf-evidence img { display: block; width: 100%; height: 180px; object-fit: contain; margin-bottom: 8px; }
+#pdfRoot .pdf-evidence img { display: block; max-width: 100%; width: auto; height: auto; max-height: 180px; margin: 0 auto 8px; }
 #pdfRoot .pdf-evidence p { overflow-wrap: anywhere; }
 .pdf-keep { break-inside: avoid; page-break-inside: avoid; }
 #pdfRoot .pdf-section { margin-bottom: 20px; }
@@ -766,6 +771,7 @@ function freshState() {
         version: 1,
         project: {alumno:"", nombreProyecto:"", asignatura:"", numeroLista:""},
         problem: {contexto:"", riesgos:""},
+        selectedNist: [],
         nist: NIST_CATALOG.map(([id,name,description]) => ({id,name,description,custom:false})),
         cia: CIA_DEFAULTS.map(item => ({...item})),
         tests: TEST_DEFINITIONS.map(test => ({...test, status:"Pendiente"})),
@@ -870,14 +876,16 @@ function normalizeImportedData(raw) {
 
     const nistSource = pick(raw.nist, raw.controlesNIST, raw.controlesNist, raw.controles, raw.matrizNIST, raw.matrizNist, raw.nistControls);
     if (Array.isArray(nistSource)) {
-        base.nist = nistSource.filter(item => item && typeof item === "object").map((item,index) => ({
+        const importedNist = nistSource.filter(item => item && typeof item === "object").map((item,index) => ({
             id: safeText(get(item, ["id","ID","codigo","controlId","identificador"],"CUSTOM-"+(index+1)),60),
             name: safeText(get(item, ["name","nombre","titulo","title","control"],"Control sin nombre"),250),
             description: safeText(get(item, ["description","descripcion","detalle","objetivo"],""),10000),
-            custom: Boolean(item.custom ?? true)
+            custom: true
         }));
+        for (const item of importedNist) if (!base.nist.some(c => c.id.toLowerCase() === item.id.toLowerCase())) base.nist.push(item);
     }
 
+    base.selectedNist = Array.isArray(raw.selectedNist) ? [...new Set(raw.selectedNist.filter(id => base.nist.some(c => c.id === id)))] : [];
     const ciaSource = pick(raw.cia, raw.matrizCIA, raw.matrizCia, raw.analisisCIA, raw.analisisCia, raw.ciaAnalysis);
     if (Array.isArray(ciaSource)) {
         base.cia = ciaSource.filter(item => item && typeof item === "object").map((item,index) => ({
@@ -1071,8 +1079,8 @@ function renderDashboard() {
     $("dashProyecto").textContent = state.project.nombreProyecto || "Sin configurar";
     $("dashAsignatura").textContent = state.project.asignatura || "Sin configurar";
     $("dashLista").textContent = state.project.numeroLista || "Sin configurar";
-    $("statNist").textContent = state.nist.length;
-    $("dashNistCount").textContent = state.nist.length;
+    $("statNist").textContent = state.selectedNist.length;
+    $("dashNistCount").textContent = state.selectedNist.length;
     $("statEvidence").textContent = state.evidenceMeta.length;
     $("dashEvidenceCount").textContent = state.evidenceMeta.length;
     const approved = state.tests.filter(test => test.status === "Aprobada").length;
@@ -1088,7 +1096,7 @@ function renderDashboard() {
 
 function renderNistFunctionCards() {
     const counts = {GV:0,ID:0,PR:0,DE:0,RS:0,RC:0};
-    state.nist.forEach(item => {
+    state.nist.filter(item => state.selectedNist.includes(item.id)).forEach(item => {
         const prefix = String(item.id).split(".")[0].toUpperCase();
         if (Object.hasOwn(counts,prefix)) counts[prefix]++;
     });
@@ -1116,15 +1124,14 @@ function renderNist() {
     });
     $("nistTable").innerHTML = rows.length ? rows.map(item => `
         <tr>
-            <td><span class="control-id">${escapeHTML(item.id)}</span></td>
+            <td><label class="d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" data-nist-select="${escapeHTML(item.id)}" ${state.selectedNist.includes(item.id) ? "checked" : ""} aria-label="Incluir ${escapeHTML(item.id)} en informe"><span class="control-id">${escapeHTML(item.id)}</span></label></td>
             <td><div class="fw-bold">${escapeHTML(item.name)}</div>${item.custom ? '<div class="text-muted-custom mt-1" style="font-size:10px">Personalizado / importado</div>' : ''}</td>
             <td style="min-width:250px;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.description)}</td>
-            <td><div class="d-flex gap-1">
-                <button class="btn btn-light btn-icon" data-action="edit-nist" data-id="${escapeHTML(item.id)}" aria-label="Editar control ${escapeHTML(item.id)}" title="Editar"><i class="fa-solid fa-pen text-primary"></i></button>
-                <button class="btn btn-light btn-icon" data-action="delete-nist" data-id="${escapeHTML(item.id)}" aria-label="Eliminar control ${escapeHTML(item.id)}" title="Eliminar"><i class="fa-solid fa-trash text-danger"></i></button>
+            <td><div class="d-flex gap-1">${item.custom ? `<button class="btn btn-light btn-icon" data-action="edit-nist" data-id="${escapeHTML(item.id)}" aria-label="Editar control ${escapeHTML(item.id)}" title="Editar"><i class="fa-solid fa-pen text-primary"></i></button>
+                <button class="btn btn-light btn-icon" data-action="delete-nist" data-id="${escapeHTML(item.id)}" aria-label="Eliminar control ${escapeHTML(item.id)}" title="Eliminar"><i class="fa-solid fa-trash text-danger"></i></button>` : `<span class="text-muted-custom">Catálogo</span>`}
             </div></td>
         </tr>`).join("") : `<tr><td colspan="4"><div class="empty-state"><i class="fa-solid fa-magnifying-glass d-block"></i><h3>No se encontraron controles</h3><p>Prueba con otra búsqueda o cambia el filtro.</p></div></td></tr>`;
-    $("nistCountLabel").textContent = `${rows.length} de ${state.nist.length} controles`;
+    $("nistCountLabel").textContent = `${state.selectedNist.length} seleccionados · ${rows.length} de ${state.nist.length} visibles`;
 }
 
 function openNistEditor(id=null) {
@@ -1341,8 +1348,10 @@ async function performConfirmedAction() {
 }
 
 function deleteNist(id) {
+    if (!state.nist.find(item => item.id === id)?.custom) return;
     askConfirmation(`¿Deseas eliminar el control ${id}?`, () => {
         state.nist = state.nist.filter(item => item.id !== id);
+        state.selectedNist = state.selectedNist.filter(value => value !== id);
         persist();
         updateStateViews();
         toast("Control eliminado.");
@@ -1581,7 +1590,7 @@ function buildPDFDocument() {
     cover.appendChild(metadata);
     root.appendChild(cover);
 
-    const context = element("div","pdf-section pdf-keep");
+    const context = element("div","pdf-section");
     appendText(context,"h2","", "1. Análisis del problema");
     appendText(context,"h3","","Contexto");
     appendText(context,"p","",state.problem.contexto || "No se ha registrado el contexto.");
@@ -1591,8 +1600,8 @@ function buildPDFDocument() {
 
     const nist = element("div","pdf-section");
     appendText(nist,"h2","","2. Matriz NIST CSF 2.0");
-    appendText(nist,"p","pdf-meta",`Total de controles registrados: ${state.nist.length}. Las descripciones personalizadas son responsabilidad del autor.`);
-    const nistTable = createTable(["ID","Función","Nombre","Descripción"],state.nist.map(item => [
+    appendText(nist,"p","pdf-meta",`Controles seleccionados: ${state.selectedNist.length}. Las descripciones personalizadas son responsabilidad del autor.`);
+    const nistTable = createTable(["ID","Función","Nombre","Descripción"],state.nist.filter(item => state.selectedNist.includes(item.id)).map(item => [
         item.id,
         FUNCTION_NAMES[String(item.id).split(".")[0]] || "Personalizado",
         item.name,
@@ -1672,8 +1681,8 @@ async function generatePDF() {
         }));
 
         root.style.display = "block";
-        root.style.width = "180mm";
-        root.style.padding = "10mm";
+        root.style.width = "194mm";
+        root.style.padding = "0";
         root.style.margin = "0";
         root.style.background = "#ffffff";
 
@@ -1693,6 +1702,7 @@ async function generatePDF() {
         `;
         root.appendChild(style);
 
+        await Promise.all([...root.querySelectorAll("img")].map(img => img.decode().catch(() => { img.replaceWith(document.createTextNode("Imagen no disponible")); })));
         await html2pdf().set({
             margin:[8,8,10,8],
             filename:`informe-${dateStamp()}.pdf`,
@@ -1708,7 +1718,13 @@ async function generatePDF() {
             },
             jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
             pagebreak:{mode:["css","legacy"],avoid:[".pdf-keep",".pdf-evidence","tr"]}
-        }).from(root).save();
+        }).from(root).toPdf().get("pdf").then(pdf => {
+            const total = pdf.internal.getNumberOfPages();
+            for (let page=1; page<=total; page++) {
+                pdf.setPage(page); pdf.setFontSize(8); pdf.setTextColor(100,116,139);
+                pdf.text(`SecureProject | ${page} / ${total}`, 202, 292, {align:"right"});
+            }
+        }).save();
 
         toast("PDF generado correctamente.");
     } catch (error) {
@@ -1762,6 +1778,13 @@ function bindEvents() {
         if (persist()) toast("Análisis del problema guardado.");
     });
 
+    $("nistTable").addEventListener("change", event => {
+        const input = event.target.closest("[data-nist-select]");
+        if (!input) return;
+        const id = input.dataset.nistSelect;
+        state.selectedNist = input.checked ? [...new Set([...state.selectedNist,id])] : state.selectedNist.filter(value => value !== id);
+        persist(); updateStateViews();
+    });
     $("addNistBtn").addEventListener("click",() => openNistEditor());
     $("nistSearch").addEventListener("input",renderNist);
     $("nistFunctionFilter").addEventListener("change",renderNist);
@@ -1782,7 +1805,8 @@ function bindEvents() {
         }
         if (originalId) {
             const index = state.nist.findIndex(item => item.id === originalId);
-            if (index < 0) return;
+            if (index < 0 || !state.nist[index].custom) return;
+            state.selectedNist = state.selectedNist.map(value => value === originalId ? id : value);
             state.nist[index] = {...state.nist[index],id,name,description};
         } else {
             state.nist.push({id,name,description,custom:true});
