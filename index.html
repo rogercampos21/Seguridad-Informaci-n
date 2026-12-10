@@ -321,6 +321,7 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 @media(prefers-reduced-motion:reduce) { .sidebar,.sidebar .nav-link,.evidence-card,.btn { transition:none; } .evidence-card:hover { transform:none; } }
 }
 
+@media screen {.sidebar{overflow-y:auto}.page-section .form-label:has(textarea),.page-section .form-label:has(select){display:block;width:100%}.page-section .form-label textarea,.page-section .form-label select{margin-top:6px}.page-section details summary{cursor:pointer;padding:12px}.page-section [data-extra] textarea{min-height:80px}}
 </style>
 </head>
 <body>
@@ -854,7 +855,7 @@ function renderExtras(){
  $("officialTests").innerHTML=OFFICIAL_TESTS.map(([title,expected],i)=>{const t=state.officialTests[i];return '<div class="card mb-3"><div class="card-body"><h3 class="section-title">P'+(i+1)+' · '+escapeHTML(title)+'</h3><p>Resultado esperado: '+escapeHTML(expected)+'</p><form data-official="'+i+'"><div class="row g-3">'+[["command","Comando o procedimiento"],["result","Resultado obtenido"],["controls","Controles NIST asociados"]].map(([k,l])=>'<div class="col-md-6"><label class="form-label">'+l+'<textarea class="form-control" name="'+k+'" rows="3">'+escapeHTML(t[k])+'</textarea></label></div>').join("")+'<div class="col-md-6"><label class="form-label">Estado<select class="form-select" name="status">'+["Pendiente","Aprobada","Fallida"].map(v=>'<option '+(t.status===v?'selected':'')+'>'+v+'</option>').join("")+'</select></label></div></div><p class="mt-2">Evidencias con etiqueta P'+(i+1)+': '+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+' (revisar correspondencia de capturas anteriores).</p><button class="btn btn-primary">Guardar prueba</button></form></div></div>';}).join("");
 }
 function bindExtras(){
- document.addEventListener("submit",e=>{const f=e.target;if(f.matches("[data-extra]")){e.preventDefault();const key=f.dataset.extra,i=Number(f.dataset.row),fields=EXTRA_MODULES.find(m=>m[0]===key)[2];state.extras[key][i]=fields.map((_,j)=>safeText(f.elements["f"+j].value));if(persist())toast("Ficha guardada.");}else if(f.matches("[data-official]")){e.preventDefault();const i=Number(f.dataset.official);state.officialTests[i]=Object.fromEntries(["command","result","controls","status"].map(k=>[k,safeText(f.elements[k].value)]));if(persist())toast("Prueba guardada.");}});
+ document.addEventListener("submit",e=>{const f=e.target;if(f.matches("[data-extra]")){e.preventDefault();const key=f.dataset.extra,i=Number(f.dataset.row),fields=EXTRA_MODULES.find(m=>m[0]===key)[2];state.extras[key][i]=fields.map((_,j)=>safeText(f.elements["f"+j].value));if(persist())toast("Ficha guardada.");}else if(f.matches("[data-official]")){e.preventDefault();const i=Number(f.dataset.official);state.officialTests[i]=Object.fromEntries(["command","result","controls","status"].map(k=>[k,safeText(f.elements[k].value)]));if(persist()){renderDashboard();toast("Prueba guardada.");}}});
  document.addEventListener("click",e=>{const a=e.target.closest("[data-add-extra],[data-remove-extra],#addOfficialControl");if(!a)return;if(a.id==="addOfficialControl"){const c=CONTROL_OPTIONS[Number($("officialControlSelect").value)];if(c&&!state.extras.controles.some(r=>r[0]===c[0]))state.extras.controles.push([...c,"","Pendiente",""]);else return;}else if(a.dataset.addExtra){const k=a.dataset.addExtra;state.extras[k].push(EXTRA_MODULES.find(m=>m[0]===k)[2].map(()=>""));}else if(confirm("¿Eliminar esta ficha?"))state.extras[a.dataset.removeExtra].splice(Number(a.dataset.row),1);else return;persist();renderExtras();});
 }
 
@@ -1181,7 +1182,7 @@ function renderDashboard() {
     $("statEvidence").textContent = state.evidenceMeta.length;
     $("dashEvidenceCount").textContent = state.evidenceMeta.length;
     const approved = state.officialTests.filter(test => test.status === "Aprobada").length;
-    const completed = state.tests.filter(test => test.status !== "Pendiente").length;
+    const completed = state.officialTests.filter(test => test.status !== "Pendiente").length;
     const percent = Math.round(completed / 8 * 100);
     $("statApproved").textContent = approved + "/8";
     $("statProgress").textContent = percent + "%";
@@ -1484,6 +1485,7 @@ function renderImportedState() {
     fillProjectForm();
     updateStateViews();
     renderEvidenceGallery();
+    renderExtras();
 }
 
 /*
@@ -1707,7 +1709,7 @@ async function generatePDF() {
         // Reservar índice y completar cuando se conozcan las páginas.
         page(); const indexPage=doc.getNumberOfPages();
         start("1. Resumen ejecutivo");
-        const approved=snapshot.officialTests.filter(t=>t.status==="Aprobada").length, failed=snapshot.tests.filter(t=>t.status==="Fallida").length;
+        const approved=snapshot.officialTests.filter(t=>t.status==="Aprobada").length, failed=snapshot.officialTests.filter(t=>t.status==="Fallida").length;
         table(["Indicador","Resultado"],[["Controles NIST seleccionados",selected.length],["Registros CIA",snapshot.cia.length],["Pruebas aprobadas",approved],["Pruebas fallidas",failed],["Pruebas pendientes",snapshot.officialTests.length-approved-failed],["Evidencias registradas",evidence.length]],[120,54]);
         paragraph("Alcance: registros guardados en SecureProject al momento de emitir el informe. La selección de controles NIST no acredita por sí sola su implementación ni cumplimiento. Los estados de pruebas corresponden a lo registrado por el usuario.");
         start("2. Análisis del problema");
@@ -1721,7 +1723,7 @@ async function generatePDF() {
         else paragraph("No hay registros CIA.");
         for(const [key,title,fields] of EXTRA_MODULES){start(title);if(!snapshot.extras[key].length)paragraph("Sin registros.");for(const row of snapshot.extras[key]){heading(row[0]||"Ficha");fields.forEach((label,i)=>field(label,row[i]));}}
         start("Pruebas oficiales P1-P8");
-        OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);});
+        OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);field("Evidencias etiquetadas (verificar correspondencia)",evidence.filter(e=>e.test==="P"+(i+1)).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias");});
         start("Registros anteriores de pruebas");
         table(["Prueba","Estado","Evidencias"],snapshot.tests.map(t=>[t.id,t.status,evidence.filter(e=>e.test===t.id).length]),[35,85,54]);
         for(const t of snapshot.tests){heading(t.id+" - "+t.title);field("Descripción",t.description);field("Estado registrado",t.status);field("Referencias de evidencia",evidence.filter(e=>e.test===t.id).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias asociadas");}
@@ -1889,7 +1891,7 @@ function bindEvents() {
         pendingPreviewUrl = null;
         $("evidenceFile").required = !item;
         $("evidenceFile").disabled = Boolean(item);
-        $("evidenceTest").replaceChildren(new Option("Selecciona una prueba técnica",""), ...state.tests.map(test => new Option(`${test.id} — ${test.title}`,test.id)));
+        $("evidenceTest").replaceChildren(new Option("Selecciona una prueba técnica",""), ...OFFICIAL_TESTS.map(([title],i) => new Option(`P${i+1} — ${title}`,`P${i+1}`)));
         if (item) { $("evidenceTitle").value = item.title; $("evidenceDescription").value = item.description; $("evidenceTest").value = item.test; }
         bsModals.evidenceModal.show();
     }
