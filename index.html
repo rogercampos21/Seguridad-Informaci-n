@@ -2019,6 +2019,39 @@ function bindEvents() {
     window.addEventListener("beforeunload",cleanEvidenceUrls);
 }
 
+
+// Carga inicial del expediente publicado; conserva fichas y ediciones locales.
+async function seedPublishedProject() {
+    const marker="secureproject-valle-seed-20261210-v1";
+    if(localStorage.getItem(marker)) return;
+    const response=await fetch("./data/proyecto-4.json",{cache:"no-store"});
+    if(!response.ok) throw new Error("No se pudo cargar el expediente");
+    const seed=await response.json();
+    for(const key of ["project","problem"]) for(const [k,v] of Object.entries(seed[key]||{})) if(!state[key][k]) state[key][k]=v;
+    for(const [key,rows] of Object.entries(seed.extras||{})) {
+        if(!Array.isArray(state.extras[key])) continue;
+        for(const row of rows) if(!state.extras[key].some(r=>r[0]===row[0] && (key!=="bitacora" || r[1]===row[1]))) state.extras[key].push(row);
+    }
+    seed.officialTests.forEach((t,i)=>{const old=state.officialTests[i];if(old.status==="Pendiente"&&!old.command&&!old.result) state.officialTests[i]=t;});
+    state.selectedNist=[...new Set([...state.selectedNist,...seed.selectedNist.filter(id=>state.nist.some(c=>c.id===id))])];
+    let failures=0;
+    for(const e of seed.evidenceMeta){
+        try{
+            const existing=state.evidenceMeta.find(x=>x.id===e.id||x.title===e.title);
+            const id=existing?.id||e.id;
+            const img=await fetch("./"+e.path);
+            if(!img.ok) throw new Error("Imagen no disponible");
+            const blob=await img.blob();
+            if(!blob.type.startsWith("image/")) throw new Error("Tipo de archivo incorrecto");
+            if(!existing||!(await getBlobRecord(id))||e.id==="repo-ev-18") await saveBlob(id,blob,e);
+            if(!existing) state.evidenceMeta.push({id,title:e.title,description:e.description,test:e.test,mimeType:e.mimeType});
+        }catch(error){failures++;console.warn(e.path,error);}
+    }
+    if(persist()&&!failures) localStorage.setItem(marker,"1");
+    fillProjectForm();renderExtras();updateStateViews();
+    if(failures) toast("Algunas imágenes no se cargaron; se reintentará al abrir.","warning");
+}
+
 async function initialize() {
     setupModals();
     loadState();
@@ -2030,6 +2063,7 @@ async function initialize() {
 
     try {
         await openDatabase();
+        try { await seedPublishedProject(); } catch(error) { console.error(error); toast('No se pudo precargar el expediente publicado.','warning'); }
         /*
          * Reconcilia las evidencias con IndexedDB: los metadatos se mantienen
          * aunque un archivo se haya borrado manualmente del navegador.
