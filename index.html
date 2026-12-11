@@ -2514,8 +2514,8 @@ function updatePublishedDocumentation(seed){
 }
 
 async function seedPublishedProject() {
-    const marker="secureproject-novamed-seed-20261211-v6";
-    const documentationMarker = "novamed-documentacion-cierre-20261211-v4";
+    const marker="secureproject-novamed-seed-20261211-v7";
+    const documentationMarker = "novamed-documentacion-cierre-20261211-v5";
     const seeded = localStorage.getItem(marker);
     if(seeded && localStorage.getItem(documentationMarker)) return;
     const seed = await loadPublishedProject();
