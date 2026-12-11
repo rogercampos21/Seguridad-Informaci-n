@@ -1990,7 +1990,7 @@ async function generatePDF() {
             const related = evidence.filter(e=>e.test==="P"+(i+1)&&!(i===7&&/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title)));
             paragraph("Evidencias · "+(related.map(e=>refs.get(e.id)).join(", ")||"Sin registro"),{size:9,gap:5});
         });
-        reportModule("hallazgos");
+
 
         start("7. Evaluación final");
         heading("Análisis CIA");
@@ -2003,7 +2003,7 @@ async function generatePDF() {
         reportModule("residual");
         reportModule("gobierno");
         reportModule("mejoras");
-        reportModule("pauta");
+
 
         async function cloudReport(){
             const c=CLOUD4;
@@ -2514,8 +2514,8 @@ function updatePublishedDocumentation(seed){
 }
 
 async function seedPublishedProject() {
-    const marker="secureproject-novamed-seed-20261211-v7";
-    const documentationMarker = "novamed-documentacion-cierre-20261211-v5";
+    const marker="secureproject-novamed-seed-20261211-v8";
+    const documentationMarker = "novamed-documentacion-cierre-20261211-v6";
     const seeded = localStorage.getItem(marker);
     if(seeded && localStorage.getItem(documentationMarker)) return;
     const seed = await loadPublishedProject();
@@ -2595,7 +2595,7 @@ function novaBrand(value){
  return value;
 }
 
-const NOVA_GROUPS=[["dashboard","Vista general","fa-chart-pie",[["dashboard","Resumen"]]],["proyecto","Proyecto","fa-diagram-project",[["proyecto","Ficha"],["problema","Contexto y riesgos"],["plan","Planificación"],["req","Requerimientos"]]],["arquitectura","Infraestructura","fa-cloud",[["arquitectura","Arquitectura AWS"],["cloud","Alternativas cloud"],["bitacora","Bitácora"]]],["controles","Seguridad","fa-shield-halved",[["controles","SP 800-53"],["nist","CSF 2.0"],["cia","CIA"],["residual","Riesgos"],["gobierno","Gobierno TI"]]],["pruebas","Validación","fa-clipboard-check",[["pruebas","Pruebas P1–P8"],["hallazgos","Hallazgos"],["evidencias","Evidencias"]]],["mejoras","Documentación","fa-file-lines",[["mejoras","Hoja de ruta"],["pauta","Pauta y brechas"]]]];
+const NOVA_GROUPS=[["dashboard","Vista general","fa-chart-pie",[["dashboard","Resumen"]]],["proyecto","Proyecto","fa-diagram-project",[["proyecto","Ficha"],["problema","Contexto y riesgos"],["plan","Planificación"],["req","Requerimientos"]]],["arquitectura","Infraestructura","fa-cloud",[["arquitectura","Arquitectura AWS"],["cloud","Alternativas cloud"],["bitacora","Bitácora"]]],["controles","Seguridad","fa-shield-halved",[["controles","SP 800-53"],["nist","CSF 2.0"],["cia","CIA"],["residual","Riesgos"],["gobierno","Gobierno TI"]]],["pruebas","Validación","fa-clipboard-check",[["pruebas","Pruebas P1–P8"],["evidencias","Evidencias"]]],["mejoras","Documentación","fa-file-lines",[["mejoras","Hoja de ruta"]]]];
 function novaNav(section){
  const group=NOVA_GROUPS.find(g=>g[3].some(t=>t[0]===section))||NOVA_GROUPS[0];
  document.querySelectorAll(".nova-main").forEach(a=>a.classList.toggle("active",a.dataset.group===group[0]));
