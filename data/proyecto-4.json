@@ -6,66 +6,66 @@
     "numeroLista": "4"
   },
   "problem": {
-    "contexto": "Clínica NovaMed es un caso académico de modernización de una plataforma de atención médica. El sistema centraliza el registro de pacientes, especialidades y atenciones mediante una aplicación PHP con persistencia en MariaDB. El desafío consiste en ofrecer acceso a la aplicación desde Internet sin exponer directamente la base de datos ni los servicios administrativos.\n\nLa solución se implementó en AWS Academy, separando la capa web pública y la capa de datos privada dentro de una VPC. Se aplicaron controles de red, autenticación administrativa, mínimo privilegio, auditoría y cifrado de respaldos. La continuidad se aborda mediante copias SQL, almacenamiento LUKS2 y una prueba de recuperación en una base separada. El panel administrativo complementa la operación con consulta y generación manual de respaldos.\n\nEl objetivo es demostrar la aplicación práctica de los principios de confidencialidad, integridad y disponibilidad y relacionar las medidas implementadas con NIST SP 800-53 Rev. 5, utilizando CSF 2.0 como marco complementario. El alcance corresponde a un laboratorio académico con datos de demostración, no a un sistema clínico autorizado para producción.",
+    "contexto": "Clínica NovaMed es un caso académico de modernización de una plataforma de atención médica. El sistema centraliza el registro de pacientes, especialidades y atenciones mediante una aplicación PHP con persistencia en MariaDB. El desafío consiste en ofrecer acceso a la aplicación desde Internet sin exponer directamente la base de datos ni los servicios administrativos.\n\nLa solución se implementó en AWS Academy, separando la capa web pública y la capa de datos privada dentro de una VPC. Se aplicaron controles de red, autenticación administrativa, mínimo privilegio, auditoría y cifrado de respaldos. La continuidad se aborda mediante copias SQL, almacenamiento LUKS2 y una prueba de recuperación en una base separada. El panel administrativo complementa la operación con consulta y generación manual de respaldos.\n\nEl objetivo es demostrar la aplicación práctica de los principios de confidencialidad, integridad y disponibilidad y relacionar las medidas implementadas con NIST SP 800-53 Rev. 5, utilizando CSF 2.0 como marco complementario. El alcance corresponde a un laboratorio académico con datos de demostración, no a un sistema clínico autorizado para producción.\n\nActores e impacto operativo. El personal clínico registra y consulta atenciones. Los pacientes son titulares de los datos representados. Administración mantiene red, SSH y continuidad; desarrollo opera Apache/PHP, y auditoría revisa eventos. Una caída de Apache o MariaDB impide consultar y registrar atenciones.\n\nCaracterísticas del diseño. Registro y consulta con persistencia en MariaDB; segmentación y acceso SQL desde web-4; administración vía SSH con controles de identidad; respaldos LUKS y recuperación SQL separada.\n\nDependencias. AWS Academy limita la administración de IAM, CloudTrail y cifrado EBS según la pauta. Los controles compensatorios se evidencian en Linux, LUKS y auditd. Apache/PHP depende de MariaDB y ambos servidores están en una sola zona.",
     "riesgos": "Los principales escenarios considerados son el acceso no autorizado a la base de datos, la exposición de servicios administrativos, la alteración de registros y la pérdida de información ante fallos. La segmentación de red, los grupos de seguridad, UFW, SSH con claves y MFA en el salto web reducen la superficie de exposición. Los permisos restringidos, auditd y los respaldos cifrados contribuyen a proteger la integridad y disponibilidad.\n\nLas pruebas P1–P8 documentan el comportamiento observado en el laboratorio. La transición a producción requiere fortalecer la autenticación clínica y TLS, revisar y rotar credenciales, formalizar la cobertura de MFA y auditoría, y verificar la automatización y recuperación integral de respaldos. Estos aspectos se presentan como una hoja de ruta de madurez, sin confundir el alcance académico con una certificación de seguridad."
   },
   "extras": {
     "plan": [
       [
         "Diseño y segmentación VPC",
-        "Roger",
-        "08/12/2026",
+        "Roger / Administración",
+        "08/12 a 08/12/2026",
         "Completada",
-        "E01–09: dos subredes, SG y rutas."
+        "Dependencia: Ninguna. E01–09: dos subredes, SG y rutas."
       ],
       [
         "Despliegue Apache/PHP y MariaDB",
-        "Roger",
-        "08–10/12/2026",
+        "Roger / Desarrollo",
+        "08/12 a 10/12/2026",
         "Completada",
-        "E17–20; NovaMed V2."
+        "Dependencia: Diseño y segmentación. E17–20; NovaMed V2."
       ],
       [
         "Roles, MFA y firewall",
-        "Roger",
-        "08/12/2026",
+        "Roger / Administración",
+        "08/12 a 08/12/2026",
         "Completada",
-        "E10–14,26–29,31,35–37; alcance probado."
+        "Dependencia: Instancias y redes. E10–14,26–29,31,35–37; alcance probado."
       ],
       [
         "Cifrado y respaldos",
-        "Roger",
-        "08/12/2026",
-        "Completada",
-        "E30–34; recuperación SQL separada; cron pendiente de ejecución."
+        "Roger / Administración",
+        "08/12 a 08/12/2026",
+        "Parcial",
+        "Dependencia: Instancias y redes. E30–34; recuperación SQL separada; cron pendiente de ejecución."
       ],
       [
         "Validación de red",
-        "Roger",
-        "10/12/2026",
+        "Roger / Auditoría",
+        "10/12 a 10/12/2026",
         "Completada",
-        "E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo."
+        "Dependencia: Despliegue y endurecimiento. E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo."
       ],
       [
         "Auditoría y cierre",
-        "Roger",
-        "10/12/2026",
-        "Completada",
-        "E28–29,38–45; restauración PHP pendiente."
+        "Roger / Auditoría",
+        "10/12 a 11/12/2026",
+        "Parcial",
+        "Dependencia: Pruebas de red. E28–29,38–45; restauración PHP pendiente."
       ],
       [
         "Panel administrativo",
-        "Roger",
-        "10–11/12/2026",
+        "Roger / Desarrollo",
+        "10/12 a 11/12/2026",
         "Parcial",
-        "E39–45: listado y generación manual comprobados; restauración PHP pendiente."
+        "Dependencia: Despliegue y respaldos. E39–45: listado y generación manual comprobados; restauración PHP pendiente."
       ],
       [
         "Cierre documental y comparación cloud",
-        "Roger",
-        "11/12/2026",
-        "Completada",
-        "Estimaciones mensuales/anuales, fuentes, matriz NIST y evidencias; cotizaciones Azure/GCP no verificadas en calculadora."
+        "Roger / Auditoría",
+        "11/12 a 11/12/2026",
+        "Parcial",
+        "Dependencia: Validación y análisis cloud. Tarifas primarias y matriz de 24 indicadores. Exportaciones de calculadoras Azure y Google Cloud pendientes."
       ]
     ],
     "req": [
@@ -122,6 +122,12 @@
         "RF",
         "Administrar respaldos",
         "E39–45; generación y listado comprobados, restauración PHP pendiente | NIST: AC-3, AC-6, CP-9, CP-10. Verificación: E39a/b,40–45. Contraste: Listado y generación comprobados; restauración PHP pendiente."
+      ],
+      [
+        "RNF06",
+        "RNF",
+        "Rendimiento de registro y consulta",
+        "Objetivo propuesto: p95 de hasta 2 s para listado y registro con 5 sesiones sobre datos ficticios. Pendiente de medición. P1 acredita funcionalidad; CM-6 aporta la configuración de referencia y SI-4 orienta la medición."
       ]
     ],
     "cloud": [
@@ -129,7 +135,7 @@
         "AWS",
         "VPC, EC2, SG, EBS y snapshots; entorno académico disponible",
         "Responsabilidad compartida; límites del laboratorio",
-        "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias."
+        "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias. RF01 y RF03 conservan el flujo PHP/SQL. RNF01–RNF04 se relacionan con aislamiento, identidad, respaldo y auditoría. Gobierno TI mantiene responsables y criterios de revisión."
       ],
       [
         "Azure",
@@ -148,7 +154,7 @@
       [
         "VPC-4",
         "10.0.0.0/16",
-        "us-east-1a; segmentación pública/privada",
+        "us-east-1a; ambas instancias en una AZ para simplificar el laboratorio y evitar tráfico entre zonas. La zona es un punto único de falla. E01 acredita 10.0.0.0/16 y subredes 10.0.4.0/24 y 10.0.5.0/24. Para lista 04, la pauta indica 10.4.0.0/16, 10.4.1.0/24 y 10.4.2.0/24.",
         "E01,08"
       ],
       [
@@ -172,7 +178,7 @@
       [
         "bd-4",
         "10.0.5.30",
-        "Ubuntu, MariaDB 3306; sin IP pública",
+        "Ubuntu, MariaDB 3306; t3.micro (E04); sin IP pública.",
         "E03,04,06,17,20,21"
       ],
       [
@@ -190,7 +196,7 @@
       [
         "EBS y LUKS",
         "/respaldos; /mnt/respaldos_bd",
-        "LUKS2 para respaldos web y BD; snapshot EBS",
+        "LUKS2 para respaldos web y BD. E16 acredita un snapshot del volumen de respaldos de bd-4; falta evidencia equivalente de web-4.",
         "E13,16,30–34"
       ]
     ],
@@ -305,43 +311,43 @@
       [
         "08/12/2026",
         "AWS",
-        "Creación de VPC, EC2 y SG",
+        "Creación de VPC, EC2 y SG · Responsable: Roger / Administración",
         "E01–09"
       ],
       [
         "08/12/2026",
         "web-4",
-        "Roles, sudoers, MFA, UFW y LUKS",
+        "Roles, sudoers, MFA, UFW y LUKS · Responsable: Roger / Administración",
         "E10–14"
       ],
       [
         "08/12/2026",
         "bd-4",
-        "Backup, restauración de archivo y snapshot",
+        "Backup, restauración de archivo y snapshot · Responsable: Roger / Administración",
         "E15–17"
       ],
       [
         "10/12/2026",
         "web-4",
-        "NovaMed V2 y configuración PDO fuera del docroot",
+        "NovaMed V2 y configuración PDO fuera del docroot · Responsable: Roger / Desarrollo",
         "E18,20; 3 pacientes, 55 especialidades, 4 atenciones"
       ],
       [
         "10/12/2026",
         "bd-4 / Windows",
-        "Pruebas de aislamiento y acceso restringido",
+        "Pruebas de aislamiento y acceso restringido · Responsable: Roger / Auditoría",
         "E19–23,25: conectividad web a BD y aislamiento."
       ],
       [
         "10–11/12/2026",
         "web-4 / bd-4",
-        "Pruebas negativas, auditd, LUKS y restauración SQL separada",
+        "Pruebas negativas, auditd, LUKS y restauración SQL separada · Responsable: Roger / Auditoría",
         "E25–37"
       ],
       [
         "11/12/2026 UTC",
         "NovaMed",
-        "Panel, SSH restringido y generación manual",
+        "Panel, SSH restringido y generación manual · Responsable: Roger / Desarrollo",
         "E38–45"
       ]
     ],
@@ -431,37 +437,234 @@
     "mejoras": [
       [
         "Protección de acceso y datos",
-        "Adoptar TLS confiable, autenticación clínica y rotación de credenciales.",
+        "Adoptar TLS confiable, autenticación clínica y rotación de credenciales. AC-3, SC-8, IA-5 · H02 · verificar autenticación clínica, TLS confiable y rotación de secretos; el responsable de datos revisa la publicación.",
         "Roger",
         "Transición a producción",
         "Pendiente"
       ],
       [
         "Madurez operativa",
-        "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría.",
+        "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría. IA-2(1), AC-6, AU-2, SI-4 · H04/H06 · revisar sudoers, MFA y un ciclo de registros; auditoría registra resultado y escalamiento.",
         "Roger",
         "Evolución operativa",
         "Pendiente"
       ],
       [
         "Continuidad del servicio",
-        "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores.",
+        "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores. CP-9, CP-10, CP-4 · H05 · verificar ejecución cron, desbloqueo LUKS, snapshot web y restauración PHP con datos ficticios; medir RPO/RTO y ensayar pérdida de instancia.",
         "Roger",
         "Siguiente ciclo de validación",
         "Pendiente"
+      ]
+    ],
+    "pauta": [
+      [
+        "4.1.1.G.1",
+        "Contexto y actores",
+        "Documentado",
+        "Contexto y riesgos identifica roles, operación clínica y efecto de una interrupción."
+      ],
+      [
+        "4.1.1.G.2",
+        "Características del problema",
+        "Documentado",
+        "Contexto vincula registro, persistencia, aislamiento, acceso administrativo y recuperación con el diseño."
+      ],
+      [
+        "4.1.1.G.3",
+        "Requerimientos F/NF",
+        "Parcial",
+        "RF01–RF04 y RNF01–RNF06 trazan controles y evidencias. RNF06 define un objetivo propuesto; medir rendimiento queda pendiente."
+      ],
+      [
+        "4.1.1.G.4",
+        "Dependencias y limitaciones",
+        "Documentado",
+        "Contexto y Arquitectura describen dependencia de AWS Academy, EC2, Apache/PHP, MariaDB y una sola zona."
+      ],
+      [
+        "4.1.2.G.5",
+        "Alternativas cloud",
+        "Documentado",
+        "Alternativas cloud compara EC2, Azure VM y Compute Engine con capacidad nominal equivalente."
+      ],
+      [
+        "4.1.2.G.6",
+        "Análisis de alternativas",
+        "Parcial",
+        "AWS Pricing Calculator verificada. Azure y Google Cloud con tarifas oficiales; falta exportar sus cotizaciones interactivas (HTTP 403)."
+      ],
+      [
+        "4.1.2.G.7",
+        "Tabla comparativa",
+        "Documentado",
+        "Desglose reproducible y comparación de seguridad, disponibilidad, operación y esfuerzo de migración."
+      ],
+      [
+        "4.1.2.G.8",
+        "Selección y Gobierno TI",
+        "Documentado",
+        "AWS conserva RF01/RF03 y los controles de RNF01–RNF04. Gobierno TI define responsabilidades y revisiones propuestas."
+      ],
+      [
+        "4.1.3.G.9",
+        "Componentes con control de acceso",
+        "Parcial",
+        "E03, E23, E31a, E39–E41 documentan perímetro, SQL y panel. Autenticación clínica y TLS confiable pendientes."
+      ],
+      [
+        "4.1.3.G.10",
+        "Controles NIST",
+        "Documentado",
+        "Matriz SP 800-53 Rev. 5 con códigos, riesgo, estado y evidencias. CSF 2.0 complementa el análisis."
+      ],
+      [
+        "4.1.3.G.11",
+        "Justificación de controles",
+        "Documentado",
+        "Cada ficha relaciona riesgo, punto de aplicación, RF/RNF e impacto de la medida."
+      ],
+      [
+        "4.1.3.G.12",
+        "Integración por capas",
+        "Documentado",
+        "Identidad Linux, red AWS y UFW, usuario SQL y panel, y límites del proveedor figuran en Arquitectura y NIST."
+      ],
+      [
+        "4.1.4.G.13",
+        "Servicio principal",
+        "Parcial",
+        "P1/P3 y E17–E20/E38 demuestran PHP/MariaDB. La red desplegada de E01 difiere del CIDR de la pauta."
+      ],
+      [
+        "4.1.4.G.14",
+        "Seguridad mínima",
+        "Parcial",
+        "SG, UFW, sudoers y SSH con evidencia. Confirmar origen vigente del SSH público y alcance de MFA en BD."
+      ],
+      [
+        "4.1.4.G.15",
+        "Disponibilidad",
+        "Parcial",
+        "Recuperación SQL probada (E33–E34) y snapshot de respaldo BD (E16). Falta evidencia del snapshot web y de la ejecución diaria de cron."
+      ],
+      [
+        "4.1.4.G.16",
+        "Evidencias técnicas",
+        "Documentado",
+        "62 capturas con título, descripción y referencias a P1–P8 o fichas de implementación; revisar alcance en cada ficha."
+      ],
+      [
+        "4.1.5.G.17",
+        "Pruebas de validación",
+        "Documentado",
+        "Ocho pruebas registradas con procedimiento, resultado y evidencias. P1, P2 y P6 declaran límites de alcance."
+      ],
+      [
+        "4.1.5.G.18",
+        "Verificación de controles",
+        "Parcial",
+        "P5–P8 acreditan rechazos SSH/MFA en el alcance probado, denegación auditada y LUKS cerrado. Revisar cobertura en ambas instancias."
+      ],
+      [
+        "4.1.5.G.19",
+        "Hallazgos técnicos",
+        "Documentado",
+        "La matriz de hallazgos distingue desviación, riesgo y comportamiento esperado con impacto y evidencia."
+      ],
+      [
+        "4.1.5.G.20",
+        "Contraste RF/RNF y NIST",
+        "Documentado",
+        "Requerimientos y hallazgos vinculan RF/RNF con NIST, pruebas, impacto y brechas."
+      ],
+      [
+        "4.1.6.G.21",
+        "Análisis CIA",
+        "Documentado",
+        "Confidencialidad, integridad y disponibilidad relacionan controles, evidencias y continuidad del servicio."
+      ],
+      [
+        "4.1.6.G.22",
+        "Riesgos residuales",
+        "Documentado",
+        "Siete riesgos incluyen impacto, medidas y exposición restante; sus acciones están asociadas en Mejoras."
+      ],
+      [
+        "4.1.6.G.23",
+        "Coherencia de Gobierno TI",
+        "Documentado",
+        "Gobierno TI define responsables y revisiones de identidad, acceso, auditoría, respaldo y continuidad."
+      ],
+      [
+        "4.1.6.G.24",
+        "Mejoras",
+        "Parcial",
+        "Acciones ligadas a riesgos, NIST y criterios de cierre. Los resultados futuros requieren nuevas pruebas."
+      ]
+    ],
+    "hallazgos": [
+      [
+        "H01",
+        "Desviación",
+        "CIDR de E01 difiere de la pauta. Puede afectar la aceptación pese al aislamiento observado.",
+        "RNF01 / SC-7, CM-6 · E01, E08, E21",
+        "Validar con el docente el direccionamiento aceptado."
+      ],
+      [
+        "H02",
+        "Riesgo",
+        "Operación clínica anónima y TLS sin confianza acreditada limitan la protección de datos.",
+        "RF01, RNF05 / AC-3, SC-8 · E24b, E38a/b, E41",
+        "Validar autenticación y TLS confiable antes de uso real."
+      ],
+      [
+        "H03",
+        "Comportamiento esperado",
+        "3306 filtrado desde el exterior y operativo internamente desde web-4.",
+        "RF03, RNF01 / AC-3, SC-7 · P2–P4; E03, E04, E25, E31b",
+        "Conservar reglas y verificar el aislamiento tras cada cambio."
+      ],
+      [
+        "H04",
+        "Riesgo",
+        "P6 acredita rechazo de acceso administrativo a web-4. La cobertura MFA de bd-4 sigue parcial.",
+        "RNF02 / IA-2(1), CM-6 · E27, E35c/d, E36a/b",
+        "Validar política y excepción PAM en ambas instancias."
+      ],
+      [
+        "H05",
+        "Riesgo",
+        "Cron configurado y restauración SQL separada probada. Falta evidencia de cron ejecutado, snapshot web y restauración PHP.",
+        "RF04, RNF03 / CP-9, CP-10, CP-4 · E16, E32–E34, E45",
+        "Probar copias y recuperación controlada. Registrar tiempos y resultado."
+      ],
+      [
+        "H06",
+        "Comportamiento esperado",
+        "La acción sudo desde el rol de desarrollo fue denegada y auditada. Los logs permiten revisión posterior.",
+        "RNF04 / AC-6, AU-12, SI-4 · P7; E28–E29",
+        "Revisar eventos y documentar hallazgos y escalamiento."
+      ],
+      [
+        "H07",
+        "Desviación",
+        "Publicación en workers.dev y nombre de GitHub distintos de las convenciones literales de la pauta.",
+        "Entrega / CM-6 como referencia de configuración",
+        "Confirmar aceptación de URL y repositorio actuales con el docente."
       ]
     ]
   },
   "officialTests": [
     {
       "command": "Navegador HTTP; registrar y listar atención ficticia",
-      "result": "E38a/b: registro y listado clínico desde navegador; datos ficticios.",
+      "result": "E38a/b: registro y listado clínico desde navegador; datos ficticios. E24b documenta la respuesta HTTP/HTTPS; alcance académico, sin confianza TLS ni autorización clínica acreditadas.",
       "controls": "AC-3",
       "status": "Aprobada"
     },
     {
       "command": "nmap -sT -Pn -p 22,80,443,3306 52.206.242.22; escaneo de IP privada desde Windows",
-      "result": "E25: nmap externo 3306 filtrado; E03/04 BD sin IP pública.",
+      "result": "E25: 3306 filtrado al IP público de web-4; desde Windows, 22 y 3306 filtrados al destino privado. E03/E04 corroboran que bd-4 carece de IP pública; el escaneo del destino privado no acredita llegada directa a bd-4.",
       "controls": "SC-7",
       "status": "Aprobada"
     },
@@ -497,7 +700,7 @@
     },
     {
       "command": "Verificar lectura de volumen LUKS cerrado",
-      "result": "E30a–f: volumen web cerrado inaccesible y recuperación al abrir.",
+      "result": "E30a–f: volumen web cerrado inaccesible y recuperación al abrir. El alcance de P8 corresponde al volumen ensayado en web-4.",
       "controls": "SC-28",
       "status": "Aprobada"
     }
