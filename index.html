@@ -1805,6 +1805,20 @@ function refreshCloudDefaults(){
     if(changed) persist();
 }
 
+function refreshReportDefaults(){
+    let changed=false;
+    const cia=[
+      ["cia-conf","Garantizar que solo las personas y procesos autorizados puedan consultar la información.","NovaMed debe restringir el acceso a pacientes, atenciones y credenciales.","Exposición de registros clínicos o acceso directo a MariaDB.","BD privada, SG y UFW, usuario SQL restringido y respaldos LUKS2. MFA en el salto web. Pendientes: autenticación clínica y TLS confiable (E03, E21, E23, E30, E36)."],
+      ["cia-int","Garantizar que la información permanezca exacta, completa y protegida contra modificaciones no autorizadas.","Preservar la exactitud de pacientes, especialidades y atenciones.","Cambios no autorizados, corrupción o restauración incorrecta.","Permisos SQL limitados, sudoers y auditd; restauración separada con comprobación de integridad (E28, E29, E33, E34)."],
+      ["cia-disp","Garantizar que los usuarios autorizados accedan a los servicios y datos cuando los necesiten.","Mantener disponible la aplicación Apache/PHP y recuperar MariaDB ante fallos.","Caída de EC2, pérdida de datos o volumen LUKS cerrado tras reinicio.","Copias SQL cifradas, snapshot EBS y recuperación probada en base separada (E16, E30–34). Sin redundancia ni alta disponibilidad."]
+    ];
+    for(const [id,old,description,risk,measure] of cia){const row=state.cia.find(x=>x.id===id&&x.description===old);if(row){Object.assign(row,{description,risk,measure});changed=true;}}
+    const oldCosts=["Elegido por disponibilidad AWS Academy; costo real no medido.","Alternativa conceptual; sin cotización.","Alternativa conceptual; sin cotización."];
+    const costs=["USD 27,20/mes; estimación AWS Pricing Calculator, no factura real. Conserva la arquitectura y pruebas existentes.","USD 26,88/mes; estimación propia con referencias externas, no cotización oficial. Requiere migración y revalidación.","USD 25,53/mes; estimación propia con tarifas oficiales, no cotización de calculadora. Requiere migración y revalidación."];
+    for(const row of state.extras.cloud){const i=["AWS","Azure","Google Cloud"].indexOf(row[0]);if(i>=0&&row[3]===oldCosts[i]){row[3]=costs[i];changed=true;}}
+    if(changed)persist();
+}
+
 async function generatePDF() {
     const PDF = window.jspdf?.jsPDF;
     if (!PDF) { toast("No se pudo cargar jsPDF. Comprueba tu conexión.", "error"); return; }
@@ -1836,7 +1850,7 @@ async function generatePDF() {
         }
         function heading(value) { ensure(18); paragraph(value,{size:13,bold:true,color:blue,gap:3}); }
         function field(label,value) { ensure(13); paragraph(label,{size:9,bold:true,color:muted,gap:1}); paragraph(value); }
-        function start(title) { page(); section=title; index.push({title,page:doc.getNumberOfPages()}); paragraph(title,{size:19,bold:true,gap:5}); doc.setDrawColor(...blue); doc.line(left,y,right,y); y+=9; }
+        function start(title) { title=(index.length+1)+". "+title.replace(/^\d+\.\s*/,""); page(); section=title; index.push({title,page:doc.getNumberOfPages()}); paragraph(title,{size:19,bold:true,gap:5}); doc.setDrawColor(...blue); doc.line(left,y,right,y); y+=9; }
         function table(headers,rows,widths) {
             const drawHeader=()=>{ font(9,true,[255,255,255]); doc.setFillColor(...navy); doc.rect(left,y,width,9,"F"); let x=left; headers.forEach((h,i)=>{const lines=doc.splitTextToSize(clean(h),widths[i]-4);lines.slice(0,2).forEach((line,j)=>doc.text(line,x+2,y+3.5+j*3.5));x+=widths[i];});y+=9; };
             ensure(20); drawHeader();
@@ -1925,11 +1939,26 @@ async function generatePDF() {
                 page();
                 heading("Seguridad y administración por proveedor");
             }
-            if(!rows.length){paragraph("Sin registros.");continue;}const weights={plan:[42,20,24,23,65],req:[18,18,58,80],cloud:[24,52,45,53],arquitectura:[32,42,62,38],controles:[18,34,66,26,30],bitacora:[28,28,66,52],residual:[43,22,22,57,30],gobierno:[40,28,66,40],mejoras:[36,64,22,28,24]};table(fields,rows,weights[key]||fields.map(()=>width/fields.length));}
+            if(key==="arquitectura"){
+                heading("Topología lógica de NovaMed");
+                ensure(90);
+                const svg=document.querySelector("svg.aws-map");
+                if(svg){
+                    try{
+                        const copy=svg.cloneNode(true);copy.setAttribute("xmlns","http://www.w3.org/2000/svg");copy.setAttribute("width","1500");copy.setAttribute("height","840");
+                        const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml;charset=utf-8"}));
+                        try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=1500;canvas.height=840;canvas.getContext("2d").drawImage(img,0,0);doc.addImage(canvas.toDataURL("image/png"),"PNG",left,y,width,width*0.56);y+=width*0.56+5;}finally{URL.revokeObjectURL(url);}
+                    }catch(error){paragraph("Diagrama visual no disponible; consultar arquitectura y evidencias E03, E08, E09, E19–21.");}
+                }
+                paragraph("Internet accede a web-4 mediante IGW. web-4 inicia conexiones privadas hacia bd-4 por TCP 3306 y SSH 22. La BD no tiene IP pública ni ruta de salida a Internet. Evidencias: E03, E04, E08, E09, E19, E20, E21 y E31b.");
+            }
+            if(!rows.length){paragraph("Sin registros.");continue;}const weights={plan:[38,26,28,23,59],req:[18,18,58,80],cloud:[24,52,45,53],arquitectura:[32,42,62,38],controles:[18,34,66,26,30],bitacora:[28,28,66,52],residual:[39,28,22,55,30],gobierno:[40,28,66,40],mejoras:[34,60,28,28,24]};table(fields,rows,weights[key]||fields.map(()=>width/fields.length));}
         start("Pruebas oficiales P1-P8");
         OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];ensure(85);heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);field("Evidencias principales y de contexto",evidence.filter(e=>e.test==="P"+(i+1)&&!(i===7&&/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title))).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias");});
         start("Conclusión técnica");
-        paragraph("La implementación académica documenta la segmentación AWS, el acceso restringido, las pruebas negativas de autenticación, la auditoría y la recuperación SQL en un entorno separado. Las ocho pruebas oficiales se registran como aprobadas en su alcance probado. Esto no equivale a una certificación NIST ni a autorización para procesar datos clínicos reales.");
+        paragraph("NovaMed demuestra una arquitectura de dos capas en AWS Academy: Apache/PHP en la subred pública y MariaDB en la privada. E19 y E20 verifican la comunicación interna; E08, E09 y E21 respaldan el aislamiento de Internet. Las pruebas de SSH, sudoers, auditd y LUKS complementan la protección de confidencialidad, integridad y disponibilidad.");
+        paragraph("Resultado registrado: "+approved+" de "+snapshot.officialTests.length+" pruebas aprobadas, "+failed+" fallidas y "+(snapshot.officialTests.length-approved-failed)+" pendientes. Los controles NIST parciales mantienen sus limitaciones; este resultado no equivale a certificación ni autorización para tratar datos clínicos reales.");
+        paragraph("AWS se mantiene por continuidad técnica y académica: el ahorro estimado de migrar a Google Cloud es USD 20,04 al año, sin considerar el esfuerzo de reconstruir y validar controles.");
         paragraph("Antes de producción: TLS confiable, autenticación clínica, rotación de credenciales, revisión de MFA y permisos, verificación de cron y prueba controlada de restauración desde PHP.");
         start("6. Anexo fotográfico");
         if(!evidence.length) paragraph("No se han registrado evidencias.");
@@ -2261,6 +2290,7 @@ async function initialize() {
     bindEvents();
     bindExtras();
     refreshCloudDefaults();
+    refreshReportDefaults();
     showCloudBudget();
     novaSetupNav();
     renderExtras();
