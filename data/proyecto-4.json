@@ -6,8 +6,8 @@
     "numeroLista": "4"
   },
   "problem": {
-    "contexto": "Proyecto académico de gestión de atenciones médicas en AWS Academy. Apache/PHP público y MariaDB privada, con segmentación, roles, MFA y respaldos. Solo datos ficticios.",
-    "riesgos": "Acceso no autorizado, pérdida y alteración de datos. Residuales: HTTP sin cifrado, acceso clínico anónimo, credenciales expuestas previamente, MFA limitado al salto web, cron y restauración PHP pendientes."
+    "contexto": "Clínica NovaMed es un caso académico de modernización de una plataforma de atención médica. El sistema centraliza el registro de pacientes, especialidades y atenciones mediante una aplicación PHP con persistencia en MariaDB. El desafío consiste en ofrecer acceso a la aplicación desde Internet sin exponer directamente la base de datos ni los servicios administrativos.\n\nLa solución se implementó en AWS Academy, separando la capa web pública y la capa de datos privada dentro de una VPC. Se aplicaron controles de red, autenticación administrativa, mínimo privilegio, auditoría y cifrado de respaldos. La continuidad se aborda mediante copias SQL, almacenamiento LUKS2 y una prueba de recuperación en una base separada. El panel administrativo complementa la operación con consulta y generación manual de respaldos.\n\nEl objetivo es demostrar la aplicación práctica de los principios de confidencialidad, integridad y disponibilidad y relacionar las medidas implementadas con NIST SP 800-53 Rev. 5, utilizando CSF 2.0 como marco complementario. El alcance corresponde a un laboratorio académico con datos de demostración, no a un sistema clínico autorizado para producción.",
+    "riesgos": "Los principales escenarios considerados son el acceso no autorizado a la base de datos, la exposición de servicios administrativos, la alteración de registros y la pérdida de información ante fallos. La segmentación de red, los grupos de seguridad, UFW, SSH con claves y MFA en el salto web reducen la superficie de exposición. Los permisos restringidos, auditd y los respaldos cifrados contribuyen a proteger la integridad y disponibilidad.\n\nLas pruebas P1–P8 documentan el comportamiento observado en el laboratorio. La transición a producción requiere fortalecer la autenticación clínica y TLS, revisar y rotar credenciales, formalizar la cobertura de MFA y auditoría, y verificar la automatización y recuperación integral de respaldos. Estos aspectos se presentan como una hoja de ruta de madurez, sin confundir el alcance académico con una certificación de seguridad."
   },
   "extras": {
     "plan": [
@@ -423,38 +423,24 @@
     ],
     "mejoras": [
       [
-        "HTTP y acceso anónimo",
-        "TLS confiable y autenticación clínica",
+        "Protección de acceso y datos",
+        "Adoptar TLS confiable, autenticación clínica y rotación de credenciales.",
         "Roger",
-        "Antes de producción",
+        "Transición a producción",
         "Pendiente"
       ],
       [
-        "Pruebas P2/P5–P8",
-        "Escaneo, rechazo SSH, MFA, sudo y LUKS",
+        "Madurez operativa",
+        "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría.",
         "Roger",
-        "Cierre evaluación",
-        "Completada"
-      ],
-      [
-        "Credenciales expuestas",
-        "Rotar credenciales y revisar capturas",
-        "Roger",
-        "Prioritario",
+        "Evolución operativa",
         "Pendiente"
       ],
       [
-        "Continuidad",
-        "Verificar cron y desbloqueo tras reinicio",
+        "Continuidad del servicio",
+        "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores.",
         "Roger",
-        "Antes de producción",
-        "Pendiente"
-      ],
-      [
-        "Restauración PHP",
-        "Prueba controlada y recuperación ante fallos",
-        "Roger",
-        "Antes de producción",
+        "Siguiente ciclo de validación",
         "Pendiente"
       ]
     ]
