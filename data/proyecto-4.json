@@ -36,8 +36,8 @@
         "Cifrado y respaldos",
         "Roger / Administración",
         "08/12 a 08/12/2026",
-        "Parcial",
-        "Dependencia: Instancias y redes. E30–34; recuperación SQL separada; cron pendiente de ejecución."
+        "Completada",
+        "E30–34,63–68: cifrado, cron y restauración comprobados."
       ],
       [
         "Validación de red",
@@ -50,15 +50,15 @@
         "Auditoría y cierre",
         "Roger / Auditoría",
         "10/12 a 11/12/2026",
-        "Parcial",
-        "Dependencia: Pruebas de red. E28–29,38–45; restauración PHP pendiente."
+        "Completada",
+        "E28–29,63–68: auditoría y restauración comprobadas."
       ],
       [
         "Panel administrativo",
         "Roger / Desarrollo",
         "10/12 a 11/12/2026",
-        "Parcial",
-        "Dependencia: Despliegue y respaldos. E39–45: listado y generación manual comprobados; restauración PHP pendiente."
+        "Completada",
+        "E39–45,65–68: listado, generación y restauración PHP comprobados."
       ],
       [
         "Cierre documental y comparación cloud",
@@ -103,7 +103,7 @@
         "RNF03",
         "RNF",
         "Cifrado y recuperación",
-        "E30–34; LUKS y recuperación SQL separada | NIST: SC-28, CP-9, CP-10, CP-4. Verificación: P8; E30a–f,32a/b,33,34. Contraste: Cifrado de copias y restauración separada; no recuperación integral."
+        "E30–34,63–68: LUKS, cron y restauración SQL y PHP verificados. NIST: SC-28, CP-9, CP-10, CP-4. Pendiente recuperación ante fallo y pérdida de instancia."
       ],
       [
         "RNF04",
@@ -121,7 +121,7 @@
         "RF04",
         "RF",
         "Administrar respaldos",
-        "E39–45; generación y listado comprobados, restauración PHP pendiente | NIST: AC-3, AC-6, CP-9, CP-10. Verificación: E39a/b,40–45. Contraste: Listado y generación comprobados; restauración PHP pendiente."
+        "E39–45,65–68: listado, generación manual y restauración PHP comprobados con datos ficticios. NIST: AC-3, AC-6, CP-9, CP-10."
       ],
       [
         "RNF06",
@@ -253,23 +253,23 @@
       [
         "AU-12",
         "Generación de registros de auditoría",
-        "Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas. Criterio de verificación y seguimiento: P7 y E39b permiten atribuir eventos concretos. Proponer revisión de integridad, espacio y retención de logs.",
+        "Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas. Criterio de verificación y seguimiento: P7 y E39b permiten atribuir eventos concretos. Proponer revisión de integridad, espacio y retención de logs. E68 confirma auditoría de restauración PHP.",
         "Implementado en alcance probado",
-        "E28–29,39b"
+        "E28–29,39b,68"
       ],
       [
         "CP-9",
         "Respaldo de información",
-        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente. Requerimientos: RNF03,RF04. Capa y punto: Sistema operativo y aplicación / dump, cron y LUKS. Riesgo mitigado: Pérdida de información por fallo o error. Impacto y contraste: Copias manuales verificadas; ejecución programada y desbloqueo tras reinicio pendientes. Criterio de verificación y seguimiento: E32 documenta programación, E44 generación manual. Verificar cron y montaje antes de considerar automatización efectiva.",
+        "Respaldos cifrados manuales y automáticos comprobados en ambas instancias a las 02:00 UTC. RNF03, RF04. Reduce pérdida de información. Verificar montaje tras reinicio y vigilar ejecución diaria.",
         "Parcial",
-        "E32–34,39–44"
+        "E30–34,39–44,63–64"
       ],
       [
         "CP-10",
         "Recuperación del sistema",
-        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / recuperación SQL. Riesgo mitigado: Interrupción y pérdida de registros. Impacto y contraste: Restauración separada y checksums verificados; flujo PHP integral pendiente. Criterio de verificación y seguimiento: E33 y E34 prueban recuperación en base separada y checksums. E45 solo acredita interfaz; probar restauración integral con datos ficticios.",
+        "Restauración SQL separada y desde PHP verificadas. RNF03, RF04. E65–68 acreditan retorno de cuatro a tres pacientes, respaldo preventivo y auditoría. Recuperación automática ante fallo no acreditada.",
         "Parcial",
-        "E33–34,45"
+        "E33–34,45,65–68"
       ],
       [
         "IA-5",
@@ -302,9 +302,9 @@
       [
         "CP-4",
         "Pruebas de continuidad",
-        "Recuperación SQL en base separada; no prueba integral de desastre. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / entorno de restauración separado. Riesgo mitigado: Plan de recuperación ineficaz. Impacto y contraste: Comparación de tablas y checksums reduce incertidumbre; no acredita recuperación integral. Criterio de verificación y seguimiento: Definir escenario, copia seleccionada, conteos y checksums, tiempo de recuperación y resultado; repetir tras cambios relevantes.",
+        "Prueba controlada de restauración SQL y PHP completada. RNF03, RF04. Repetir tras cambios y ensayar pérdida de instancia; RPO/RTO aún no medidos.",
         "Parcial",
-        "E33–34"
+        "E33–34,65–68"
       ]
     ],
     "bitacora": [
@@ -349,6 +349,12 @@
         "NovaMed",
         "Panel, SSH restringido y generación manual · Responsable: Roger / Desarrollo",
         "E38–45"
+      ],
+      [
+        "11/12/2026 UTC",
+        "web-4 / bd-4",
+        "Cron ejecutado a las 02:00 UTC en ambas instancias; restauración PHP a las 04:31:48 con respaldo preventivo y verificación de pacientes.",
+        "E63–68"
       ]
     ],
     "residual": [
@@ -381,17 +387,17 @@
         "Medio"
       ],
       [
-        "Restauración PHP no probada",
+        "Fallo durante restauración",
         "Media",
         "Alto",
-        "Recuperación SQL separada y respaldo preventivo implementado. Seguimiento propuesto: Prueba controlada con respaldo preventivo",
+        "Restauración PHP exitosa y respaldo preventivo verificados (E65–68). Recuperación automática ante fallo no implementada.",
         "Medio"
       ],
       [
         "Cron y reinicio",
         "Media",
         "Alto",
-        "Cron configurado; LUKS requiere desbloqueo. Seguimiento propuesto: Comprobar log cron y procedimiento de desbloqueo",
+        "Cron ejecutado en ambas instancias (E63–64). Tras reinicio se requiere desbloqueo y montaje manual de LUKS.",
         "Medio/alto"
       ],
       [
@@ -451,7 +457,7 @@
       ],
       [
         "Continuidad del servicio",
-        "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores. CP-9, CP-10, CP-4 · H05 · verificar ejecución cron, desbloqueo LUKS, snapshot web y restauración PHP con datos ficticios; medir RPO/RTO y ensayar pérdida de instancia.",
+        "Formalizar desbloqueo LUKS tras reinicio, recuperación ante errores y objetivos RPO/RTO; verificar snapshot web y ensayar pérdida de instancia. CP-9, CP-10, CP-4 · H05. Cron y restauración PHP ya comprobados (E63–68).",
         "Roger",
         "Siguiente ciclo de validación",
         "Pendiente"
@@ -546,13 +552,13 @@
         "4.1.4.G.15",
         "Disponibilidad",
         "Parcial",
-        "Recuperación SQL probada (E33–E34) y snapshot de respaldo BD (E16). Falta evidencia del snapshot web y de la ejecución diaria de cron."
+        "Cron y restauración SQL/PHP comprobados (E33–34,63–68); snapshot BD E16. Falta snapshot web y recuperación integral de instancia."
       ],
       [
         "4.1.4.G.16",
         "Evidencias técnicas",
         "Documentado",
-        "62 capturas con título, descripción y referencias a P1–P8 o fichas de implementación; revisar alcance en cada ficha."
+        "68 capturas registradas con título, descripción y referencias; E63–68 acreditan cron y restauración."
       ],
       [
         "4.1.5.G.17",
@@ -635,9 +641,9 @@
       [
         "H05",
         "Riesgo",
-        "Cron configurado y restauración SQL separada probada. Falta evidencia de cron ejecutado, snapshot web y restauración PHP.",
-        "RF04, RNF03 / CP-9, CP-10, CP-4 · E16, E32–E34, E45",
-        "Probar copias y recuperación controlada. Registrar tiempos y resultado."
+        "Cron y restauración PHP verificados; quedan desbloqueo tras reinicio, snapshot web y recuperación ante fallo.",
+        "RF04, RNF03 / CP-9, CP-10, CP-4 · E16, E32–34, E63–68",
+        "Formalizar recuperación ante fallo y medir RPO/RTO."
       ],
       [
         "H06",
@@ -700,7 +706,7 @@
     },
     {
       "command": "Verificar lectura de volumen LUKS cerrado",
-      "result": "E30a–f: volumen web cerrado inaccesible y recuperación al abrir. El alcance de P8 corresponde al volumen ensayado en web-4.",
+      "result": "E30a–f: volumen web cerrado inaccesible y recuperación al abrir. El alcance de P8 corresponde al volumen ensayado en web-4. Evidencias complementarias E63–68: cron y restauración PHP verificados; no sustituyen la prueba de LUKS cerrado.",
       "controls": "SC-28",
       "status": "Aprobada"
     }
@@ -1197,10 +1203,58 @@
     {
       "id": "repo-ev-45",
       "title": "45-interfaz-restauracion-respaldos",
-      "description": "Formulario de restauración con confirmación; ejecución pendiente.",
+      "description": "Formulario de restauración con confirmación; ejecución verificada posteriormente en E65–68.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/45-interfaz-restauracion-respaldos.png"
+    },
+    {
+      "id": "repo-ev-63",
+      "title": "63-respaldo-automatico-cron-bd",
+      "description": "Cron de bd-4 ejecutado a las 02:00 UTC; archivo SQL y registro confirmados.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/63-respaldo-automatico-cron-bd.png"
+    },
+    {
+      "id": "repo-ev-64",
+      "title": "64-respaldo-automatico-cron-web",
+      "description": "Cron de web-4 ejecutado a las 02:00 UTC; archivo tar.gz de 45 KB en LUKS2.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/64-respaldo-automatico-cron-web.png"
+    },
+    {
+      "id": "repo-ev-65",
+      "title": "65-paciente-antes-restauracion",
+      "description": "Cuatro pacientes, incluido el registro ficticio de prueba.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/65-paciente-antes-restauracion.png"
+    },
+    {
+      "id": "repo-ev-66",
+      "title": "66-restauracion-exitosa-panel",
+      "description": "Panel confirma restauración y respaldo preventivo.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/66-restauracion-exitosa-panel.png"
+    },
+    {
+      "id": "repo-ev-67",
+      "title": "67-verificacion-despues-restauracion",
+      "description": "Tres pacientes originales conservados; registro de prueba ausente.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/67-verificacion-despues-restauracion.png"
+    },
+    {
+      "id": "repo-ev-68",
+      "title": "68-auditoria-restauracion-panel",
+      "description": "Journal de bd-4 confirma generación a las 04:29:19 y restauración a las 04:31:48 UTC; archivo preventivo presente.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/68-auditoria-restauracion-panel.png"
     }
   ],
   "selectedNist": [
