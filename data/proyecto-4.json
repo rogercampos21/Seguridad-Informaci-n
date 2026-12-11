@@ -59,6 +59,13 @@
         "10–11/12/2026",
         "Parcial",
         "E39–45: listado y generación manual comprobados; restauración PHP pendiente."
+      ],
+      [
+        "Cierre documental y comparación cloud",
+        "Roger",
+        "11/12/2026",
+        "Completada",
+        "Estimaciones mensuales/anuales, fuentes, matriz NIST y evidencias; cotizaciones Azure/GCP no verificadas en calculadora."
       ]
     ],
     "req": [
@@ -191,105 +198,105 @@
       [
         "AC-2",
         "Administración de cuentas",
-        "Cuentas separadas; ciclo de vida formal pendiente. Requerimientos: RNF02,RNF04. Capa y punto: Identidad / cuentas Linux. Riesgo mitigado: Uso de cuentas compartidas y falta de atribución. Impacto y contraste: Separar responsabilidades permite identificar al operador; falta formalizar altas y bajas.",
+        "Cuentas separadas; ciclo de vida formal pendiente. Requerimientos: RNF02,RNF04. Capa y punto: Identidad / cuentas Linux. Riesgo mitigado: Uso de cuentas compartidas y falta de atribución. Impacto y contraste: Separar responsabilidades permite identificar al operador; falta formalizar altas y bajas. Criterio de verificación y seguimiento: Propuesta: inventario de cuentas humanas y de servicio, autorización de altas/bajas y revisión mensual; conservar registro de responsable.",
         "Parcial",
         "E10"
       ],
       [
         "AC-3",
         "Control de acceso",
-        "SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima. Requerimientos: RF01,RF02,RF03,RF04,RNF05. Capa y punto: Red y aplicación / SG, UFW, MariaDB y panel. Riesgo mitigado: Acceso no autorizado a datos y operaciones. Impacto y contraste: Limita conexiones y operaciones administrativas; el acceso clínico sigue anónimo.",
+        "SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima. Requerimientos: RF01,RF02,RF03,RF04,RNF05. Capa y punto: Red y aplicación / SG, UFW, MariaDB y panel. Riesgo mitigado: Acceso no autorizado a datos y operaciones. Impacto y contraste: Limita conexiones y operaciones administrativas; el acceso clínico sigue anónimo. Criterio de verificación y seguimiento: P1 valida funcionalidad, no autorización; P3 valida acceso SQL desde web y P2 limita exposición externa. Aplicar autenticación clínica antes de producción.",
         "Parcial",
         "E03,23,31,39–44"
       ],
       [
         "AC-6",
         "Mínimo privilegio",
-        "Roles, SQL limitado y sudo denegado; revisar permisos efectivos. Requerimientos: RF03,RF04,RNF04. Capa y punto: Identidad y aplicación / sudoers y permisos SQL. Riesgo mitigado: Escalada de privilegios y modificación indebida. Impacto y contraste: Restringe operaciones a las necesarias; P7 acredita denegación y auditoría.",
+        "Roles, SQL limitado y sudo denegado; revisar permisos efectivos. Requerimientos: RF03,RF04,RNF04. Capa y punto: Identidad y aplicación / sudoers y permisos SQL. Riesgo mitigado: Escalada de privilegios y modificación indebida. Impacto y contraste: Restringe operaciones a las necesarias; P7 acredita denegación y auditoría. Criterio de verificación y seguimiento: P7: dev4 no puede ejecutar id mediante sudo; E40 limita a Apache al cliente de respaldos. Revisar permisos tras cada cambio.",
         "Parcial",
         "E10,23,28,40"
       ],
       [
         "IA-2(1)",
         "MFA para cuentas privilegiadas",
-        "MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance. Requerimientos: RNF02. Capa y punto: Identidad / SSH web-4. Riesgo mitigado: Robo de llave o contraseña administrativa. Impacto y contraste: TOTP añade un factor; P6 acredita rechazo en web, no cobertura universal en BD.",
+        "MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance. Requerimientos: RNF02. Capa y punto: Identidad / SSH web-4. Riesgo mitigado: Robo de llave o contraseña administrativa. Impacto y contraste: TOTP añade un factor; P6 acredita rechazo en web, no cobertura universal en BD. Criterio de verificación y seguimiento: P6: rechazo sin TOTP válido en web. No extrapolar al acceso directo de BD; revisar excepciones PAM.",
         "Parcial",
         "E11,14,27,35c,36"
       ],
       [
         "SC-7",
         "Protección de límites de red",
-        "Segmentación y aislamiento comprobados. Requerimientos: RNF01,RF03. Capa y punto: Red y proveedor / VPC, rutas, SG y UFW. Riesgo mitigado: Exposición de MariaDB y salida externa. Impacto y contraste: P2/P4 acreditan aislamiento en alcance probado; P3 acredita acceso interno autorizado.",
+        "Segmentación y aislamiento comprobados. Requerimientos: RNF01,RF03. Capa y punto: Red y proveedor / VPC, rutas, SG y UFW. Riesgo mitigado: Exposición de MariaDB y salida externa. Impacto y contraste: P2/P4 acreditan aislamiento en alcance probado; P3 acredita acceso interno autorizado. Criterio de verificación y seguimiento: P2: 3306 filtrado externamente; P3: TCP y SQL desde web; P4: ping y HTTPS externos fallan desde BD. Ruta local no equivale a Internet.",
         "Implementado",
         "E01–09,21,25,31"
       ],
       [
         "SC-28",
         "Protección de información en reposo",
-        "Respaldos LUKS2; no acredita cifrado de toda BD activa. Requerimientos: RNF03,RNF05. Capa y punto: Sistema operativo / volúmenes de respaldo LUKS. Riesgo mitigado: Lectura de copias fuera del sistema autorizado. Impacto y contraste: P8 acredita inaccesibilidad del volumen cerrado; no prueba cifrado de toda la BD activa.",
+        "Respaldos LUKS2; no acredita cifrado de toda BD activa. Requerimientos: RNF03,RNF05. Capa y punto: Sistema operativo / volúmenes de respaldo LUKS. Riesgo mitigado: Lectura de copias fuera del sistema autorizado. Impacto y contraste: P8 acredita inaccesibilidad del volumen cerrado; no prueba cifrado de toda la BD activa. Criterio de verificación y seguimiento: P8: volumen cerrado no accesible y reapertura permite leer copia. Custodiar claves separadamente y verificar cifrado del volumen activo.",
         "Parcial",
         "E13,30,32"
       ],
       [
         "AU-2",
         "Registro de eventos",
-        "auditd y reglas persistentes; política y retención pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / reglas auditd. Riesgo mitigado: Acciones privilegiadas sin trazabilidad. Impacto y contraste: P7 registra denegación; falta política completa de eventos y retención.",
+        "auditd y reglas persistentes; política y retención pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / reglas auditd. Riesgo mitigado: Acciones privilegiadas sin trazabilidad. Impacto y contraste: P7 registra denegación; falta política completa de eventos y retención. Criterio de verificación y seguimiento: Definir eventos de autenticación, cambios de permisos y configuración; proponer revisión semanal y retención según política.",
         "Parcial",
         "E28–29,39b"
       ],
       [
         "AU-12",
         "Generación de registros de auditoría",
-        "Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas.",
+        "Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas. Criterio de verificación y seguimiento: P7 y E39b permiten atribuir eventos concretos. Proponer revisión de integridad, espacio y retención de logs.",
         "Implementado en alcance probado",
         "E28–29,39b"
       ],
       [
         "CP-9",
         "Respaldo de información",
-        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente. Requerimientos: RNF03,RF04. Capa y punto: Sistema operativo y aplicación / dump, cron y LUKS. Riesgo mitigado: Pérdida de información por fallo o error. Impacto y contraste: Copias manuales verificadas; ejecución programada y desbloqueo tras reinicio pendientes.",
+        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente. Requerimientos: RNF03,RF04. Capa y punto: Sistema operativo y aplicación / dump, cron y LUKS. Riesgo mitigado: Pérdida de información por fallo o error. Impacto y contraste: Copias manuales verificadas; ejecución programada y desbloqueo tras reinicio pendientes. Criterio de verificación y seguimiento: E32 documenta programación, E44 generación manual. Verificar cron y montaje antes de considerar automatización efectiva.",
         "Parcial",
         "E32–34,39–44"
       ],
       [
         "CP-10",
         "Recuperación del sistema",
-        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / recuperación SQL. Riesgo mitigado: Interrupción y pérdida de registros. Impacto y contraste: Restauración separada y checksums verificados; flujo PHP integral pendiente.",
+        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / recuperación SQL. Riesgo mitigado: Interrupción y pérdida de registros. Impacto y contraste: Restauración separada y checksums verificados; flujo PHP integral pendiente. Criterio de verificación y seguimiento: E33 y E34 prueban recuperación en base separada y checksums. E45 solo acredita interfaz; probar restauración integral con datos ficticios.",
         "Parcial",
         "E33–34,45"
       ],
       [
         "IA-5",
         "Gestión de autenticadores",
-        "Hash administrativo; rotación de credenciales pendiente. Requerimientos: RNF02,RF04. Capa y punto: Identidad / SSH, TOTP y hash del panel. Riesgo mitigado: Compromiso de autenticadores. Impacto y contraste: Reduce exposición en almacenamiento; rotación y transporte seguro pendientes.",
+        "Hash administrativo; rotación de credenciales pendiente. Requerimientos: RNF02,RF04. Capa y punto: Identidad / SSH, TOTP y hash del panel. Riesgo mitigado: Compromiso de autenticadores. Impacto y contraste: Reduce exposición en almacenamiento; rotación y transporte seguro pendientes. Criterio de verificación y seguimiento: Proponer rotación de credenciales expuestas, revocación de llaves y custodia de secretos; no publicar valores.",
         "Parcial",
         "E35c,41"
       ],
       [
         "SC-8",
         "Confidencialidad en tránsito",
-        "SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado. Requerimientos: RNF05,RNF02. Capa y punto: Red y aplicación / SSH y Apache. Riesgo mitigado: Interceptación de credenciales y datos. Impacto y contraste: SSH protege administración; HTTP clínico y administrativo no ofrece confidencialidad.",
+        "SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado. Requerimientos: RNF05,RNF02. Capa y punto: Red y aplicación / SSH y Apache. Riesgo mitigado: Interceptación de credenciales y datos. Impacto y contraste: SSH protege administración; HTTP clínico y administrativo no ofrece confidencialidad. Criterio de verificación y seguimiento: HTTPS autofirmado demuestra disponibilidad del puerto, no confianza del certificado. Exigir TLS confiable y eliminar HTTP para producción.",
         "Parcial",
         "E24b,39,41"
       ],
       [
         "CM-6",
         "Configuración segura",
-        "Hardening SSH y firewall verificados; revisión periódica pendiente. Requerimientos: RNF01,RNF02,RNF04. Capa y punto: Sistema operativo y red / sshd, UFW y SG. Riesgo mitigado: Configuraciones inseguras. Impacto y contraste: P5 y P7 verifican restricciones concretas; revisión periódica pendiente.",
+        "Hardening SSH y firewall verificados; revisión periódica pendiente. Requerimientos: RNF01,RNF02,RNF04. Capa y punto: Sistema operativo y red / sshd, UFW y SG. Riesgo mitigado: Configuraciones inseguras. Impacto y contraste: P5 y P7 verifican restricciones concretas; revisión periódica pendiente. Criterio de verificación y seguimiento: P5 verifica rechazo de root y contraseña sola. Registrar configuración base y revisar cambios autorizados.",
         "Parcial",
         "E12,31,35"
       ],
       [
         "SI-4",
         "Monitorización",
-        "auditd activo; alertas y revisión centralizada pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / auditd. Riesgo mitigado: Actividad anómala no detectada. Impacto y contraste: Registros permiten revisión posterior; no se acredita alerta centralizada.",
+        "auditd activo; alertas y revisión centralizada pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / auditd. Riesgo mitigado: Actividad anómala no detectada. Impacto y contraste: Registros permiten revisión posterior; no se acredita alerta centralizada. Criterio de verificación y seguimiento: Proponer revisión de eventos fallidos, alertas por repetición y escalamiento al administrador; no afirmar alertas implementadas.",
         "Parcial",
         "E29"
       ],
       [
         "CP-4",
         "Pruebas de continuidad",
-        "Recuperación SQL en base separada; no prueba integral de desastre. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / entorno de restauración separado. Riesgo mitigado: Plan de recuperación ineficaz. Impacto y contraste: Comparación de tablas y checksums reduce incertidumbre; no acredita recuperación integral.",
+        "Recuperación SQL en base separada; no prueba integral de desastre. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / entorno de restauración separado. Riesgo mitigado: Plan de recuperación ineficaz. Impacto y contraste: Comparación de tablas y checksums reduce incertidumbre; no acredita recuperación integral. Criterio de verificación y seguimiento: Definir escenario, copia seleccionada, conteos y checksums, tiempo de recuperación y resultado; repetir tras cambios relevantes.",
         "Parcial",
         "E33–34"
       ]
@@ -343,49 +350,49 @@
         "HTTP sin autenticación clínica",
         "Alta",
         "Alto",
-        "Datos exclusivamente ficticios",
+        "Datos exclusivamente ficticios. Seguimiento propuesto: TLS confiable y autenticación antes de datos reales",
         "Alto para uso real"
       ],
       [
         "Credenciales previamente expuestas",
         "Media",
         "Alto",
-        "Configuración fuera de docroot",
+        "Configuración fuera de docroot. Seguimiento propuesto: Rotar secretos y revisar historial de publicación",
         "Medio/alto hasta rotación"
       ],
       [
         "Fallo de instancia única",
         "Media",
         "Alto",
-        "Backup y snapshot",
+        "Backup y snapshot. Seguimiento propuesto: Comprobar recuperación y definir objetivos RPO/RTO",
         "Medio/alto"
       ],
       [
         "Auditoría sin revisión centralizada",
         "Media",
         "Medio",
-        "auditd y eventos registrados",
+        "auditd y eventos registrados. Seguimiento propuesto: Revisar eventos y registrar hallazgos",
         "Medio"
       ],
       [
         "Restauración PHP no probada",
         "Media",
         "Alto",
-        "Recuperación SQL separada y respaldo preventivo implementado",
+        "Recuperación SQL separada y respaldo preventivo implementado. Seguimiento propuesto: Prueba controlada con respaldo preventivo",
         "Medio"
       ],
       [
         "Cron y reinicio",
         "Media",
         "Alto",
-        "Cron configurado; LUKS requiere desbloqueo",
+        "Cron configurado; LUKS requiere desbloqueo. Seguimiento propuesto: Comprobar log cron y procedimiento de desbloqueo",
         "Medio/alto"
       ],
       [
         "HTTP administrativo",
         "Alta",
         "Alto",
-        "IP restringida, hash, sesión y CSRF; sin cifrado en tránsito",
+        "IP restringida, hash, sesión y CSRF; sin cifrado en tránsito. Seguimiento propuesto: Migrar a HTTPS confiable y mantener restricción de origen",
         "Alto"
       ]
     ],
@@ -393,32 +400,32 @@
       [
         "Administración de infraestructura",
         "admin4",
-        "Cambios autorizados, MFA y revisión de SG",
-        "Revisión por cambio"
+        "Cambios autorizados, MFA y revisión de SG. Procedimiento propuesto: Registrar cambios de SG, rutas, SSH y firewall; validar conectividad y conservar evidencia. No modificar producción sin autorización.",
+        "Revisión por cambio; conservar registro de fecha, responsable, resultado y acción correctiva."
       ],
       [
         "Desarrollo",
         "dev4",
-        "Reinicio Apache y consulta de logs según sudoers",
-        "Revisar privilegios"
+        "Reinicio Apache y consulta de logs según sudoers. Procedimiento propuesto: Aplicar cambios de aplicación con revisión previa; reiniciar Apache solo mediante permiso delegado y verificar HTTP.",
+        "Revisar privilegios; conservar registro de fecha, responsable, resultado y acción correctiva."
       ],
       [
         "Auditoría",
         "auditor4",
-        "Consulta de logs; sin cambios autorizados",
-        "Revisión periódica propuesta"
+        "Consulta de logs; sin cambios autorizados. Procedimiento propuesto: Revisar eventos de autenticación, sudo y respaldos; documentar hallazgos y escalar al administrador sin modificar registros.",
+        "Revisión periódica propuesta; conservar registro de fecha, responsable, resultado y acción correctiva."
       ],
       [
         "Datos clínicos",
         "Responsable del proyecto",
-        "Solo datos ficticios; no publicar secretos",
-        "Antes de cada publicación"
+        "Solo datos ficticios; no publicar secretos. Procedimiento propuesto: Usar datos ficticios; revisar capturas y repositorio para evitar RUT reales, claves o contraseñas. Rotar secretos expuestos.",
+        "Antes de cada publicación; conservar registro de fecha, responsable, resultado y acción correctiva."
       ],
       [
         "Continuidad",
         "Administrador",
-        "Verificar backups, snapshots y restauración",
-        "Periodicidad a formalizar"
+        "Verificar backups, snapshots y restauración. Procedimiento propuesto: Comprobar montaje LUKS, fecha y tamaño de copia; verificar cron y restaurar en entorno separado antes de recuperación real.",
+        "Periodicidad a formalizar; conservar registro de fecha, responsable, resultado y acción correctiva."
       ]
     ],
     "mejoras": [
@@ -699,7 +706,7 @@
     {
       "id": "repo-ev-26",
       "title": "26-prueba-p5-ssh-rechazado-4",
-      "description": "prueba p5 ssh rechazado 4",
+      "description": "P5: intento SSH con contraseña sola rechazado; verifica restricción de autenticación.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/26-prueba-p5-ssh-rechazado-4.png"
@@ -707,7 +714,7 @@
     {
       "id": "repo-ev-26b",
       "title": "26b-configuracion-ssh-4",
-      "description": "configuracion ssh 4",
+      "description": "Configuración efectiva SSH; complementa el rechazo de contraseña y root de P5.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/26b-configuracion-ssh-4.png"
@@ -715,7 +722,7 @@
     {
       "id": "repo-ev-27",
       "title": "27-prueba-p6-mfa-4",
-      "description": "prueba p6 mfa 4",
+      "description": "P6: intento administrativo sin TOTP válido rechazado en web-4.",
       "test": "P6",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/27-prueba-p6-mfa-4.png"
@@ -723,7 +730,7 @@
     {
       "id": "repo-ev-28",
       "title": "28-prueba-p7-sudo-denegado-4",
-      "description": "prueba p7 sudo denegado 4",
+      "description": "P7: comando sudo no autorizado denegado y evento registrado.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/28-prueba-p7-sudo-denegado-4.png"
@@ -731,7 +738,7 @@
     {
       "id": "repo-ev-29a",
       "title": "29a-auditd-web-4",
-      "description": "auditd web 4",
+      "description": "Servicio auditd activo en web-4; base de trazabilidad.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/29a-auditd-web-4.png"
@@ -739,7 +746,7 @@
     {
       "id": "repo-ev-29b",
       "title": "29b-auditd-bd-4",
-      "description": "auditd bd 4",
+      "description": "Servicio auditd activo en bd-4; base de trazabilidad.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/29b-auditd-bd-4.png"
@@ -747,7 +754,7 @@
     {
       "id": "repo-ev-29c",
       "title": "29c-reglas-auditoria-bd-4",
-      "description": "reglas auditoria bd 4",
+      "description": "Reglas de auditoría de configuración y cuentas en bd-4.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/29c-reglas-auditoria-bd-4.png"
@@ -755,7 +762,7 @@
     {
       "id": "repo-ev-29d",
       "title": "29d-reglas-auditoria-web-4",
-      "description": "reglas auditoria web 4",
+      "description": "Reglas de auditoría de configuración y aplicación en web-4.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/29d-reglas-auditoria-web-4.png"
@@ -763,7 +770,7 @@
     {
       "id": "repo-ev-30a",
       "title": "30a-volumen-luks-cerrado-4",
-      "description": "volumen luks cerrado 4",
+      "description": "Estado del volumen LUKS cerrado; no disponible para lectura normal.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30a-volumen-luks-cerrado-4.png"
@@ -771,7 +778,7 @@
     {
       "id": "repo-ev-30b",
       "title": "30b-volumen-luks-abierto-4",
-      "description": "volumen luks abierto 4",
+      "description": "Apertura del volumen cifrado mediante mapeo autorizado.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30b-volumen-luks-abierto-4.png"
@@ -779,7 +786,7 @@
     {
       "id": "repo-ev-30c",
       "title": "30c-acceso-respaldos-cifrados-4",
-      "description": "acceso respaldos cifrados 4",
+      "description": "Acceso a copias tras apertura y montaje del volumen cifrado.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30c-acceso-respaldos-cifrados-4.png"
@@ -787,7 +794,7 @@
     {
       "id": "repo-ev-30d",
       "title": "30d-respaldo-web-cifrado-4",
-      "description": "respaldo web cifrado 4",
+      "description": "Copia de aplicación web almacenada en volumen cifrado.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30d-respaldo-web-cifrado-4.png"
@@ -795,7 +802,7 @@
     {
       "id": "repo-ev-30e",
       "title": "30e-prueba-p8-luks-cerrado-4",
-      "description": "prueba p8 luks cerrado 4",
+      "description": "P8: volumen cerrado y acceso a copia no disponible.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30e-prueba-p8-luks-cerrado-4.png"
@@ -803,7 +810,7 @@
     {
       "id": "repo-ev-30f",
       "title": "30f-recuperacion-respaldo-luks",
-      "description": "recuperacion respaldo luks",
+      "description": "Reapertura del volumen y lectura de respaldo recuperada.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/30f-recuperacion-respaldo-luks.png"
@@ -811,7 +818,7 @@
     {
       "id": "repo-ev-31a",
       "title": "31a-firewall-bd-4",
-      "description": "firewall bd 4",
+      "description": "UFW en BD limita SSH y MariaDB al origen web-4.",
       "test": "P3",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/31a-firewall-bd-4.png"
@@ -819,7 +826,7 @@
     {
       "id": "repo-ev-31b",
       "title": "31b-conectividad-web-bd-4",
-      "description": "conectividad web bd 4",
+      "description": "Conexión TCP desde web-4 hacia puertos 22 y 3306 de bd-4; complementa P3.",
       "test": "P3",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/31b-conectividad-web-bd-4.png"
@@ -859,7 +866,7 @@
     {
       "id": "repo-ev-35a",
       "title": "35a-hardening-web",
-      "description": "hardening web",
+      "description": "Configuración efectiva de endurecimiento SSH en web-4.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/35a-hardening-web.png"
@@ -867,7 +874,7 @@
     {
       "id": "repo-ev-35b",
       "title": "35b-hardening-bd",
-      "description": "hardening bd",
+      "description": "Configuración efectiva SSH en bd-4; no acredita TOTP local.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/35b-hardening-bd.png"
@@ -875,7 +882,7 @@
     {
       "id": "repo-ev-35c",
       "title": "35c-configuracion-mfa-web",
-      "description": "configuracion mfa web",
+      "description": "Configuración MFA de SSH web; revisar alcance de excepciones PAM.",
       "test": "P6",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/35c-configuracion-mfa-web.png"
@@ -883,7 +890,7 @@
     {
       "id": "repo-ev-35d",
       "title": "35d-autenticacion-ssh-bd",
-      "description": "autenticacion ssh bd",
+      "description": "Autenticación SSH de BD mediante llave; acceso administrativo vía salto.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/35d-autenticacion-ssh-bd.png"
@@ -891,7 +898,7 @@
     {
       "id": "repo-ev-36a",
       "title": "36a-mfa-codigo-incorrecto",
-      "description": "mfa codigo incorrecto",
+      "description": "P6: código MFA incorrecto rechazado.",
       "test": "P6",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/36a-mfa-codigo-incorrecto.png"
@@ -899,7 +906,7 @@
     {
       "id": "repo-ev-36b",
       "title": "36b-mfa-acceso-denegado",
-      "description": "mfa acceso denegado",
+      "description": "P6: acceso sin autenticación interactiva rechazado en web.",
       "test": "P6",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/36b-mfa-acceso-denegado.png"
@@ -907,7 +914,7 @@
     {
       "id": "repo-ev-37",
       "title": "37-bloqueo-acceso-root",
-      "description": "bloqueo acceso root",
+      "description": "P5: inicio de sesión SSH como root rechazado.",
       "test": "P5",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/37-bloqueo-acceso-root.png"
