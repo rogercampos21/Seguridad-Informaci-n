@@ -603,9 +603,9 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif}.sidebar .nav-link[dat
             <div class="page-heading"><h2>Pruebas Técnicas P1–P8</h2><p>Controla el estado de las verificaciones y relaciona las evidencias con cada prueba.</p></div>
             <div class="card">
                 <div class="card-header"><h3 class="section-title">Plan de pruebas</h3><div class="section-description">Selecciona el estado correspondiente a cada verificación.</div></div>
-                <h3 class="section-title mb-3">Pruebas oficiales de la pauta</h3><div id="officialTests"></div><details><summary>Registros anteriores (conservar para revisión)</summary><div id="testsList"></div></details>
+                <h3 class="section-title mb-3">Pruebas oficiales de la pauta</h3><div id="officialTests"></div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between mb-2"><span class="fw-bold">Avance general</span><strong id="testsProgressText">0%</strong></div>
+                    <div class="d-flex justify-content-between mb-2"><span class="fw-bold">Porcentaje de pruebas aprobadas</span><strong id="testsProgressText">0%</strong></div>
                     <div class="progress"><div class="progress-bar" id="testsProgressBar" style="width:0%"></div></div>
                 </div>
             </div>
@@ -1228,10 +1228,10 @@ function renderDashboard() {
     $("dashEvidenceCount").textContent = state.evidenceMeta.length;
     const approved = state.officialTests.filter(test => test.status === "Aprobada").length;
     const completed = state.officialTests.filter(test => test.status !== "Pendiente").length;
-    const percent = Math.round(completed / 8 * 100);
+    const percent = Math.round(approved / 8 * 100);
     $("statApproved").textContent = approved + "/8";
     $("statProgress").textContent = percent + "%";
-    $("dashProgressText").textContent = completed + " de 8 completadas";
+    $("dashProgressText").textContent = approved + " de 8 aprobadas";
     $("dashProgressBar").style.width = percent + "%";
     $("testsProgressText").textContent = percent + "%";
     $("testsProgressBar").style.width = percent + "%";
@@ -1324,24 +1324,7 @@ function openCiaEditor(id=null) {
     bsModals.ciaModal.show();
 }
 
-function renderTests() {
-    $("testsList").innerHTML = state.tests.map(test => {
-        const evidenceCount = state.evidenceMeta.filter(item => item.test === test.id).length;
-        const statusClass = test.status === "Aprobada" ? "status-aprobada" : test.status === "Fallida" ? "status-fallida" : "status-pendiente";
-        return `<div class="test-item">
-            <div class="d-flex align-items-center gap-3 flex-grow-1">
-                <div class="test-id">${escapeHTML(test.id)}</div>
-                <div><div class="test-title">${escapeHTML(test.title)}</div><div class="test-subtitle">${escapeHTML(test.description)}</div><div class="test-subtitle mt-1"><i class="fa-solid fa-image me-1"></i>${evidenceCount} evidencia(s)</div></div>
-            </div>
-            <div style="min-width:135px">
-                <label class="form-label d-block mb-1" for="status-${test.id}">Estado</label>
-                <select class="form-select test-status ${statusClass}" id="status-${test.id}" data-test-id="${test.id}" aria-label="Estado de ${test.id}">
-                    ${["Pendiente","Aprobada","Fallida"].map(status => `<option value="${status}" ${test.status===status?"selected":""}>${status}</option>`).join("")}
-                </select>
-            </div>
-        </div>`;
-    }).join("");
-}
+function renderTests() { /* Las pruebas oficiales son la única vista de validación. */ }
 
 function updateStateViews() {
     renderDashboard();
@@ -2000,7 +1983,7 @@ function bindEvents() {
     $("evidenceSearch").addEventListener("input",renderEvidenceGallery);
     $("evidenceFilter").addEventListener("change",renderEvidenceGallery);
 
-    $("testsList").addEventListener("change",event => {
+    $("testsList")?.addEventListener("change",event => {
         const select = event.target.closest(".test-status");
         if (!select) return;
         const test = state.tests.find(item => item.id === select.dataset.testId);
