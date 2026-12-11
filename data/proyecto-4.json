@@ -44,7 +44,7 @@
         "Roger",
         "10/12/2026",
         "Completada",
-        "E20–23; E19 es prueba local."
+        "E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo."
       ],
       [
         "Auditoría y cierre",
@@ -323,7 +323,7 @@
         "10/12/2026",
         "bd-4 / Windows",
         "Pruebas de aislamiento y acceso restringido",
-        "E21–23; E19 solo local"
+        "E19–23,25: conectividad web a BD y aislamiento."
       ],
       [
         "10–11/12/2026",
@@ -467,14 +467,14 @@
       "status": "Aprobada"
     },
     {
-      "command": "Test-NetConnection IP pública y privada -Port 3306",
+      "command": "nmap -sT -Pn -p 22,80,443,3306 52.206.242.22; escaneo de IP privada desde Windows",
       "result": "E25: nmap externo 3306 filtrado; E03/04 BD sin IP pública.",
       "controls": "SC-7",
       "status": "Aprobada"
     },
     {
       "command": "mysql -h 10.0.5.30 -u user_web_4 -p ti3062_4; SELECT @@hostname; SELECT CURRENT_USER(); SHOW TABLES; SELECT COUNT(*)",
-      "result": "E20 y E31b: SQL y TCP desde web a BD; usuario restringido.",
+      "result": "E19,20,31b: ruta y TCP desde web-4 a bd-4; conexión SQL con usuario restringido.",
       "controls": "AC-3, AC-6, SC-7",
       "status": "Aprobada"
     },
@@ -649,7 +649,7 @@
     {
       "id": "repo-ev-18",
       "title": "18-app-web-4",
-      "description": "NovaMed V2; resumen 4/3/55",
+      "description": "Versión histórica ValleSalud, antecedente de NovaMed: resumen de atenciones, pacientes y especialidades.",
       "test": "P1",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/18-app-web-4.png"
@@ -657,7 +657,7 @@
     {
       "id": "repo-ev-19",
       "title": "19-conectividad-web-bd-4",
-      "description": "Prueba local bd-4 hacia sí misma; no demuestra enlace web",
+      "description": "Desde web-4 (10.0.4.229), ruta hacia 10.0.5.30 y conexión TCP 3306 exitosa.",
       "test": "P3",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/19-conectividad-web-bd-4.png"
@@ -697,7 +697,7 @@
     {
       "id": "repo-ev-24b",
       "title": "24b-prueba-http-https-4",
-      "description": "prueba http https 4",
+      "description": "Comprobación HTTP y HTTPS; certificado autofirmado, sin TLS confiable para producción.",
       "test": "P1",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/24b-prueba-http-https-4.png"
@@ -705,7 +705,7 @@
     {
       "id": "repo-ev-25",
       "title": "25-prueba-p2-nmap-4",
-      "description": "prueba p2 nmap 4",
+      "description": "Escaneo nmap externo: 3306 filtrado; BD sin acceso público.",
       "test": "P2",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/25-prueba-p2-nmap-4.png"
@@ -929,7 +929,7 @@
     {
       "id": "repo-ev-38a",
       "title": "38a-registro-paciente-novamed",
-      "description": "registro paciente novamed",
+      "description": "Registro y listado de pacientes en NovaMed.",
       "test": "P1",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/38a-registro-paciente-novamed.png"
@@ -937,7 +937,7 @@
     {
       "id": "repo-ev-38b",
       "title": "38b-historial-clinico-novamed",
-      "description": "historial clinico novamed",
+      "description": "Historial de atenciones en NovaMed.",
       "test": "P1",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/38b-historial-clinico-novamed.png"
@@ -945,7 +945,7 @@
     {
       "id": "repo-ev-39a",
       "title": "39a-servicio-ssh-restringido-respaldos",
-      "description": "servicio ssh restringido respaldos",
+      "description": "Servicio SSH restringido a operaciones de respaldo autorizadas.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/39a-servicio-ssh-restringido-respaldos.png"
@@ -953,7 +953,7 @@
     {
       "id": "repo-ev-39b",
       "title": "39b-respaldo-remoto-cifrado-auditado",
-      "description": "respaldo remoto cifrado auditado",
+      "description": "Generación remota de respaldo y registro de auditoría.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/39b-respaldo-remoto-cifrado-auditado.png"
@@ -961,7 +961,7 @@
     {
       "id": "repo-ev-40",
       "title": "40-permisos-minimos-apache-respaldos",
-      "description": "permisos minimos apache respaldos",
+      "description": "Permisos mínimos de Apache para invocar el servicio de respaldos.",
       "test": "P7",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/40-permisos-minimos-apache-respaldos.png"
@@ -969,7 +969,7 @@
     {
       "id": "repo-ev-41",
       "title": "41-acceso-administrativo-novamed",
-      "description": "acceso administrativo novamed",
+      "description": "Pantalla de autenticación administrativa de NovaMed.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/41-acceso-administrativo-novamed.png"
@@ -977,7 +977,7 @@
     {
       "id": "repo-ev-42",
       "title": "42-panel-administrativo-respaldos",
-      "description": "panel administrativo respaldos",
+      "description": "Panel administrativo con listado de respaldos disponibles.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/42-panel-administrativo-respaldos.png"
@@ -985,7 +985,7 @@
     {
       "id": "repo-ev-43",
       "title": "43-detalle-respaldo-novamed",
-      "description": "detalle respaldo novamed",
+      "description": "Detalle de respaldo SQL en el panel.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/43-detalle-respaldo-novamed.png"
@@ -993,7 +993,7 @@
     {
       "id": "repo-ev-44",
       "title": "44-generacion-manual-respaldo",
-      "description": "generacion manual respaldo",
+      "description": "Generación manual de respaldo desde el navegador.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/44-generacion-manual-respaldo.png"
@@ -1001,7 +1001,7 @@
     {
       "id": "repo-ev-45",
       "title": "45-interfaz-restauracion-respaldos",
-      "description": "Formulario de restauración habilitado; ejecución desde PHP pendiente.",
+      "description": "Formulario de restauración con confirmación; ejecución pendiente.",
       "test": "P8",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/45-interfaz-restauracion-respaldos.png"
