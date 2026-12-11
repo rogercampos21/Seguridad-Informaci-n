@@ -154,7 +154,7 @@
       [
         "VPC-4",
         "10.0.0.0/16",
-        "us-east-1a; ambas instancias en una AZ para simplificar el laboratorio y evitar tráfico entre zonas. La zona es un punto único de falla. E01 acredita 10.0.0.0/16 y subredes 10.0.4.0/24 y 10.0.5.0/24. Para lista 04, la pauta indica 10.4.0.0/16, 10.4.1.0/24 y 10.4.2.0/24.",
+        "us-east-1a; ambas instancias en una AZ para simplificar el laboratorio y evitar tráfico entre zonas. La zona es un punto único de falla. E01 acredita 10.0.0.0/16 y subredes 10.0.4.0/24 y 10.0.5.0/24. Direccionamiento aplicado conforme a la aclaración del docente comunicada por el estudiante.",
         "E01,08"
       ],
       [
@@ -539,8 +539,8 @@
       [
         "4.1.4.G.13",
         "Servicio principal",
-        "Parcial",
-        "P1/P3 y E17–E20/E38 demuestran PHP/MariaDB. La red desplegada de E01 difiere del CIDR de la pauta."
+        "Documentado",
+        "P1/P3 y E17–E20/E38 demuestran PHP/MariaDB. E01 acredita el direccionamiento aplicado según la aclaración del docente comunicada por el estudiante."
       ],
       [
         "4.1.4.G.14",
@@ -612,10 +612,10 @@
     "hallazgos": [
       [
         "H01",
-        "Desviación",
-        "CIDR de E01 difiere de la pauta. Puede afectar la aceptación pese al aislamiento observado.",
+        "Comportamiento esperado",
+        "Direccionamiento aplicado conforme a la aclaración del docente comunicada por el estudiante; segmentación y aislamiento verificados.",
         "RNF01 / SC-7, CM-6 · E01, E08, E21",
-        "Validar con el docente el direccionamiento aceptado."
+        "Conservar direccionamiento y validar aislamiento tras cambios."
       ],
       [
         "H02",
