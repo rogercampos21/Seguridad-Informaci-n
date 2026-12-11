@@ -1,0 +1,107 @@
+{
+  "fechaConsulta": "2026-12-11",
+  "fuente": "Azure Retail Prices API",
+  "region": "eastus",
+  "registros": {
+    "VM": {
+      "consulta": "https://prices.azure.com/api/retail/prices?%24filter=armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27+and+armSkuName+eq+%27Standard_B2ts_v2%27+and+serviceName+eq+%27Virtual+Machines%27",
+      "tarifa": {
+        "currencyCode": "USD",
+        "tierMinimumUnits": 0.0,
+        "retailPrice": 0.0104,
+        "unitPrice": 0.0104,
+        "armRegionName": "eastus",
+        "location": "US East",
+        "effectiveStartDate": "2023-09-01T00:00:00Z",
+        "meterId": "9cbd33f1-acf2-58c8-9cd9-5542431443bd",
+        "meterName": "B2ts v2",
+        "productId": "DZH318Z0K9K9",
+        "skuId": "DZH318Z0K9K9/01GV",
+        "productName": "Virtual Machines Bsv2 Series",
+        "skuName": "B2ts v2",
+        "serviceName": "Virtual Machines",
+        "serviceId": "DZH313Z7MMC8",
+        "serviceFamily": "Compute",
+        "unitOfMeasure": "1 Hour",
+        "type": "Consumption",
+        "isPrimaryMeterRegion": true,
+        "armSkuName": "Standard_B2ts_v2"
+      }
+    },
+    "SSD": {
+      "consulta": "https://prices.azure.com/api/retail/prices?%24filter=armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27+and+serviceName+eq+%27Storage%27+and+productName+eq+%27Standard+SSD+Managed+Disks%27+and+skuName+eq+%27E4+LRS%27",
+      "tarifa": {
+        "currencyCode": "USD",
+        "tierMinimumUnits": 0.0,
+        "retailPrice": 2.4,
+        "unitPrice": 2.4,
+        "armRegionName": "eastus",
+        "location": "US East",
+        "effectiveStartDate": "2019-01-01T00:00:00Z",
+        "meterId": "11ecb7d4-b18a-447a-bb0c-f057585fc701",
+        "meterName": "E4 LRS Disk",
+        "productId": "DZH318Z0BP88",
+        "skuId": "DZH318Z0BP88/00CS",
+        "productName": "Standard SSD Managed Disks",
+        "skuName": "E4 LRS",
+        "serviceName": "Storage",
+        "serviceId": "DZH317F1HKN0",
+        "serviceFamily": "Storage",
+        "unitOfMeasure": "1/Month",
+        "type": "Consumption",
+        "isPrimaryMeterRegion": true,
+        "armSkuName": ""
+      }
+    },
+    "Copias": {
+      "consulta": "https://prices.azure.com/api/retail/prices?%24filter=armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27+and+serviceName+eq+%27Storage%27+and+contains%28meterName%2C+%27Snapshots%27%29",
+      "tarifa": {
+        "currencyCode": "USD",
+        "tierMinimumUnits": 0.0,
+        "retailPrice": 0.05,
+        "unitPrice": 0.05,
+        "armRegionName": "eastus",
+        "location": "US East",
+        "effectiveStartDate": "2018-02-01T00:00:00Z",
+        "meterId": "5e2335d3-5b76-4bc3-a040-f3a4b0342ca7",
+        "meterName": "LRS Snapshots",
+        "productId": "DZH318Z0BP0L",
+        "skuId": "DZH318Z0BP0L/01CL",
+        "productName": "Standard HDD Managed Disks",
+        "skuName": "Snapshots LRS",
+        "serviceName": "Storage",
+        "serviceId": "DZH317F1HKN0",
+        "serviceFamily": "Storage",
+        "unitOfMeasure": "1 GB/Month",
+        "type": "Consumption",
+        "isPrimaryMeterRegion": true,
+        "armSkuName": ""
+      }
+    },
+    "IPv4": {
+      "consulta": "https://prices.azure.com/api/retail/prices?%24filter=armRegionName+eq+%27eastus%27+and+priceType+eq+%27Consumption%27+and+serviceName+eq+%27Virtual+Network%27+and+contains%28meterName%2C+%27IP%27%29",
+      "tarifa": {
+        "currencyCode": "USD",
+        "tierMinimumUnits": 0.0,
+        "retailPrice": 0.005,
+        "unitPrice": 0.005,
+        "armRegionName": "eastus",
+        "location": "US East",
+        "effectiveStartDate": "2018-06-01T00:00:00Z",
+        "meterId": "9c150bf9-2bad-430e-a53c-c213804f49ef",
+        "meterName": "Standard IPv4 Static Public IP",
+        "productId": "DZH318Z0BNXN",
+        "skuId": "DZH318Z0BNXN/000P",
+        "productName": "IP Addresses",
+        "skuName": "Standard",
+        "serviceName": "Virtual Network",
+        "serviceId": "DZH314HC0WV9",
+        "serviceFamily": "Networking",
+        "unitOfMeasure": "1 Hour",
+        "type": "Consumption",
+        "isPrimaryMeterRegion": false,
+        "armSkuName": ""
+      }
+    }
+  }
+}

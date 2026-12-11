@@ -135,13 +135,13 @@
         "Azure",
         "VNet, VM, NSG y discos administrados",
         "Requiere entorno y adaptación",
-        "USD 26,88/mes y 322,56/año estimados. VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación."
+        "USD 26,88/mes y 322,56/año estimados con Azure Retail Prices API (East US; registros en costos/Azure-East-US-tarifas.json). VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación."
       ],
       [
         "Google Cloud",
         "VPC, Compute Engine y reglas de firewall",
         "Requiere entorno y adaptación",
-        "USD 25,53/mes y 306,36/año estimados. VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB."
+        "USD 25,53/mes y 306,36/año estimados con el tarifario oficial de Google Cloud (Iowa). VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB."
       ]
     ],
     "arquitectura": [
