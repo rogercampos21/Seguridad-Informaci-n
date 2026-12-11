@@ -7,7 +7,7 @@
   },
   "problem": {
     "contexto": "Proyecto académico de gestión de atenciones médicas en AWS Academy. Apache/PHP público y MariaDB privada, con segmentación, roles, MFA y respaldos. Solo datos ficticios.",
-    "riesgos": "Exposición de información clínica, acceso no autorizado, alteración de registros, pérdida de datos y caída del servicio. Riesgos residuales: HTTP sin autenticación, auditoría y recuperación SQL pendientes."
+    "riesgos": "Acceso no autorizado, pérdida y alteración de datos. Residuales: HTTP sin cifrado, acceso clínico anónimo, credenciales expuestas previamente, MFA limitado al salto web, cron y restauración PHP pendientes."
   },
   "extras": {
     "plan": [
@@ -29,15 +29,15 @@
         "Roles, MFA y firewall",
         "Roger",
         "08/12/2026",
-        "Parcial",
-        "E10–14; falta prueba negativa y UFW BD."
+        "Completada",
+        "E10–14,26–29,31,35–37; alcance probado."
       ],
       [
         "Cifrado y respaldos",
         "Roger",
         "08/12/2026",
-        "Parcial",
-        "E13,15,16; falta prueba LUKS cerrado y restauración SQL."
+        "Completada",
+        "E30–34; recuperación SQL separada; cron pendiente de ejecución."
       ],
       [
         "Validación de red",
@@ -50,8 +50,15 @@
         "Auditoría y cierre",
         "Roger",
         "10/12/2026",
-        "Pendiente",
-        "Validar auditd, sudo denegado y pruebas restantes."
+        "Completada",
+        "E28–29,38–45; restauración PHP pendiente."
+      ],
+      [
+        "Panel administrativo",
+        "Roger",
+        "10–11/12/2026",
+        "Parcial",
+        "E39–45: listado y generación manual comprobados; restauración PHP pendiente."
       ]
     ],
     "req": [
@@ -65,7 +72,7 @@
         "RF02",
         "RF",
         "Gestionar pacientes y especialidades",
-        "E18,20: 3 pacientes y 55 especialidades"
+        "E38a/b: registro y listado"
       ],
       [
         "RF03",
@@ -83,25 +90,31 @@
         "RNF02",
         "RNF",
         "Acceso administrativo restringido y MFA",
-        "E10–14; P5/P6 pendientes"
+        "E26–27,35–37; MFA en web"
       ],
       [
         "RNF03",
         "RNF",
         "Cifrado y recuperación",
-        "E13,15,16; P8 pendiente"
+        "E30–34; LUKS y recuperación SQL separada"
       ],
       [
         "RNF04",
         "RNF",
         "Auditoría y mínimo privilegio",
-        "E10,23; P7 pendiente"
+        "E28–29,39–40; sudo denegado y auditd"
       ],
       [
         "RNF05",
         "RNF",
         "Confidencialidad clínica",
-        "Solo datos ficticios; HTTPS y autenticación web pendientes"
+        "HTTP y acceso clínico anónimo; solo datos ficticios"
+      ],
+      [
+        "RF04",
+        "RF",
+        "Administrar respaldos",
+        "E39–45; generación y listado comprobados, restauración PHP pendiente"
       ]
     ],
     "cloud": [
@@ -169,81 +182,116 @@
       ],
       [
         "EBS y LUKS",
-        "/respaldos",
-        "LUKS2 en web; snapshot de respaldo BD completado",
-        "E13,16"
+        "/respaldos; /mnt/respaldos_bd",
+        "LUKS2 para respaldos web y BD; snapshot EBS",
+        "E13,16,30–34"
       ]
     ],
     "controles": [
       [
         "AC-2",
         "Administración de cuentas",
-        "Cuentas admin4, dev4 y auditor4 separadas; falta ciclo de vida formal.",
+        "Cuentas separadas; ciclo de vida formal pendiente.",
         "Parcial",
         "E10"
       ],
       [
         "AC-3",
         "Control de acceso",
-        "SG restringe BD; usuario SQL limitado por origen. Aplicación pública sin autenticación.",
+        "SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima.",
         "Parcial",
-        "E03,20,22,23"
+        "E03,23,31,39–44"
       ],
       [
         "AC-6",
         "Mínimo privilegio",
-        "sudoers por rol y usuario SQL SELECT/INSERT/UPDATE; revisar escapes de journalctl y prueba negativa.",
+        "Roles, SQL limitado y sudo denegado; revisar permisos efectivos.",
         "Parcial",
-        "E10,20,23; P7 pendiente"
+        "E10,23,28,40"
       ],
       [
         "IA-2(1)",
         "MFA para cuentas privilegiadas",
-        "Acceso admin web solicita contraseña y código; falta rechazo sin TOTP y alcance completo.",
+        "MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance.",
         "Parcial",
-        "E11,14"
+        "E11,14,27,35c,36"
       ],
       [
         "SC-7",
         "Protección de límites de red",
-        "Segmentación, SG BD sin salida y ruta local; pruebas de aislamiento exitosas.",
-        "Implementado en alcance de red probado",
-        "E01–09,20–22"
+        "Segmentación y aislamiento comprobados.",
+        "Implementado",
+        "E01–09,21,25,31"
       ],
       [
         "SC-28",
         "Protección de información en reposo",
-        "LUKS2 montado en web; no acredita cifrado de todos los datos ni prueba cerrado.",
+        "Respaldos LUKS2; no acredita cifrado de toda BD activa.",
         "Parcial",
-        "E13"
+        "E13,30,32"
       ],
       [
         "AU-2",
         "Registro de eventos",
-        "UFW logging low y permisos de consulta de logs; falta política y eventos auditd.",
+        "auditd y reglas persistentes; política y retención pendientes.",
         "Parcial",
-        "E10,12"
+        "E28–29,39b"
       ],
       [
         "AU-12",
         "Generación de registros de auditoría",
-        "No hay captura de auditd ni eventos generados.",
-        "Pendiente",
-        "P7 pendiente"
+        "Eventos sudo y respaldos registrados; cobertura limitada.",
+        "Implementado en alcance probado",
+        "E28–29,39b"
       ],
       [
         "CP-9",
         "Respaldo de información",
-        "Archivo tar de MariaDB y snapshot EBS completado; verificar periodicidad y consistencia.",
+        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente.",
         "Parcial",
-        "E15,16"
+        "E32–34,39–44"
       ],
       [
         "CP-10",
         "Recuperación del sistema",
-        "Restauración de archivo de prueba exitosa al segundo intento; falta recuperación funcional SQL.",
+        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente.",
         "Parcial",
-        "E15"
+        "E33–34,45"
+      ],
+      [
+        "IA-5",
+        "Gestión de autenticadores",
+        "Hash administrativo; rotación de credenciales pendiente.",
+        "Parcial",
+        "E35c,41"
+      ],
+      [
+        "SC-8",
+        "Confidencialidad en tránsito",
+        "SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado.",
+        "Parcial",
+        "E24b,39,41"
+      ],
+      [
+        "CM-6",
+        "Configuración segura",
+        "Hardening SSH y firewall verificados; revisión periódica pendiente.",
+        "Parcial",
+        "E12,31,35"
+      ],
+      [
+        "SI-4",
+        "Monitorización",
+        "auditd activo; alertas y revisión centralizada pendientes.",
+        "Parcial",
+        "E29"
+      ],
+      [
+        "CP-4",
+        "Pruebas de continuidad",
+        "Recuperación SQL en base separada; no prueba integral de desastre.",
+        "Parcial",
+        "E33–34"
       ]
     ],
     "bitacora": [
@@ -276,6 +324,18 @@
         "bd-4 / Windows",
         "Pruebas de aislamiento y acceso restringido",
         "E21–23; E19 solo local"
+      ],
+      [
+        "10–11/12/2026",
+        "web-4 / bd-4",
+        "Pruebas negativas, auditd, LUKS y restauración SQL separada",
+        "E25–37"
+      ],
+      [
+        "11/12/2026 UTC",
+        "NovaMed",
+        "Panel, SSH restringido y generación manual",
+        "E38–45"
       ]
     ],
     "residual": [
@@ -301,18 +361,32 @@
         "Medio/alto"
       ],
       [
-        "Auditoría incompleta",
+        "Auditoría sin revisión centralizada",
+        "Media",
+        "Medio",
+        "auditd y eventos registrados",
+        "Medio"
+      ],
+      [
+        "Restauración PHP no probada",
         "Media",
         "Alto",
-        "Logs UFW y roles",
+        "Recuperación SQL separada y respaldo preventivo implementado",
+        "Medio"
+      ],
+      [
+        "Cron y reinicio",
+        "Media",
+        "Alto",
+        "Cron configurado; LUKS requiere desbloqueo",
         "Medio/alto"
       ],
       [
-        "Restauración SQL no validada",
-        "Media",
+        "HTTP administrativo",
+        "Alta",
         "Alto",
-        "Backup y prueba de archivo",
-        "Medio/alto"
+        "IP restringida, hash, sesión y CSRF; sin cifrado en tránsito",
+        "Alto"
       ]
     ],
     "gobierno": [
@@ -350,42 +424,35 @@
     "mejoras": [
       [
         "HTTP y acceso anónimo",
-        "Implementar TLS y autenticación antes de uso real",
+        "TLS confiable y autenticación clínica",
         "Roger",
         "Antes de producción",
         "Pendiente"
       ],
       [
-        "E19 local",
-        "Reemplazar por captura desde web-4",
+        "Pruebas P2/P5–P8",
+        "Escaneo, rechazo SSH, MFA, sudo y LUKS",
         "Roger",
         "Cierre evaluación",
-        "Pendiente"
-      ],
-      [
-        "P2 sin nmap",
-        "Ejecutar escaneo autorizado y documentar ausencia de IP pública",
-        "Roger",
-        "Cierre evaluación",
-        "Pendiente"
-      ],
-      [
-        "P5/P6/P7/P8",
-        "Ejecutar pruebas negativas y auditd; LUKS cerrado en ventana segura",
-        "Roger",
-        "Cierre evaluación",
-        "Pendiente"
+        "Completada"
       ],
       [
         "Credenciales expuestas",
-        "Rotar contraseña SQL y revisar permisos",
+        "Rotar credenciales y revisar capturas",
         "Roger",
         "Prioritario",
         "Pendiente"
       ],
       [
-        "Backup físico",
-        "Validar restauración SQL en entorno separado y cron",
+        "Continuidad",
+        "Verificar cron y desbloqueo tras reinicio",
+        "Roger",
+        "Antes de producción",
+        "Pendiente"
+      ],
+      [
+        "Restauración PHP",
+        "Prueba controlada y recuperación ante fallos",
         "Roger",
         "Antes de producción",
         "Pendiente"
@@ -395,51 +462,51 @@
   "officialTests": [
     {
       "command": "Navegador HTTP; registrar y listar atención ficticia",
-      "result": "E18 muestra resumen con 4 atenciones; falta captura de inserción y listado de la misma atención.",
+      "result": "E38a/b: registro y listado clínico desde navegador; datos ficticios.",
       "controls": "AC-3",
-      "status": "Pendiente"
+      "status": "Aprobada"
     },
     {
       "command": "Test-NetConnection IP pública y privada -Port 3306",
-      "result": "E22: 80 True, 3306 False en ambos destinos; E03/04 sin IP pública. Falta nmap exigido.",
+      "result": "E25: nmap externo 3306 filtrado; E03/04 BD sin IP pública.",
       "controls": "SC-7",
-      "status": "Pendiente"
+      "status": "Aprobada"
     },
     {
       "command": "mysql -h 10.0.5.30 -u user_web_4 -p ti3062_4; SELECT @@hostname; SELECT CURRENT_USER(); SHOW TABLES; SELECT COUNT(*)",
-      "result": "E20: bd-4, usuario autorizado desde 10.0.4.229; 3 pacientes, 55 especialidades, 4 atenciones. PDO también verificado en sesión.",
+      "result": "E20 y E31b: SQL y TCP desde web a BD; usuario restringido.",
       "controls": "AC-3, AC-6, SC-7",
       "status": "Aprobada"
     },
     {
       "command": "ping -c 4 -W 2 8.8.8.8; curl -I --max-time 10 https://www.google.com; nc -zv -w 5 1.1.1.1 443",
-      "result": "E21: 100% pérdida ICMP y timeout HTTPS/TCP desde bd-4.",
+      "result": "E21: ping sin respuesta y timeout HTTPS/TCP desde BD.",
       "controls": "SC-7",
       "status": "Aprobada"
     },
     {
       "command": "Probar SSH solo contraseña y root",
-      "result": "No consta prueba específica; rechazo de ubuntu no equivale a ambas pruebas.",
+      "result": "E26/26b,35,37: contraseña sola y root rechazados en alcance probado.",
       "controls": "AC-2, AC-3",
-      "status": "Pendiente"
+      "status": "Aprobada"
     },
     {
       "command": "Intentar SSH admin sin TOTP",
-      "result": "E11/14 muestran acceso exitoso con código; falta rechazo sin código.",
+      "result": "E27,36: admin web sin TOTP válido rechazado; MFA no universal en BD.",
       "controls": "IA-2(1)",
-      "status": "Pendiente"
+      "status": "Aprobada"
     },
     {
       "command": "Probar sudo no autorizado y consultar auditd",
-      "result": "E10 muestra configuración sudoers; falta denegación auditada.",
+      "result": "E28–29: sudo no autorizado denegado y evento auditado.",
       "controls": "AC-6, AU-2, AU-12",
-      "status": "Pendiente"
+      "status": "Aprobada"
     },
     {
       "command": "Verificar lectura de volumen LUKS cerrado",
-      "result": "E13 muestra LUKS2 abierto y montado; falta prueba cerrado.",
+      "result": "E30a–f: volumen web cerrado inaccesible y recuperación al abrir.",
       "controls": "SC-28",
-      "status": "Pendiente"
+      "status": "Aprobada"
     }
   ],
   "evidenceMeta": [
@@ -614,7 +681,7 @@
     {
       "id": "repo-ev-22",
       "title": "22-prueba-acceso-externo-4",
-      "description": "HTTP accesible; 3306 no accesible; falta nmap",
+      "description": "Prueba externa TCP; complementada por nmap E25.",
       "test": "P2",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/22-prueba-acceso-externo-4.png"
@@ -626,6 +693,318 @@
       "test": "P3",
       "mimeType": "image/png",
       "path": "evidencias-ti3062-4/23-restriccion-usuario-mariadb-4.png"
+    },
+    {
+      "id": "repo-ev-24b",
+      "title": "24b-prueba-http-https-4",
+      "description": "prueba http https 4",
+      "test": "P1",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/24b-prueba-http-https-4.png"
+    },
+    {
+      "id": "repo-ev-25",
+      "title": "25-prueba-p2-nmap-4",
+      "description": "prueba p2 nmap 4",
+      "test": "P2",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/25-prueba-p2-nmap-4.png"
+    },
+    {
+      "id": "repo-ev-26",
+      "title": "26-prueba-p5-ssh-rechazado-4",
+      "description": "prueba p5 ssh rechazado 4",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/26-prueba-p5-ssh-rechazado-4.png"
+    },
+    {
+      "id": "repo-ev-26b",
+      "title": "26b-configuracion-ssh-4",
+      "description": "configuracion ssh 4",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/26b-configuracion-ssh-4.png"
+    },
+    {
+      "id": "repo-ev-27",
+      "title": "27-prueba-p6-mfa-4",
+      "description": "prueba p6 mfa 4",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/27-prueba-p6-mfa-4.png"
+    },
+    {
+      "id": "repo-ev-28",
+      "title": "28-prueba-p7-sudo-denegado-4",
+      "description": "prueba p7 sudo denegado 4",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/28-prueba-p7-sudo-denegado-4.png"
+    },
+    {
+      "id": "repo-ev-29a",
+      "title": "29a-auditd-web-4",
+      "description": "auditd web 4",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/29a-auditd-web-4.png"
+    },
+    {
+      "id": "repo-ev-29b",
+      "title": "29b-auditd-bd-4",
+      "description": "auditd bd 4",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/29b-auditd-bd-4.png"
+    },
+    {
+      "id": "repo-ev-29c",
+      "title": "29c-reglas-auditoria-bd-4",
+      "description": "reglas auditoria bd 4",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/29c-reglas-auditoria-bd-4.png"
+    },
+    {
+      "id": "repo-ev-29d",
+      "title": "29d-reglas-auditoria-web-4",
+      "description": "reglas auditoria web 4",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/29d-reglas-auditoria-web-4.png"
+    },
+    {
+      "id": "repo-ev-30a",
+      "title": "30a-volumen-luks-cerrado-4",
+      "description": "volumen luks cerrado 4",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30a-volumen-luks-cerrado-4.png"
+    },
+    {
+      "id": "repo-ev-30b",
+      "title": "30b-volumen-luks-abierto-4",
+      "description": "volumen luks abierto 4",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30b-volumen-luks-abierto-4.png"
+    },
+    {
+      "id": "repo-ev-30c",
+      "title": "30c-acceso-respaldos-cifrados-4",
+      "description": "acceso respaldos cifrados 4",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30c-acceso-respaldos-cifrados-4.png"
+    },
+    {
+      "id": "repo-ev-30d",
+      "title": "30d-respaldo-web-cifrado-4",
+      "description": "respaldo web cifrado 4",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30d-respaldo-web-cifrado-4.png"
+    },
+    {
+      "id": "repo-ev-30e",
+      "title": "30e-prueba-p8-luks-cerrado-4",
+      "description": "prueba p8 luks cerrado 4",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30e-prueba-p8-luks-cerrado-4.png"
+    },
+    {
+      "id": "repo-ev-30f",
+      "title": "30f-recuperacion-respaldo-luks",
+      "description": "recuperacion respaldo luks",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/30f-recuperacion-respaldo-luks.png"
+    },
+    {
+      "id": "repo-ev-31a",
+      "title": "31a-firewall-bd-4",
+      "description": "firewall bd 4",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/31a-firewall-bd-4.png"
+    },
+    {
+      "id": "repo-ev-31b",
+      "title": "31b-conectividad-web-bd-4",
+      "description": "conectividad web bd 4",
+      "test": "P3",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/31b-conectividad-web-bd-4.png"
+    },
+    {
+      "id": "repo-ev-32a",
+      "title": "32a-respaldos-automaticos-web-4",
+      "description": "Script y cron configurados; ejecución automática aún no verificada.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/32a-respaldos-automaticos-web-4.png"
+    },
+    {
+      "id": "repo-ev-32b",
+      "title": "32b-respaldos-automaticos-bd-4",
+      "description": "Script y cron configurados; ejecución automática aún no verificada.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/32b-respaldos-automaticos-bd-4.png"
+    },
+    {
+      "id": "repo-ev-33",
+      "title": "33-restauracion-respaldo-mariadb",
+      "description": "Restauración SQL en base separada.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/33-restauracion-respaldo-mariadb.png"
+    },
+    {
+      "id": "repo-ev-34",
+      "title": "34-integridad-respaldo-mariadb",
+      "description": "Integridad y checksums de tablas restauradas.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/34-integridad-respaldo-mariadb.png"
+    },
+    {
+      "id": "repo-ev-35a",
+      "title": "35a-hardening-web",
+      "description": "hardening web",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/35a-hardening-web.png"
+    },
+    {
+      "id": "repo-ev-35b",
+      "title": "35b-hardening-bd",
+      "description": "hardening bd",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/35b-hardening-bd.png"
+    },
+    {
+      "id": "repo-ev-35c",
+      "title": "35c-configuracion-mfa-web",
+      "description": "configuracion mfa web",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/35c-configuracion-mfa-web.png"
+    },
+    {
+      "id": "repo-ev-35d",
+      "title": "35d-autenticacion-ssh-bd",
+      "description": "autenticacion ssh bd",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/35d-autenticacion-ssh-bd.png"
+    },
+    {
+      "id": "repo-ev-36a",
+      "title": "36a-mfa-codigo-incorrecto",
+      "description": "mfa codigo incorrecto",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/36a-mfa-codigo-incorrecto.png"
+    },
+    {
+      "id": "repo-ev-36b",
+      "title": "36b-mfa-acceso-denegado",
+      "description": "mfa acceso denegado",
+      "test": "P6",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/36b-mfa-acceso-denegado.png"
+    },
+    {
+      "id": "repo-ev-37",
+      "title": "37-bloqueo-acceso-root",
+      "description": "bloqueo acceso root",
+      "test": "P5",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/37-bloqueo-acceso-root.png"
+    },
+    {
+      "id": "repo-ev-38a",
+      "title": "38a-registro-paciente-novamed",
+      "description": "registro paciente novamed",
+      "test": "P1",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/38a-registro-paciente-novamed.png"
+    },
+    {
+      "id": "repo-ev-38b",
+      "title": "38b-historial-clinico-novamed",
+      "description": "historial clinico novamed",
+      "test": "P1",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/38b-historial-clinico-novamed.png"
+    },
+    {
+      "id": "repo-ev-39a",
+      "title": "39a-servicio-ssh-restringido-respaldos",
+      "description": "servicio ssh restringido respaldos",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/39a-servicio-ssh-restringido-respaldos.png"
+    },
+    {
+      "id": "repo-ev-39b",
+      "title": "39b-respaldo-remoto-cifrado-auditado",
+      "description": "respaldo remoto cifrado auditado",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/39b-respaldo-remoto-cifrado-auditado.png"
+    },
+    {
+      "id": "repo-ev-40",
+      "title": "40-permisos-minimos-apache-respaldos",
+      "description": "permisos minimos apache respaldos",
+      "test": "P7",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/40-permisos-minimos-apache-respaldos.png"
+    },
+    {
+      "id": "repo-ev-41",
+      "title": "41-acceso-administrativo-novamed",
+      "description": "acceso administrativo novamed",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/41-acceso-administrativo-novamed.png"
+    },
+    {
+      "id": "repo-ev-42",
+      "title": "42-panel-administrativo-respaldos",
+      "description": "panel administrativo respaldos",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/42-panel-administrativo-respaldos.png"
+    },
+    {
+      "id": "repo-ev-43",
+      "title": "43-detalle-respaldo-novamed",
+      "description": "detalle respaldo novamed",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/43-detalle-respaldo-novamed.png"
+    },
+    {
+      "id": "repo-ev-44",
+      "title": "44-generacion-manual-respaldo",
+      "description": "generacion manual respaldo",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/44-generacion-manual-respaldo.png"
+    },
+    {
+      "id": "repo-ev-45",
+      "title": "45-interfaz-restauracion-respaldos",
+      "description": "Formulario de restauración habilitado; ejecución desde PHP pendiente.",
+      "test": "P8",
+      "mimeType": "image/png",
+      "path": "evidencias-ti3062-4/45-interfaz-restauracion-respaldos.png"
     }
   ],
   "selectedNist": [
