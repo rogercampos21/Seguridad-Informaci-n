@@ -349,7 +349,10 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 .nova-metrics strong{display:block;font-size:24px;color:#172554}
 @media(max-width:600px){.nova-card summary{padding:12px;gap:8px;flex-wrap:wrap}.nova-metrics div{padding:9px}.nova-status{font-size:11px}}
 </style>
-</head>
+<style>
+:root{--nova-accent:#635bdb;--nova-ink:#18243b;--nova-line:#e2e8f0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif}.sidebar .nav-link[data-section]{display:none}.sidebar .nav-link.nova-main{display:flex;gap:12px;align-items:center;margin:5px 10px;border-radius:10px;padding:13px}.sidebar .nav-heading{display:none}.sidebar .nova-main.active{background:#34466a;color:white}.nova-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#fff;border:1px solid var(--nova-line);border-radius:13px;margin:0 0 22px}.nova-tabs button{border:0;background:transparent;color:#52627b;padding:10px 15px;border-radius:8px;font-weight:600}.nova-tabs button.active{background:#eeedff;color:#5145cd}.nova-read{padding:18px 22px}.nova-read h4{font-size:1rem;font-weight:750;color:var(--nova-ink);margin:0}.nova-read dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:14px 0 0}.nova-read dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}.nova-read dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}.nova-read .nova-wide{grid-column:1/-1}.nova-read-head{display:flex;align-items:center;gap:12px}.nova-read-head>div{flex:1}.nova-chip{font-size:.72rem;font-weight:650;background:#eef2ff;color:#4338ca;border-radius:20px;padding:5px 10px;white-space:nowrap}.nova-chip[data-tone=good]{background:#dcfce7;color:#166534}.nova-chip[data-tone=warn]{background:#fff4dc;color:#92400e}.nova-chip[data-tone=bad]{background:#fee2e2;color:#991b1b}.nova-edit-form[hidden],.nova-read[hidden],.nova-record[hidden]{display:none!important}.nova-record{border:1px solid var(--nova-line)!important;box-shadow:0 2px 8px #18243b08!important;border-radius:14px!important;overflow:hidden}.nova-record:hover{border-color:#b9b5f4!important}.nova-record textarea{min-height:48px!important}.nova-record label{width:100%}.nova-record .card-body{padding:18px}.nova-record .btn-outline-danger{margin-left:auto}.nova-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.nova-tools input{flex:1;min-width:150px}.nova-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.nova-grid>.card{margin:0!important}.nova-timeline{border-left:2px solid #c7d2fe;padding-left:18px}.nova-timeline>.card{position:relative}.nova-timeline>.card:before{content:'';position:absolute;left:-25px;top:24px;width:12px;height:12px;background:#635bdb;border:2px solid white;border-radius:50%}.nova-diagram{padding:20px;border:1px solid #dbe4ef;border-radius:16px;background:#f8fafc;margin-bottom:18px}.nova-diagram-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.nova-node{border:1px solid #cbd5e1;background:white;border-radius:12px;padding:16px;min-width:150px;text-align:center}.nova-node strong,.nova-node small{display:block}.nova-node i{font-size:24px;color:#635bdb;margin-bottom:8px}.nova-module-note{font-size:.85rem;color:#64748b;margin:0 0 12px}.nova-dark{filter:none;background:#111827;color:#e5e7eb}.nova-dark .main-wrapper,.nova-dark .page-section,.nova-dark .topbar,.nova-dark .card,.nova-dark .nova-tabs,.nova-dark .nova-diagram,.nova-dark .nova-node{background:#172235!important;color:#e5e7eb!important}.nova-dark .nova-read h4,.nova-dark .section-title,.nova-dark .topbar-title,.nova-dark .form-label,.nova-dark .nova-read dd{color:#e5e7eb!important}.nova-dark .form-control,.nova-dark .form-select{background:#24334a;color:#e5e7eb;border-color:#475569}.nova-dark .nova-record,.nova-dark .nova-tabs{border-color:#334155!important}.nova-dark .nova-tabs button{color:#cbd5e1}.nova-dark .nova-tabs button.active{background:#37366a;color:white}@media(max-width:600px){.nova-read{padding:14px}.nova-tabs button{padding:8px;font-size:.8rem}.nova-read-head{flex-wrap:wrap}}
+</style></head>
 <body>
 
 <aside class="sidebar no-print" id="sidebar">
@@ -1202,6 +1205,7 @@ function navigate(section) {
     window.scrollTo({top:0,behavior:"smooth"});
     if (section === "pruebas" || EXTRA_MODULES.some(m=>m[0]===section)) renderExtras();
     if (section === "evidencias") renderEvidenceGallery();
+    novaNav(section);
 }
 
 function fillProjectForm() {
@@ -2050,7 +2054,7 @@ function bindEvents() {
 
 // Carga inicial del expediente publicado; conserva fichas y ediciones locales.
 async function seedPublishedProject() {
-    const marker="secureproject-novamed-seed-20261211-v3";
+    const marker="secureproject-novamed-seed-20261211-v4";
     if(localStorage.getItem(marker)) return;
     const response=await fetch("./data/proyecto-4.json",{cache:"no-store"});
     if(!response.ok) throw new Error("No se pudo cargar el expediente");
@@ -2088,6 +2092,7 @@ async function initialize() {
     fillProjectForm();
     bindEvents();
     bindExtras();
+    novaSetupNav();
     renderExtras();
     updateStateViews();
 
@@ -2114,48 +2119,42 @@ function novaBrand(value){
  if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,novaBrand(v)]));
  return value;
 }
-function novaDecorate(){
- for(const [key] of EXTRA_MODULES){
-  const host=$("extra-"+key);if(!host)continue;
-  const cards=[...host.querySelectorAll(":scope > .card")];
-  cards.forEach((card,i)=>{
-   const form=card.querySelector("form"), row=state.extras[key][i];if(!form||!row)return;
-   const detail=document.createElement("details");detail.className="card mb-3 nova-card";detail.hidden=card.hidden;
-   const summary=document.createElement("summary");
-   summary.innerHTML='<span class="nova-number">'+String(i+1).padStart(2,"0")+'</span><span class="flex-grow-1"><span class="nova-title d-block">'+escapeHTML(row[0]||"Nueva ficha")+'</span><span class="nova-sub">'+escapeHTML((row[1]||"Completa los campos").slice(0,120))+'</span></span><i class="fa-solid fa-chevron-down nova-chevron" aria-hidden="true"></i>';
-   detail.append(summary,...card.childNodes);card.replaceWith(detail);
-   if(!row.some(Boolean))detail.open=true;
-  });
-  novaToolbar(host,false,key);
- }
- const host=$("officialTests");
- [...host.querySelectorAll(":scope > .card")].forEach((card,i)=>{
-  const t=state.officialTests[i], detail=document.createElement("details");detail.className="card mb-3 nova-card";
-  const summary=document.createElement("summary");
-  summary.innerHTML='<span class="nova-number">P'+(i+1)+'</span><span class="flex-grow-1"><span class="nova-title d-block">'+escapeHTML(OFFICIAL_TESTS[i][0])+'</span><span class="nova-sub">'+escapeHTML(OFFICIAL_TESTS[i][1])+' · '+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+' evidencias etiquetadas</span></span><span class="nova-status" data-status="'+t.status+'">'+t.status+'</span><i class="fa-solid fa-chevron-down nova-chevron" aria-hidden="true"></i>';
-  detail.append(summary,...card.childNodes);card.replaceWith(detail);
-  const b=document.createElement("button");b.type="button";b.className="btn btn-outline-primary btn-sm ms-2";b.textContent="Ver evidencias";b.onclick=()=>{navigate("evidencias");$("evidenceFilter").value="P"+(i+1);renderEvidenceGallery();};detail.querySelector("form").append(b);
- });
- const metrics=document.createElement("div");metrics.className="nova-metrics";metrics.id="novaMetrics";host.prepend(metrics);novaMetrics();
- novaToolbar(host,true,"official");
-}
-function novaMetrics(){const m=$("novaMetrics");if(m)m.innerHTML=["Aprobada","Pendiente","Fallida"].map(x=>'<div><strong>'+state.officialTests.filter(t=>t.status===x).length+'</strong>'+x+'s</div>').join("");}
-function novaToolbar(host,official,key){
- const bar=document.createElement("div");bar.className="nova-tools";
- const input=document.createElement("input");input.className="form-control";input.placeholder="Buscar fichas…";input.setAttribute("aria-label","Buscar fichas");
- const filter=document.createElement("select");filter.className="form-select w-auto";filter.setAttribute("aria-label","Filtrar estado");filter.innerHTML='<option value="">Todos los estados</option><option>Aprobada</option><option>Pendiente</option><option>Fallida</option>';
- const apply=()=>{host.querySelectorAll(":scope > details").forEach(d=>{const q=input.value.toLowerCase();d.hidden=!(d.textContent+" "+[...d.querySelectorAll("textarea")].map(x=>x.value).join(" ")).toLowerCase().includes(q)||(official&&filter.value&&d.querySelector(".nova-status").dataset.status!==filter.value);});};
- input.oninput=apply;filter.onchange=apply;
- bar.append(input);if(official)bar.append(filter);
- for(const [label,open] of [["Expandir todo",true],["Contraer todo",false]]){const b=document.createElement("button");b.type="button";b.className="btn btn-light btn-sm";b.textContent=label;b.onclick=()=>host.querySelectorAll(":scope > details:not([hidden])").forEach(d=>d.open=open);bar.append(b);}
- host.prepend(bar);
-}
-window.addEventListener("submit",e=>{
- const f=e.target,d=f.closest(".nova-card");if(!d)return;
- if(f.matches("[data-extra]")){const row=state.extras[f.dataset.extra][Number(f.dataset.row)];d.querySelector(".nova-title").textContent=row[0]||"Nueva ficha";d.querySelector(".nova-sub").textContent=(row[1]||"Completa los campos").slice(0,120);}
- if(f.matches("[data-official]")){const t=state.officialTests[Number(f.dataset.official)],b=d.querySelector(".nova-status");b.textContent=t.status;b.dataset.status=t.status;novaMetrics();}
-});
 
+const NOVA_GROUPS=[["dashboard","Vista general","fa-chart-pie",[["dashboard","Resumen"]]],["proyecto","Proyecto","fa-diagram-project",[["proyecto","Ficha"],["problema","Contexto y riesgos"],["plan","Planificación"],["req","Requerimientos"]]],["arquitectura","Infraestructura","fa-cloud",[["arquitectura","Arquitectura AWS"],["cloud","Alternativas cloud"],["bitacora","Bitácora"]]],["controles","Seguridad","fa-shield-halved",[["controles","SP 800-53"],["nist","CSF 2.0"],["cia","CIA"],["residual","Riesgos"],["gobierno","Gobierno TI"]]],["pruebas","Validación","fa-clipboard-check",[["pruebas","Pruebas P1–P8"],["evidencias","Evidencias"]]],["mejoras","Documentación","fa-file-lines",[["mejoras","Hoja de ruta"]]]];
+function novaNav(section){
+ const group=NOVA_GROUPS.find(g=>g[3].some(t=>t[0]===section))||NOVA_GROUPS[0];
+ document.querySelectorAll(".nova-main").forEach(a=>a.classList.toggle("active",a.dataset.group===group[0]));
+ const host=$("section-"+section);if(!host)return;document.querySelectorAll(".nova-tabs").forEach(x=>x.remove());
+ const tabs=document.createElement("nav");tabs.className="nova-tabs no-print";tabs.setAttribute("aria-label","Secciones de "+group[1]);
+ for(const [id,label] of group[3]){const b=document.createElement("button");b.type="button";b.textContent=label;b.classList.toggle("active",id===section);b.onclick=()=>navigate(id);tabs.append(b);}
+ if(group[0]==="mejoras"){for(const [label,id] of [["Generar PDF","pdfBtn"],["Exportar JSON","sidebarExport"],["Importar JSON","sidebarImport"]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>$(id).click();tabs.append(b);}}
+ if(group[3].length>1||group[0]==="mejoras")host.prepend(tabs);
+ $("headerTitle").textContent=group[1]; 
+}
+function novaSetupNav(){
+ const sidebar=$("sidebar"),anchor=sidebar.querySelector(".nav-heading");for(const [id,label,icon] of NOVA_GROUPS){const a=document.createElement("a");a.href="#section-"+id;a.className="nav-link nova-main";a.dataset.group=id;a.innerHTML='<i class="fa-solid '+icon+'"></i><span>'+label+'</span>';a.onclick=e=>{e.preventDefault();navigate(id);};sidebar.insertBefore(a,anchor);}
+ for(const id of ["sidebarExport","sidebarImport"])$(id).style.display="none";
+ const b=document.createElement("button");b.type="button";b.className="btn btn-light btn-icon";b.title="Cambiar tema";b.setAttribute("aria-label","Cambiar tema");b.innerHTML='<i class="fa-solid fa-moon"></i>';b.onclick=()=>{document.body.classList.toggle("nova-dark");localStorage.setItem("nova-theme",document.body.classList.contains("nova-dark")?"dark":"light");};document.querySelector(".header-actions").prepend(b);if(localStorage.getItem("nova-theme")==="dark")document.body.classList.add("nova-dark");
+ novaNav("dashboard");
+}
+function novaTone(v){return /^(aprobada|completada|implementado)/i.test(v)?"good":/^(fallida|alto|alta)/i.test(v)?"bad":"warn";}
+function novaDecorate(){
+ const statusIndex={plan:3,controles:3,residual:4,mejoras:4,req:1};
+ const icons={plan:"fa-calendar-check",req:"fa-list-check",cloud:"fa-cloud",arquitectura:"fa-server",controles:"fa-shield-halved",bitacora:"fa-clock-rotate-left",residual:"fa-triangle-exclamation",gobierno:"fa-users-gear",mejoras:"fa-arrow-trend-up"};
+ function decorate(host,card,fields,row,i,key,official){
+  const form=card.querySelector("form");if(!form)return;card.classList.add("nova-record");const body=card.querySelector(".card-body");const read=document.createElement("div");read.className="nova-read";const si=official?4:statusIndex[key];const status=si===undefined?"":row[si];const title=official?"P"+(i+1)+" · "+row[0]:row[0]||"Nueva ficha";
+  read.innerHTML='<div class="nova-read-head"><span class="nova-number"><i class="fa-solid '+(official?"fa-clipboard-check":icons[key])+'"></i></span><div><h4>'+escapeHTML(title)+'</h4></div>'+(status?'<span class="nova-chip" data-tone="'+novaTone(status)+'">'+escapeHTML(status)+'</span>':'')+'<button type="button" class="btn btn-light btn-sm nova-edit"><i class="fa-solid fa-pen"></i> Editar</button></div><dl>'+fields.map((label,j)=>j===0||j===si?"":'<div class="'+(String(row[j]||"").length>95?"nova-wide":"")+'"><dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(row[j]||"—")+'</dd></div>').join("")+'</dl>';
+  body.classList.add("nova-edit-form");body.hidden=row.some(Boolean);read.hidden=!body.hidden;card.prepend(read);read.querySelector(".nova-edit").onclick=()=>{read.hidden=true;body.hidden=false;form.querySelector("textarea,select")?.focus();};
+  const cancel=document.createElement("button");cancel.type="button";cancel.className="btn btn-light btn-sm mt-2";cancel.textContent="Cancelar";cancel.onclick=()=>{form.reset();body.hidden=true;read.hidden=false;};form.append(cancel);
+  if(official){const b=document.createElement("button");b.type="button";b.className="btn btn-outline-primary btn-sm mt-3";b.textContent="Ver evidencias ("+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+")";b.onclick=()=>{navigate("evidencias");$("evidenceFilter").value="P"+(i+1);renderEvidenceGallery();};read.append(b);}
+  card.dataset.novaStatus=status||"";card.dataset.novaSearch=row.join(" ").toLowerCase();
+ }
+ function toolbar(host,cards){const bar=document.createElement("div");bar.className="nova-tools";const input=document.createElement("input");input.className="form-control";input.placeholder="Buscar en esta sección…";input.setAttribute("aria-label","Buscar");const filter=document.createElement("select");filter.className="form-select w-auto";filter.add(new Option("Todos",""));for(const v of new Set(cards.map(c=>c.dataset.novaStatus).filter(Boolean)))filter.add(new Option(v,v));const apply=()=>cards.forEach(c=>c.hidden=!c.dataset.novaSearch.includes(input.value.toLowerCase())||!!filter.value&&c.dataset.novaStatus!==filter.value);input.oninput=apply;filter.onchange=apply;bar.append(input);if(filter.options.length>1)bar.append(filter);host.prepend(bar);}
+ for(const [key,,fields] of EXTRA_MODULES){const host=$("extra-"+key);if(!host)continue;const cards=[...host.querySelectorAll(":scope > .card")];cards.forEach((c,i)=>decorate(host,c,fields,state.extras[key][i],i,key,false));const grid=document.createElement("div");grid.className=key==="bitacora"?"nova-timeline":(["controles","cloud","req","residual","mejoras","gobierno"].includes(key)?"nova-grid":"");grid.append(...cards);host.append(grid);toolbar(host,cards);
+ if(key==="arquitectura"){const diagram=document.createElement("div");diagram.className="nova-diagram";diagram.innerHTML='<div class="nova-module-note">VPC-4 · 10.0.0.0/16 · Esquema lógico</div><div class="nova-diagram-flow"><div class="nova-node"><i class="fa-solid fa-globe"></i><strong>Internet</strong><small>IGW</small></div><i class="fa-solid fa-arrow-right"></i><div class="nova-node"><i class="fa-solid fa-server"></i><strong>web-4</strong><small>Subred pública · 10.0.4.229</small></div><i class="fa-solid fa-arrow-right"></i><div class="nova-node"><i class="fa-solid fa-database"></i><strong>bd-4</strong><small>Subred privada · 10.0.5.30</small><small>TCP 3306 / SSH restringido</small></div></div>';host.prepend(diagram);}
+ }
+ const host=$("officialTests"),cards=[...host.querySelectorAll(":scope > .card")];cards.forEach((c,i)=>{const t=state.officialTests[i];decorate(host,c,["Prueba","Resultado esperado","Procedimiento","Resultado obtenido","Estado","Controles"],[OFFICIAL_TESTS[i][0],OFFICIAL_TESTS[i][1],t.command,t.result,t.status,t.controls],i,"official",true);});const grid=document.createElement("div");grid.className="nova-grid";grid.append(...cards);host.append(grid);toolbar(host,cards);
+}
 document.addEventListener("DOMContentLoaded",initialize);
 </script>
 </body>
