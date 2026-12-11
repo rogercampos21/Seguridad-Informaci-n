@@ -1851,7 +1851,8 @@ async function generatePDF() {
         const doc = new PDF({unit:"mm",format:"a4",compress:true});
         const navy = [20,44,75], blue = [29,78,216], muted = [71,85,105];
         const left = 18, right = 192, width = 174, bottom = 275;
-        let y = 24, section = "";
+        const top = 24;
+        let y = top;
         const index = [];
         const selected = snapshot.nist.filter(c => snapshot.selectedNist.includes(c.id));
         const evidence = [...snapshot.evidenceMeta].sort((a,b) => a.title.localeCompare(b.title,"es",{numeric:true}));
@@ -1860,7 +1861,7 @@ async function generatePDF() {
         function font(size=10,bold=false,color=navy) {
             doc.setFont("helvetica",bold?"bold":"normal"); doc.setFontSize(size); doc.setTextColor(...color);
         }
-        function page() { doc.addPage(); y=24; }
+        function page() { doc.addPage(); y=top; }
         function ensure(h) { if (y+h>bottom) page(); }
         function paragraph(value,{size=10,bold=false,color=navy,x=left,w=width,gap=3}={}) {
             font(size,bold,color);
@@ -1871,27 +1872,72 @@ async function generatePDF() {
         }
         function heading(value) { ensure(18); paragraph(value,{size:13,bold:true,color:blue,gap:3}); }
         function field(label,value) { ensure(13); paragraph(label,{size:9,bold:true,color:muted,gap:1}); paragraph(value); }
-        function start(title) { title=(index.length+1)+". "+title.replace(/^\d+\.\s*/,""); page(); section=title; index.push({title,page:doc.getNumberOfPages()}); paragraph(title,{size:19,bold:true,gap:5}); doc.setDrawColor(...blue); doc.line(left,y,right,y); y+=9; }
-        function table(headers,rows,widths) {
-            const drawHeader=()=>{ font(9,true,[255,255,255]); doc.setFillColor(...navy); doc.rect(left,y,width,9,"F"); let x=left; headers.forEach((h,i)=>{const lines=doc.splitTextToSize(clean(h),widths[i]-4);lines.slice(0,2).forEach((line,j)=>doc.text(line,x+2,y+3.5+j*3.5));x+=widths[i];});y+=9; };
-            ensure(20); drawHeader();
-            rows.forEach((row,ri)=>{
-                font(9);
-                const lines=row.map((v,i)=>doc.splitTextToSize(clean(v)||"-",widths[i]-4));
-                const count=Math.max(...lines.map(l=>l.length));
+        function start(title){
+            ensure(53);
+            if(y > top) y += 4;
+            index.push({title,page:doc.getNumberOfPages(),top:y-8});
+            paragraph(title,{size:17,bold:true,gap:3});
+            doc.setDrawColor(...blue);
+            doc.line(left,y,right,y);
+            y+=6;
+        }
+        function table(headers,rows,widths){
+            const lineHeight = 4;
+            const padding = 4;
+            font(9,true);
+            const captions = headers.map((value,i)=>doc.splitTextToSize(clean(value),widths[i]-4));
+            const headerHeight = Math.max(...captions.map(lines=>lines.length))*lineHeight+padding;
+            font(9);
+            const content = rows.map(row=>headers.map((_,i)=>doc.splitTextToSize(clean(row[i])||"-",widths[i]-4)));
+            const drawHeader = () => {
+                font(9,true,[255,255,255]);
+                doc.setFillColor(...navy);
+                doc.rect(left,y,width,headerHeight,"F");
+                let x=left;
+                captions.forEach((lines,i)=>{
+                    lines.forEach((line,j)=>doc.text(line,x+2,y+4+j*lineHeight));
+                    x+=widths[i];
+                });
+                y+=headerHeight;
+            };
+            const capacity = bottom-top-headerHeight;
+            content.forEach((columns,ri)=>{
+                const count = Math.max(...columns.map(lines=>lines.length));
+                const rowHeight = count*lineHeight+padding;
+                const headerNeeded = ri===0;
+                const needed = rowHeight<=capacity ? rowHeight : lineHeight+padding;
+                if(y+needed+(headerNeeded?headerHeight:0)>bottom){
+                    page();
+                    drawHeader();
+                }else if(headerNeeded){
+                    drawHeader();
+                }
                 let offset=0;
-                if(count*4+4<=bottom-33 && y+count*4+4>bottom){page();drawHeader();}
                 while(offset<count){
-                    if(y+10>bottom){page();drawHeader();}
-                    const n=Math.min(count-offset,Math.max(1,Math.floor((bottom-y-4)/4)));
-                    const h=n*4+4; let x=left;
-                    doc.setFillColor(...(ri%2?[241,245,249]:[255,255,255]));doc.rect(left,y,width,h,"F");
+                    const block = Math.min(count-offset,Math.floor((bottom-y-padding)/lineHeight));
+                    const height = block*lineHeight+padding;
+                    let x=left;
+                    doc.setFillColor(...(ri%2 ? [241,245,249] : [255,255,255]));
+                    doc.rect(left,y,width,height,"F");
                     doc.setDrawColor(220,229,239);
-                    lines.forEach((l,i)=>{doc.rect(x,y,widths[i],h);font(9);l.slice(offset,offset+n).forEach((line,j)=>doc.text(line,x+2,y+4+j*4));x+=widths[i];});
-                    y+=h;offset+=n;
+                    font(9);
+                    columns.forEach((lines,i)=>{
+                        doc.rect(x,y,widths[i],height);
+                        lines.slice(offset,offset+block).forEach((line,j)=>doc.text(line,x+2,y+4+j*lineHeight));
+                        x+=widths[i];
+                    });
+                    y+=height;
+                    offset+=block;
                     if(offset<count){page();drawHeader();}
                 }
-            }); y+=6;
+            });
+            y+=5;
+        }
+        function link(label,url){
+            ensure(8);
+            font(10,false,blue);
+            doc.textWithLink(label,left,y,{url});
+            y+=6;
         }
         // Portada
         doc.setFillColor(...navy);doc.rect(0,0,210,95,"F");
@@ -1902,43 +1948,91 @@ async function generatePDF() {
         paragraph(snapshot.project.nombreProyecto||"Proyecto sin nombre",{size:22,bold:true,gap:8});
         field("Alumno",snapshot.project.alumno);field("Asignatura",snapshot.project.asignatura);field("Número de lista",snapshot.project.numeroLista);
         field("Fecha de emisión",new Date().toLocaleString("es-CL"));field("Última actualización registrada",snapshot.updatedAt?new Date(snapshot.updatedAt).toLocaleString("es-CL"):"No registrada");
-        // Reservar índice y completar cuando se conozcan las páginas.
-        page(); const indexPage=doc.getNumberOfPages();
-        start("1. Resumen ejecutivo");
-        const approved=snapshot.officialTests.filter(t=>t.status==="Aprobada").length, failed=snapshot.officialTests.filter(t=>t.status==="Fallida").length;
-        table(["Indicador","Resultado"],[["Controles SP 800-53 documentados",snapshot.extras.controles.length],["Subcategorías CSF complementarias",selected.length],["Registros CIA",snapshot.cia.length],["Pruebas aprobadas",approved],["Pruebas fallidas",failed],["Pruebas pendientes",snapshot.officialTests.length-approved-failed],["Evidencias registradas",evidence.length]],[120,54]);
-        paragraph("Alcance: registros guardados en SecureProject al momento de emitir el informe. La selección de controles NIST no acredita por sí sola su implementación ni cumplimiento. Los estados de pruebas corresponden a lo registrado por el usuario.");
-        start("2. Análisis del problema");
-        heading("Contexto");paragraph(snapshot.problem.contexto);heading("Riesgos identificados");paragraph(snapshot.problem.riesgos);
-        start("3. NIST CSF 2.0 (complementario)");
-        paragraph("Controles seleccionados: "+selected.length+" de "+snapshot.nist.length+". Se incluyen exclusivamente los controles marcados.");
-        if(selected.length) table(["ID","Función","Control y descripción"],selected.map(c=>[c.id,FUNCTION_NAMES[c.id.split(".")[0]]||"Personalizado",c.name+"\n"+c.description+(c.custom?"\nRegistro personalizado":"")]),[28,34,112]);
-        else paragraph("No se han seleccionado controles.");
-        start("4. Análisis CIA");
-        if(snapshot.cia.length) for(const c of snapshot.cia){heading(c.dimension);field("Descripción",c.description);field("Riesgo o impacto",c.risk);field("Medida de protección",c.measure);}
-        else paragraph("No hay registros CIA.");
+        link("Sistema · ti3062-4.camposroger450.workers.dev","https://ti3062-4.camposroger450.workers.dev/");
+        link("Repositorio · rogercampos21/Seguridad-Informaci-n","https://github.com/rogercampos21/Seguridad-Informaci-n");
+        page();
+        const indexPage=doc.getNumberOfPages();
+        page();
+
+        start("1. Planificación y gestión");
+        const approved = snapshot.officialTests.filter(t=>t.status==="Aprobada").length;
+        const failed = snapshot.officialTests.filter(t=>t.status==="Fallida").length;
+        const tasks = snapshot.extras.plan;
+        const completed = tasks.filter(row=>row[3]==="Completada").length;
+        paragraph(`${completed} de ${tasks.length} tareas completadas · ${approved} pruebas aprobadas · ${failed} fallidas · ${evidence.length} evidencias registradas.`);
+        reportModule("plan",false);
+
+        start("2. Problemática y requerimientos");
+        heading("Contexto");
+        paragraph(snapshot.problem.contexto);
+        heading("Riesgos identificados");
+        paragraph(snapshot.problem.riesgos);
+        reportModule("req");
+
+        start("3. Alternativas cloud");
+        await cloudReport();
+        reportModule("cloud");
+
+        start("4. Controles NIST");
+        reportModule("controles");
+        heading("NIST CSF 2.0 complementario");
+        if(selected.length){
+            table(["ID","Función","Control y descripción"],selected.map(c=>[c.id,FUNCTION_NAMES[c.id.split(".")[0]]||"Personalizado",c.name+"\n"+c.description]),[28,34,112]);
+        }else paragraph("Sin subcategorías seleccionadas.");
+
+        start("5. Implementación");
+        await drawArchitecture();
+        reportModule("arquitectura");
+        reportModule("bitacora");
+
+        start("6. Validación");
+        OFFICIAL_TESTS.forEach(([title,expected],i)=>{
+            const t=snapshot.officialTests[i];
+            heading("P"+(i+1)+" · "+title);
+            paragraph(t.status+" · Esperado: "+expected,{bold:true,gap:1});
+            field("Procedimiento",t.command);
+            field("Resultado registrado",t.result);
+            paragraph("NIST · "+(t.controls||"Sin registro"),{size:9,gap:1});
+            const related = evidence.filter(e=>e.test==="P"+(i+1)&&!(i===7&&/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title)));
+            paragraph("Evidencias · "+(related.map(e=>refs.get(e.id)).join(", ")||"Sin registro"),{size:9,gap:5});
+        });
+        reportModule("hallazgos");
+
+        start("7. Evaluación final");
+        heading("Análisis CIA");
+        for(const c of snapshot.cia){
+            heading(c.dimension);
+            paragraph(c.description);
+            field("Riesgo o impacto",c.risk);
+            field("Medida de protección",c.measure);
+        }
+        reportModule("residual");
+        reportModule("gobierno");
+        reportModule("mejoras");
+        reportModule("pauta");
+
         async function cloudReport(){
             const c=CLOUD4;
             paragraph(c.title,{bold:true});
             heading("Presupuesto en USD");
             table(c.headers,cloudBudgetRows(),[37,24,23,15,17,14,20,24]);
-            y+=7;
             paragraph(c.basis);
             heading("Alcance y cálculo");
             for(const line of [c.scope,c.storage,c.limits,...c.rates]) paragraph(line,{size:9.5});
             heading("Por qué mantener AWS");
             paragraph(c.choice);
             paragraph(c.risk);
-            page();
-            heading("AWS Pricing Calculator · Evidencia y fuentes");
+            ensure(115);
+            heading("Evidencia del presupuesto de AWS");
             for(const [label,path] of c.images){
                 try {
                     const response=await fetch("./"+path,{signal:AbortSignal.timeout(7000)});
                     if(!response.ok) throw new Error(path);
                     const data=await blobToDataURL(await response.blob());
                     const info=doc.getImageProperties(data);
-                    const w=Math.min(width,96*info.width/info.height), h=w*info.height/info.width;
-                    ensure(h+5);
+                    const w=Math.min(width,82*info.width/info.height), h=w*info.height/info.width;
+                    ensure(h+14);
+                    paragraph(label,{size:9,bold:true,gap:1});
                     doc.addImage(data,"JPEG",left+(width-w)/2,y,w,h);
                     y+=h+5;
                 }catch(error){
@@ -1949,39 +2043,37 @@ async function generatePDF() {
             paragraph("Fuentes consultadas · enlaces activos",{bold:true});
             font(9,false,blue);
             c.sources.forEach(([name,url],i)=>doc.textWithLink(name,left+(i%3)*58,y+Math.floor(i/3)*6,{url}));
-            y+=28;
+            y+=Math.ceil(c.sources.length/3)*6+3;
         }
-        for(const [key,title,fields] of EXTRA_MODULES){
-            start(title);
-            const rows=snapshot.extras[key];
-            if(key==="cloud"){
-                await cloudReport();
-                if(!rows.length) continue;
-                page();
-                heading("Seguridad y administración por proveedor");
-            }
-            if(key==="arquitectura"){
-                heading("Topología lógica de NovaMed");
-                ensure(90);
-                const svg=document.querySelector("svg.aws-map");
+        function reportModule(key,showHeading=true){
+            const [,title,fields] = EXTRA_MODULES.find(module=>module[0]===key);
+            const rows = snapshot.extras[key];
+            if(showHeading) heading(title);
+            if(!rows.length){paragraph("Sin registros.");return;}
+            const widths = {
+                plan:[38,25,30,23,58], req:[18,18,48,90], cloud:[25,43,36,70],
+                arquitectura:[29,41,67,37], controles:[20,27,74,29,24], bitacora:[26,30,64,54],
+                residual:[37,24,19,62,32], gobierno:[38,28,65,43], mejoras:[29,69,29,24,23],
+                pauta:[26,40,25,83], hallazgos:[14,24,51,45,40]
+            };
+            table(fields,rows,widths[key]);
+        }
+
+        async function drawArchitecture(){
+            const svg=document.querySelector("svg.aws-map");
                 if(svg){
+                    ensure(width*0.56+18);
+                    heading("Topología lógica de NovaMed");
                     try{
                         const copy=svg.cloneNode(true);copy.setAttribute("xmlns","http://www.w3.org/2000/svg");copy.setAttribute("width","1500");copy.setAttribute("height","840");
                         const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml;charset=utf-8"}));
                         try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement("canvas");canvas.width=1500;canvas.height=840;canvas.getContext("2d").drawImage(img,0,0);doc.addImage(canvas.toDataURL("image/png"),"PNG",left,y,width,width*0.56);y+=width*0.56+5;}finally{URL.revokeObjectURL(url);}
                     }catch(error){paragraph("Diagrama visual no disponible; consultar arquitectura y evidencias E03, E08, E09, E19–21.");}
                 }
-                paragraph("Internet accede a web-4 mediante IGW. web-4 inicia conexiones privadas hacia bd-4 por TCP 3306 y SSH 22. La BD no tiene IP pública ni ruta de salida a Internet. Evidencias: E03, E04, E08, E09, E19, E20, E21 y E31b.");
-            }
-            if(!rows.length){paragraph("Sin registros.");continue;}const weights={plan:[38,26,28,23,59],req:[18,18,58,80],cloud:[24,52,45,53],arquitectura:[32,42,62,38],controles:[18,34,66,26,30],bitacora:[28,28,66,52],residual:[39,28,22,55,30],gobierno:[40,28,66,40],mejoras:[34,60,28,28,24],pauta:[25,40,25,84],hallazgos:[14,26,54,43,37]};table(fields,rows,weights[key]||fields.map(()=>width/fields.length));}
-        start("Pruebas oficiales P1-P8");
-        OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];ensure(85);heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);field("Evidencias principales y de contexto",evidence.filter(e=>e.test==="P"+(i+1)&&!(i===7&&/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title))).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias");});
-        start("Conclusión técnica");
-        paragraph("NovaMed demuestra una arquitectura de dos capas en AWS Academy: Apache/PHP en la subred pública y MariaDB en la privada. E19 y E20 verifican la comunicación interna; E08, E09 y E21 respaldan el aislamiento de Internet. Las pruebas de SSH, sudoers, auditd y LUKS complementan la protección de confidencialidad, integridad y disponibilidad.");
-        paragraph("Resultado registrado: "+approved+" de "+snapshot.officialTests.length+" pruebas aprobadas, "+failed+" fallidas y "+(snapshot.officialTests.length-approved-failed)+" pendientes. Los controles NIST parciales mantienen sus limitaciones; este resultado no equivale a certificación ni autorización para tratar datos clínicos reales.");
-        paragraph("AWS se mantiene por continuidad técnica y académica: el ahorro estimado de migrar a Google Cloud es USD 20,04 al año, sin considerar el esfuerzo de reconstruir y validar controles.");
-        paragraph("Antes de producción: TLS confiable, autenticación clínica, rotación de credenciales, revisión de MFA y permisos, verificación de cron y prueba controlada de restauración desde PHP.");
-        start("6. Anexo fotográfico");
+        }
+
+        page();
+        start("Anexo fotográfico");
         if(!evidence.length) paragraph("No se han registrado evidencias.");
         let missing=0;
         for(const e of evidence){
@@ -1995,20 +2087,35 @@ async function generatePDF() {
                 canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
                 const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
             }catch(err){console.warn("Evidencia no disponible",e.id,err);canvas=null;missing++;}
-            const ratio=canvas?Math.min(width/canvas.width,190/canvas.height):0;
-            const h=canvas?canvas.height*ratio:0;
-            font(13,true,blue);
-            const titleHeight=doc.splitTextToSize(clean(refs.get(e.id)+" | "+e.title),width).length*5.59;
-            font(10); const descHeight=doc.splitTextToSize(clean(e.description),width).length*4.3; ensure(titleHeight+h+descHeight+36);
-            heading(refs.get(e.id)+" | "+e.title);
-            paragraph(/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title)?"Evidencia complementaria de continuidad y administración":"Prueba asociada: "+e.test,{size:9,bold:true,color:muted,gap:3});
-            if(canvas){ensure(h+3);doc.addImage(canvas.toDataURL("image/png"),"PNG",left+(width-canvas.width*ratio)/2,y,canvas.width*ratio,h);y+=h+5;canvas.width=1;canvas.height=1;}
-            else paragraph("Imagen no disponible en el almacenamiento local.",{color:muted});
-            field("Descripción técnica",e.description);if(e.createdAt)field("Fecha de registro",new Date(e.createdAt).toLocaleString("es-CL"));
-            y+=5;
+            const ratio = canvas ? Math.min(width/canvas.width,112/canvas.height) : 0;
+            const h = canvas ? canvas.height*ratio : 0;
+            const title = refs.get(e.id)+" · "+e.title;
+            font(11,true);
+            const titleHeight = doc.splitTextToSize(clean(title),width).length*4.73;
+            font(9);
+            const descHeight = doc.splitTextToSize(clean(e.description),width).length*3.87;
+            ensure(titleHeight+h+Math.min(descHeight,65)+16);
+            paragraph(title,{size:11,bold:true,color:blue,gap:1});
+            paragraph("Referencia · "+e.test,{size:9,bold:true,color:muted,gap:2});
+            if(canvas){
+                doc.addImage(canvas.toDataURL("image/png"),"PNG",left+(width-canvas.width*ratio)/2,y,canvas.width*ratio,h);
+                y+=h+4;
+                canvas.width=canvas.height=1;
+            }else paragraph("Imagen no disponible en el almacenamiento local.",{color:muted});
+            paragraph(e.description,{size:9,gap:7});
+            if(e.createdAt) paragraph("Registro · "+new Date(e.createdAt).toLocaleString("es-CL"),{size:8,color:muted});
         }
-        doc.setPage(indexPage);y=28;paragraph("Índice de contenidos",{size:22,bold:true,gap:12});
-        for(const entry of index){font(12);doc.text(entry.title,left,y);doc.text(String(entry.page),right,y,{align:"right"});doc.setDrawColor(220,229,239);doc.line(left,y+3,right,y+3);y+=9;}
+        doc.setPage(indexPage);
+        y=28;
+        paragraph("Índice de contenidos",{size:22,bold:true,gap:12});
+        for(const entry of index){
+            font(12,false,blue);
+            doc.textWithLink(entry.title,left,y,{pageNumber:entry.page,top:entry.top});
+            doc.text(String(entry.page),right,y,{align:"right"});
+            doc.setDrawColor(220,229,239);
+            doc.line(left,y+3,right,y+3);
+            y+=10;
+        }
         const total=doc.getNumberOfPages();
         for(let p=1;p<=total;p++){doc.setPage(p);if(p>1){font(8,true,muted);doc.text("SECUREPROJECT  /  INFORME TÉCNICO",left,12);doc.setDrawColor(220,229,239);doc.line(left,15,right,15);}doc.setDrawColor(220,229,239);doc.line(left,282,right,282);font(8,false,muted);doc.text("Gestión de seguridad de la información",left,288);doc.text(p+" / "+total,right,288,{align:"right"});}
         doc.save("informe-tecnico-"+dateStamp()+".pdf");
