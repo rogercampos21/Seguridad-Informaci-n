@@ -348,6 +348,20 @@ textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.7; }
 .nova-metrics div{padding:15px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
 .nova-metrics strong{display:block;font-size:24px;color:#172554}
 @media(max-width:600px){.nova-card summary{padding:12px;gap:8px;flex-wrap:wrap}.nova-metrics div{padding:9px}.nova-status{font-size:11px}}
+
+#cloudBudget{padding:clamp(14px,2vw,26px);margin-bottom:24px;border:1px solid var(--border);border-radius:16px;display:block}
+#cloudBudget h3{font-size:1.1rem;font-weight:750;margin:0 0 8px}
+#cloudBudget p{font-size:.92rem;line-height:1.6;margin:0 0 14px}
+#cloudBudget summary{font-weight:650;cursor:pointer}
+#cloudBudget details[open] summary{margin-bottom:12px}
+#cloudBudget .cloud-scroll{overflow:auto;margin-bottom:16px}
+#cloudBudget table{width:100%;font-size:.89rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cloudBudget :is(td,th){padding:11px 9px;text-align:right;border-bottom:1px solid #94a3b84d}
+#cloudBudget :is(td,th):nth-child(-n+2){text-align:left}
+#cloudBudget thead{background:#203556;color:white}
+#cloudBudget td:nth-last-child(-n+2){background:#10b98118;font-weight:750}
+.nova-dark #cloudBudget a{color:#93c5fd}
+#section-cloud{min-width:0;max-width:100%}
 </style>
 <style>
 :root{--nova-accent:#635bdb;--nova-ink:#18243b;--nova-line:#e2e8f0}
@@ -530,7 +544,7 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif}.sidebar .nav-link[dat
         <!-- NIST -->
         <section class="page-section" id="section-plan"><div class="page-heading"><h2>Planificación</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="plan">+ Agregar ficha</button><div id="extra-plan"></div></section>
 <section class="page-section" id="section-req"><div class="page-heading"><h2>Requerimientos RF/RNF</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="req">+ Agregar ficha</button><div id="extra-req"></div></section>
-<section class="page-section" id="section-cloud"><div class="page-heading"><h2>Alternativas cloud</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="cloud">+ Agregar ficha</button><div id="extra-cloud"></div></section>
+<section class="page-section" id="section-cloud"><div class="page-heading"><h2>Alternativas cloud</h2><p>Comparación de infraestructura y decisión técnica.</p></div><article class="card" id="cloudBudget"></article><button class="btn btn-primary mb-3" data-add-extra="cloud">+ Agregar ficha</button><div id="extra-cloud"></div></section>
 <section class="page-section" id="section-arquitectura"><div class="page-heading"><h2>Arquitectura AWS</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="arquitectura">+ Agregar ficha</button><div id="extra-arquitectura"></div></section>
 <section class="page-section" id="section-controles"><div class="page-heading"><h2>NIST SP 800-53 Rev. 5</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button id="addOfficialControl" class="btn btn-primary mb-3"><i class="fa-solid fa-plus me-1"></i> Incorporar control</button><div id="extra-controles"></div></section>
 <section class="page-section" id="section-bitacora"><div class="page-heading"><h2>Bitácora de implementación</h2><p>Completa las fichas con los datos reales de tu proyecto.</p></div><button class="btn btn-primary mb-3" data-add-extra="bitacora">+ Agregar ficha</button><div id="extra-bitacora"></div></section>
@@ -1699,6 +1713,98 @@ async function importJSONFile(file) {
 
 /* Construcción del informe PDF. El informe se genera desde una vista aislada. */
 
+// Escenario de referencia del expediente 4, independiente de las fichas editables.
+const CLOUD4 = {
+    title: "NovaMed · TI3062 · Lista 4 · 11 de diciembre de 2026",
+    scope: "Dos servidores Linux de 2 vCPU y 1 GiB cada uno (E04), 730 h al mes por equipo. Una zona, dos subredes, una IPv4 pública para web-4 y acceso privado a bd-4. Se compara capacidad nominal. El rendimiento sostenido depende de los créditos de CPU o del núcleo compartido.",
+    storage: "Supuesto de planificación por servidor: 32 GiB de SSD en total y una instantánea mensual con 1 GiB de cambios a mitad de mes. El modelo conserva una base y el último incremento, con 2 × (32 + 0,5) = 65 GiB-mes de respaldo. La ocupación real y la compresión pueden variar.",
+    limits: "USD bajo demanda, sin créditos, capa gratuita, reservas ni descuentos educativos. Año = 12 mensualidades redondeadas. Se excluyen impuestos, tráfico facturable, NAT, operaciones de disco, CPU excedente y soporte. La red privada básica no agrega cargos en este escenario.",
+    basis: "AWS se verificó en la calculadora. Para Azure se usaron referencias externas y para Google Cloud, tarifas oficiales. Sus calculadoras devolvieron HTTP 403. Esos dos valores son estimaciones propias.",
+    choice: "Mantener AWS cuesta USD 1,67 más al mes que Google Cloud y USD 0,32 más que Azure. NovaMed conserva las reglas de acceso entre grupos, la ruta local de bd-4 y las pruebas de restauración. Migrar exige reconstruir y validar estos controles para ahorrar como máximo USD 20,04 al año.",
+    risk: "En las tres opciones, perder la zona o cualquiera de las dos máquinas interrumpe el servicio. Las copias permiten recuperar datos. Para alta disponibilidad harían falta réplicas en otra zona y conmutación probada, fuera de este presupuesto.",
+    headers: ["Proveedor y región","VM Linux","Cómputo","SSD","Copias","IPv4","Mes","Año"],
+    rows: [
+        ["AWS · us-east-1","t3.micro",0.0104,64*0.08,65*0.05],
+        ["Azure · East US","B2ts_v2",0.0104,2*2.40,65*0.05],
+        ["Google · us-central1","e2-micro",0.008376428,64*730*0.000136986,65*730*0.000068493]
+    ],
+    rates: [
+        "AWS · EC2 a 0,0104 USD/h, gp3 a 0,08 USD/GB-mes y snapshots a 0,05 USD/GB-mes. La calculadora agrupa estos tres cargos en USD 23,55.",
+        "Azure · Standard_B2ts_v2 a 0,0104 USD/h, dos discos Standard SSD E4 LRS a 2,40 USD/mes cada uno y snapshots incrementales LRS a 0,05 USD/GB-mes.",
+        "Google Cloud · e2-micro a 0,008376428 USD/h, pd-balanced zonal a 0,000136986 USD/GiB-h y snapshots estándar regionales a 0,000068493 USD/GiB-h.",
+        "Cómputo = tarifa por VM × 1.460 h. IPv4 en uso = 0,005 USD/h × 730 h por proveedor."
+    ],
+    sources: [
+        ["AWS · Calculadora","https://calculator.aws/"],
+        ["Azure · Calculadora","https://azure.microsoft.com/pricing/calculator/"],
+        ["Google · Calculadora","https://cloud.google.com/products/calculator"],
+        ["Azure VM · Economize","https://www.economize.cloud/resources/azure/pricing/virtual-machine/b2tsv2/"],
+        ["Azure SSD · Zoorik","https://zoorik.com/ebs-and-azure-disk-pricing"],
+        ["Azure copias · Lucidity","https://www.lucidity.cloud/blog/azure-disk-snapshot-cost"],
+        ["Azure IP · C3X","https://c3x.dev/resources/azure/azurerm_public_ip/"],
+        ["Google · VM","https://cloud.google.com/products/compute/pricing/general-purpose?hl=en"],
+        ["Google · Discos y copias","https://cloud.google.com/compute/disks-image-pricing"],
+        ["Google · IPv4","https://cloud.google.com/vpc/network-pricing"]
+    ],
+    images: [["Resumen de AWS","costos/AWS-NovaMed.jpg"],["Configuración de EC2","costos/AWS-EC2.jpg"]]
+};
+function cloudBudgetRows(){
+    const money = n => n.toFixed(2).replace(".",",");
+    return CLOUD4.rows.map(([provider,vm,rate,ssd,backup])=>{
+        const cpu=2*730*rate, ip=730*0.005;
+        const month=Math.round((cpu+ssd+backup+ip)*100)/100;
+        return [provider,vm,...[cpu,ssd,backup,ip,month,month*12].map(money)];
+    });
+}
+function showCloudBudget(){
+    const c=CLOUD4, host=$("cloudBudget");
+    const links=items=>items.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join(" · ");
+    host.innerHTML=`<h3>Presupuesto en USD</h3><p>${c.title}</p>
+        <div class="cloud-scroll" tabindex="0" role="region" aria-label="Comparación de costos en USD">
+        <table><thead><tr>${c.headers.map(h=>'<th scope="col">'+h+'</th>').join("")}</tr></thead>
+        <tbody>${cloudBudgetRows().map(row=>'<tr>'+row.map((v,i)=>i?'<td>'+v+'</td>':'<th scope="row">'+v+'</th>').join("")+'</tr>').join("")}</tbody></table></div>
+        <p>${c.basis}</p><h3>Por qué mantener AWS</h3><p>${c.choice}</p><p>${c.risk}</p>
+        <p>${links(c.images)}</p>
+        <details><summary>Supuestos, tarifas y fuentes</summary>
+        ${[c.scope,c.storage,c.limits,...c.rates].map(t=>'<p>'+t+'</p>').join("")}
+        <p>${links(c.sources)}</p></details>`;
+}
+
+// Actualiza únicamente las fichas originales sin editar de instalaciones anteriores.
+function refreshCloudDefaults(){
+    const previous=[
+    [
+        "AWS",
+        "VPC, EC2, SG, EBS y snapshots; entorno académico disponible",
+        "Responsabilidad compartida; límites del laboratorio",
+        "Elegido por disponibilidad AWS Academy; costo real no medido. RF01–04: EC2 permite conservar PHP/MariaDB y administrar respaldos. RNF01–04: VPC, SG, EBS y controles Linux permiten segmentar y auditar. Disponibilidad: una AZ y dos instancias únicas; snapshots y copias reducen pérdida, no garantizan alta disponibilidad. Gobierno TI: roles y evidencias bajo responsabilidad compartida. Fuente para estimación pendiente: https://calculator.aws/"
+    ],
+    [
+        "Azure",
+        "VNet, VM, NSG y discos administrados",
+        "Requiere entorno y adaptación",
+        "Alternativa conceptual; sin cotización. VNet y NSG permiten aislamiento equivalente; VM y Azure Backup ofrecen recuperación, con costos de cómputo, discos, copias e IP. Riesgo: migración y aprendizaje sin laboratorio disponible. Fuente para estimación pendiente: https://azure.microsoft.com/pricing/calculator/"
+    ],
+    [
+        "Google Cloud",
+        "VPC, Compute Engine y reglas de firewall",
+        "Requiere entorno y adaptación",
+        "Alternativa conceptual; sin cotización. VPC y firewall permiten segmentación; Compute Engine y snapshots ofrecen recuperación. Costos dependen de VM, discos, IP y tráfico; riesgo de adaptación operativa. Fuente para estimación pendiente: https://cloud.google.com/products/calculator"
+    ]
+];
+    const current=[
+    "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias.",
+    "USD 26,88/mes y 322,56/año estimados. VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación.",
+    "USD 25,53/mes y 306,36/año estimados. VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB."
+];
+    let changed=false;
+    for(const row of state.extras.cloud){
+        const i=previous.findIndex(original=>original.every((v,j)=>row[j]===v));
+        if(i>=0){ row[3]=current[i]; changed=true; }
+    }
+    if(changed) persist();
+}
+
 async function generatePDF() {
     const PDF = window.jspdf?.jsPDF;
     if (!PDF) { toast("No se pudo cargar jsPDF. Comprueba tu conexión.", "error"); return; }
@@ -1776,7 +1882,50 @@ async function generatePDF() {
         start("4. Análisis CIA");
         if(snapshot.cia.length) for(const c of snapshot.cia){heading(c.dimension);field("Descripción",c.description);field("Riesgo o impacto",c.risk);field("Medida de protección",c.measure);}
         else paragraph("No hay registros CIA.");
-        for(const [key,title,fields] of EXTRA_MODULES){start(title);const rows=snapshot.extras[key];if(!rows.length){paragraph("Sin registros.");continue;}const weights={plan:[42,20,24,23,65],req:[18,18,58,80],cloud:[24,52,45,53],arquitectura:[32,42,62,38],controles:[18,34,66,26,30],bitacora:[28,28,66,52],residual:[43,22,22,57,30],gobierno:[40,28,66,40],mejoras:[36,64,22,28,24]};table(fields,rows,weights[key]||fields.map(()=>width/fields.length));}
+        async function cloudReport(){
+            const c=CLOUD4;
+            paragraph(c.title,{bold:true});
+            heading("Presupuesto en USD");
+            table(c.headers,cloudBudgetRows(),[37,24,23,15,17,14,20,24]);
+            y+=7;
+            paragraph(c.basis);
+            heading("Alcance y cálculo");
+            for(const line of [c.scope,c.storage,c.limits,...c.rates]) paragraph(line,{size:9.5});
+            heading("Por qué mantener AWS");
+            paragraph(c.choice);
+            paragraph(c.risk);
+            page();
+            heading("AWS Pricing Calculator · Evidencia y fuentes");
+            for(const [label,path] of c.images){
+                try {
+                    const response=await fetch("./"+path,{signal:AbortSignal.timeout(7000)});
+                    if(!response.ok) throw new Error(path);
+                    const data=await blobToDataURL(await response.blob());
+                    const info=doc.getImageProperties(data);
+                    const w=Math.min(width,96*info.width/info.height), h=w*info.height/info.width;
+                    ensure(h+5);
+                    doc.addImage(data,"JPEG",left+(width-w)/2,y,w,h);
+                    y+=h+5;
+                }catch(error){
+                    paragraph(label+" · Imagen no disponible. Ver "+path);
+                }
+            }
+            ensure(35);
+            paragraph("Fuentes consultadas · enlaces activos",{bold:true});
+            font(9,false,blue);
+            c.sources.forEach(([name,url],i)=>doc.textWithLink(name,left+(i%3)*58,y+Math.floor(i/3)*6,{url}));
+            y+=28;
+        }
+        for(const [key,title,fields] of EXTRA_MODULES){
+            start(title);
+            const rows=snapshot.extras[key];
+            if(key==="cloud"){
+                await cloudReport();
+                if(!rows.length) continue;
+                page();
+                heading("Seguridad y administración por proveedor");
+            }
+            if(!rows.length){paragraph("Sin registros.");continue;}const weights={plan:[42,20,24,23,65],req:[18,18,58,80],cloud:[24,52,45,53],arquitectura:[32,42,62,38],controles:[18,34,66,26,30],bitacora:[28,28,66,52],residual:[43,22,22,57,30],gobierno:[40,28,66,40],mejoras:[36,64,22,28,24]};table(fields,rows,weights[key]||fields.map(()=>width/fields.length));}
         start("Pruebas oficiales P1-P8");
         OFFICIAL_TESTS.forEach(([title,expected],i)=>{const t=snapshot.officialTests[i];ensure(85);heading("P"+(i+1)+" - "+title);field("Resultado esperado",expected);field("Comando",t.command);field("Resultado obtenido",t.result);field("Controles",t.controls);field("Estado",t.status);field("Evidencias principales y de contexto",evidence.filter(e=>e.test==="P"+(i+1)&&!(i===7&&/^((32|33|34|39|41|42|43|44|45)[a-z]?)-/.test(e.title))).map(e=>refs.get(e.id)).join(", ")||"Sin evidencias");});
         start("Conclusión técnica");
@@ -2111,6 +2260,8 @@ async function initialize() {
     fillProjectForm();
     bindEvents();
     bindExtras();
+    refreshCloudDefaults();
+    showCloudBudget();
     novaSetupNav();
     renderExtras();
     updateStateViews();

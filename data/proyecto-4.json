@@ -122,19 +122,19 @@
         "AWS",
         "VPC, EC2, SG, EBS y snapshots; entorno académico disponible",
         "Responsabilidad compartida; límites del laboratorio",
-        "Elegido por disponibilidad AWS Academy; costo real no medido. RF01–04: EC2 permite conservar PHP/MariaDB y administrar respaldos. RNF01–04: VPC, SG, EBS y controles Linux permiten segmentar y auditar. Disponibilidad: una AZ y dos instancias únicas; snapshots y copias reducen pérdida, no garantizan alta disponibilidad. Gobierno TI: roles y evidencias bajo responsabilidad compartida. Fuente para estimación pendiente: https://calculator.aws/"
+        "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias."
       ],
       [
         "Azure",
         "VNet, VM, NSG y discos administrados",
         "Requiere entorno y adaptación",
-        "Alternativa conceptual; sin cotización. VNet y NSG permiten aislamiento equivalente; VM y Azure Backup ofrecen recuperación, con costos de cómputo, discos, copias e IP. Riesgo: migración y aprendizaje sin laboratorio disponible. Fuente para estimación pendiente: https://azure.microsoft.com/pricing/calculator/"
+        "USD 26,88/mes y 322,56/año estimados. VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación."
       ],
       [
         "Google Cloud",
         "VPC, Compute Engine y reglas de firewall",
         "Requiere entorno y adaptación",
-        "Alternativa conceptual; sin cotización. VPC y firewall permiten segmentación; Compute Engine y snapshots ofrecen recuperación. Costos dependen de VM, discos, IP y tráfico; riesgo de adaptación operativa. Fuente para estimación pendiente: https://cloud.google.com/products/calculator"
+        "USD 25,53/mes y 306,36/año estimados. VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB."
       ]
     ],
     "arquitectura": [
