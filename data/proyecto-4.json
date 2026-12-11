@@ -261,14 +261,14 @@
         "CP-9",
         "Respaldo de información",
         "Respaldos cifrados manuales y automáticos comprobados en ambas instancias a las 02:00 UTC. RNF03, RF04. Reduce pérdida de información. Verificar montaje tras reinicio y vigilar ejecución diaria.",
-        "Parcial",
+        "Implementado en alcance probado",
         "E30–34,39–44,63–64"
       ],
       [
         "CP-10",
         "Recuperación del sistema",
         "Restauración SQL separada y desde PHP verificadas. RNF03, RF04. E65–68 acreditan retorno de cuatro a tres pacientes, respaldo preventivo y auditoría. Recuperación automática ante fallo no acreditada.",
-        "Parcial",
+        "Implementado en alcance probado",
         "E33–34,45,65–68"
       ],
       [
@@ -303,7 +303,7 @@
         "CP-4",
         "Pruebas de continuidad",
         "Prueba controlada de restauración SQL y PHP completada. RNF03, RF04. Repetir tras cambios y ensayar pérdida de instancia; RPO/RTO aún no medidos.",
-        "Parcial",
+        "Implementado en alcance probado",
         "E33–34,65–68"
       ]
     ],
