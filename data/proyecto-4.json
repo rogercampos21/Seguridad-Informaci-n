@@ -66,55 +66,55 @@
         "RF01",
         "RF",
         "Registrar y listar atenciones",
-        "P1: inserción y listado desde navegador"
+        "P1: inserción y listado desde navegador | NIST: AC-3. Verificación: P1; E38a/b. Contraste: Operación clínica comprobada; autorización clínica pendiente."
       ],
       [
         "RF02",
         "RF",
         "Gestionar pacientes y especialidades",
-        "E38a/b: registro y listado"
+        "E38a/b: registro y listado | NIST: AC-3. Verificación: E38a/b, E20. Contraste: Registro y consulta demostrados; no acredita control de acceso clínico."
       ],
       [
         "RF03",
         "RF",
         "Consultar MariaDB desde web",
-        "P3: E20"
+        "P3: E20 | NIST: AC-3, AC-6, SC-7. Verificación: P3; E19,20,23,31b. Contraste: Acceso SQL interno restringido."
       ],
       [
         "RNF01",
         "RNF",
         "BD privada sin Internet",
-        "P2/P4: E03,04,08,09,21,22"
+        "P2/P4: E03,04,08,09,21,22 | NIST: SC-7, CM-6. Verificación: P2/P4; E03,04,08,09,21,25,31a. Contraste: Aislamiento comprobado en alcance probado."
       ],
       [
         "RNF02",
         "RNF",
         "Acceso administrativo restringido y MFA",
-        "E26–27,35–37; MFA en web"
+        "E26–27,35–37; MFA en web | NIST: AC-2, IA-2(1), IA-5, CM-6. Verificación: P5/P6; E26,27,35a–d,36a/b,37. Contraste: MFA web probado; cobertura BD parcial."
       ],
       [
         "RNF03",
         "RNF",
         "Cifrado y recuperación",
-        "E30–34; LUKS y recuperación SQL separada"
+        "E30–34; LUKS y recuperación SQL separada | NIST: SC-28, CP-9, CP-10, CP-4. Verificación: P8; E30a–f,32a/b,33,34. Contraste: Cifrado de copias y restauración separada; no recuperación integral."
       ],
       [
         "RNF04",
         "RNF",
         "Auditoría y mínimo privilegio",
-        "E28–29,39–40; sudo denegado y auditd"
+        "E28–29,39–40; sudo denegado y auditd | NIST: AC-6, AU-2, AU-12, SI-4. Verificación: P7; E28,29a–d,39b,40. Contraste: Denegación auditada; monitorización central pendiente."
       ],
       [
         "RNF05",
         "RNF",
         "Confidencialidad clínica",
-        "HTTP y acceso clínico anónimo; solo datos ficticios"
+        "HTTP y acceso clínico anónimo; solo datos ficticios | NIST: AC-3, SC-8, SC-28. Verificación: E24b,30a–f,41. Contraste: Copias protegidas; HTTP y acceso anónimo impiden cumplimiento pleno."
       ],
       [
         "RF04",
         "RF",
         "Administrar respaldos",
-        "E39–45; generación y listado comprobados, restauración PHP pendiente"
+        "E39–45; generación y listado comprobados, restauración PHP pendiente | NIST: AC-3, AC-6, CP-9, CP-10. Verificación: E39a/b,40–45. Contraste: Listado y generación comprobados; restauración PHP pendiente."
       ]
     ],
     "cloud": [
@@ -122,19 +122,19 @@
         "AWS",
         "VPC, EC2, SG, EBS y snapshots; entorno académico disponible",
         "Responsabilidad compartida; límites del laboratorio",
-        "Elegido por disponibilidad AWS Academy; costo real no medido."
+        "Elegido por disponibilidad AWS Academy; costo real no medido. RF01–04: EC2 permite conservar PHP/MariaDB y administrar respaldos. RNF01–04: VPC, SG, EBS y controles Linux permiten segmentar y auditar. Disponibilidad: una AZ y dos instancias únicas; snapshots y copias reducen pérdida, no garantizan alta disponibilidad. Gobierno TI: roles y evidencias bajo responsabilidad compartida. Fuente para estimación pendiente: https://calculator.aws/"
       ],
       [
         "Azure",
         "VNet, VM, NSG y discos administrados",
         "Requiere entorno y adaptación",
-        "Alternativa conceptual; sin cotización."
+        "Alternativa conceptual; sin cotización. VNet y NSG permiten aislamiento equivalente; VM y Azure Backup ofrecen recuperación, con costos de cómputo, discos, copias e IP. Riesgo: migración y aprendizaje sin laboratorio disponible. Fuente para estimación pendiente: https://azure.microsoft.com/pricing/calculator/"
       ],
       [
         "Google Cloud",
         "VPC, Compute Engine y reglas de firewall",
         "Requiere entorno y adaptación",
-        "Alternativa conceptual; sin cotización."
+        "Alternativa conceptual; sin cotización. VPC y firewall permiten segmentación; Compute Engine y snapshots ofrecen recuperación. Costos dependen de VM, discos, IP y tráfico; riesgo de adaptación operativa. Fuente para estimación pendiente: https://cloud.google.com/products/calculator"
       ]
     ],
     "arquitectura": [
@@ -191,105 +191,105 @@
       [
         "AC-2",
         "Administración de cuentas",
-        "Cuentas separadas; ciclo de vida formal pendiente.",
+        "Cuentas separadas; ciclo de vida formal pendiente. Requerimientos: RNF02,RNF04. Capa y punto: Identidad / cuentas Linux. Riesgo mitigado: Uso de cuentas compartidas y falta de atribución. Impacto y contraste: Separar responsabilidades permite identificar al operador; falta formalizar altas y bajas.",
         "Parcial",
         "E10"
       ],
       [
         "AC-3",
         "Control de acceso",
-        "SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima.",
+        "SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima. Requerimientos: RF01,RF02,RF03,RF04,RNF05. Capa y punto: Red y aplicación / SG, UFW, MariaDB y panel. Riesgo mitigado: Acceso no autorizado a datos y operaciones. Impacto y contraste: Limita conexiones y operaciones administrativas; el acceso clínico sigue anónimo.",
         "Parcial",
         "E03,23,31,39–44"
       ],
       [
         "AC-6",
         "Mínimo privilegio",
-        "Roles, SQL limitado y sudo denegado; revisar permisos efectivos.",
+        "Roles, SQL limitado y sudo denegado; revisar permisos efectivos. Requerimientos: RF03,RF04,RNF04. Capa y punto: Identidad y aplicación / sudoers y permisos SQL. Riesgo mitigado: Escalada de privilegios y modificación indebida. Impacto y contraste: Restringe operaciones a las necesarias; P7 acredita denegación y auditoría.",
         "Parcial",
         "E10,23,28,40"
       ],
       [
         "IA-2(1)",
         "MFA para cuentas privilegiadas",
-        "MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance.",
+        "MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance. Requerimientos: RNF02. Capa y punto: Identidad / SSH web-4. Riesgo mitigado: Robo de llave o contraseña administrativa. Impacto y contraste: TOTP añade un factor; P6 acredita rechazo en web, no cobertura universal en BD.",
         "Parcial",
         "E11,14,27,35c,36"
       ],
       [
         "SC-7",
         "Protección de límites de red",
-        "Segmentación y aislamiento comprobados.",
+        "Segmentación y aislamiento comprobados. Requerimientos: RNF01,RF03. Capa y punto: Red y proveedor / VPC, rutas, SG y UFW. Riesgo mitigado: Exposición de MariaDB y salida externa. Impacto y contraste: P2/P4 acreditan aislamiento en alcance probado; P3 acredita acceso interno autorizado.",
         "Implementado",
         "E01–09,21,25,31"
       ],
       [
         "SC-28",
         "Protección de información en reposo",
-        "Respaldos LUKS2; no acredita cifrado de toda BD activa.",
+        "Respaldos LUKS2; no acredita cifrado de toda BD activa. Requerimientos: RNF03,RNF05. Capa y punto: Sistema operativo / volúmenes de respaldo LUKS. Riesgo mitigado: Lectura de copias fuera del sistema autorizado. Impacto y contraste: P8 acredita inaccesibilidad del volumen cerrado; no prueba cifrado de toda la BD activa.",
         "Parcial",
         "E13,30,32"
       ],
       [
         "AU-2",
         "Registro de eventos",
-        "auditd y reglas persistentes; política y retención pendientes.",
+        "auditd y reglas persistentes; política y retención pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / reglas auditd. Riesgo mitigado: Acciones privilegiadas sin trazabilidad. Impacto y contraste: P7 registra denegación; falta política completa de eventos y retención.",
         "Parcial",
         "E28–29,39b"
       ],
       [
         "AU-12",
         "Generación de registros de auditoría",
-        "Eventos sudo y respaldos registrados; cobertura limitada.",
+        "Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas.",
         "Implementado en alcance probado",
         "E28–29,39b"
       ],
       [
         "CP-9",
         "Respaldo de información",
-        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente.",
+        "Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente. Requerimientos: RNF03,RF04. Capa y punto: Sistema operativo y aplicación / dump, cron y LUKS. Riesgo mitigado: Pérdida de información por fallo o error. Impacto y contraste: Copias manuales verificadas; ejecución programada y desbloqueo tras reinicio pendientes.",
         "Parcial",
         "E32–34,39–44"
       ],
       [
         "CP-10",
         "Recuperación del sistema",
-        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente.",
+        "Restauración SQL separada e integridad verificadas; restauración PHP pendiente. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / recuperación SQL. Riesgo mitigado: Interrupción y pérdida de registros. Impacto y contraste: Restauración separada y checksums verificados; flujo PHP integral pendiente.",
         "Parcial",
         "E33–34,45"
       ],
       [
         "IA-5",
         "Gestión de autenticadores",
-        "Hash administrativo; rotación de credenciales pendiente.",
+        "Hash administrativo; rotación de credenciales pendiente. Requerimientos: RNF02,RF04. Capa y punto: Identidad / SSH, TOTP y hash del panel. Riesgo mitigado: Compromiso de autenticadores. Impacto y contraste: Reduce exposición en almacenamiento; rotación y transporte seguro pendientes.",
         "Parcial",
         "E35c,41"
       ],
       [
         "SC-8",
         "Confidencialidad en tránsito",
-        "SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado.",
+        "SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado. Requerimientos: RNF05,RNF02. Capa y punto: Red y aplicación / SSH y Apache. Riesgo mitigado: Interceptación de credenciales y datos. Impacto y contraste: SSH protege administración; HTTP clínico y administrativo no ofrece confidencialidad.",
         "Parcial",
         "E24b,39,41"
       ],
       [
         "CM-6",
         "Configuración segura",
-        "Hardening SSH y firewall verificados; revisión periódica pendiente.",
+        "Hardening SSH y firewall verificados; revisión periódica pendiente. Requerimientos: RNF01,RNF02,RNF04. Capa y punto: Sistema operativo y red / sshd, UFW y SG. Riesgo mitigado: Configuraciones inseguras. Impacto y contraste: P5 y P7 verifican restricciones concretas; revisión periódica pendiente.",
         "Parcial",
         "E12,31,35"
       ],
       [
         "SI-4",
         "Monitorización",
-        "auditd activo; alertas y revisión centralizada pendientes.",
+        "auditd activo; alertas y revisión centralizada pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / auditd. Riesgo mitigado: Actividad anómala no detectada. Impacto y contraste: Registros permiten revisión posterior; no se acredita alerta centralizada.",
         "Parcial",
         "E29"
       ],
       [
         "CP-4",
         "Pruebas de continuidad",
-        "Recuperación SQL en base separada; no prueba integral de desastre.",
+        "Recuperación SQL en base separada; no prueba integral de desastre. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / entorno de restauración separado. Riesgo mitigado: Plan de recuperación ineficaz. Impacto y contraste: Comparación de tablas y checksums reduce incertidumbre; no acredita recuperación integral.",
         "Parcial",
         "E33–34"
       ]
