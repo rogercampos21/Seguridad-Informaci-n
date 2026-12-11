@@ -899,7 +899,7 @@ function bindExtras(){
  $("spFamily").innerHTML+=[...new Set(CONTROL_OPTIONS.map(c=>c[0].split("-")[0]))].map(k=>'<option>'+k+'</option>').join("");
  $("spSearch").addEventListener("input",filterSP);$("spFamily").addEventListener("change",filterSP);$("spSavedSearch").addEventListener("input",filterSavedSP);filterSP();
 
- document.addEventListener("submit",e=>{const f=e.target;if(f.matches("[data-extra]")){e.preventDefault();const key=f.dataset.extra,i=Number(f.dataset.row),fields=EXTRA_MODULES.find(m=>m[0]===key)[2];state.extras[key][i]=fields.map((_,j)=>safeText(f.elements["f"+j].value));if(persist())toast("Ficha guardada.");}else if(f.matches("[data-official]")){e.preventDefault();const i=Number(f.dataset.official);state.officialTests[i]=Object.fromEntries(["command","result","controls","status"].map(k=>[k,safeText(f.elements[k].value)]));if(persist()){renderDashboard();toast("Prueba guardada.");}}});
+ document.addEventListener("submit",e=>{const f=e.target;if(f.matches("[data-extra]")){e.preventDefault();const key=f.dataset.extra,i=Number(f.dataset.row),fields=EXTRA_MODULES.find(m=>m[0]===key)[2];state.extras[key][i]=fields.map((_,j)=>safeText(f.elements["f"+j].value));if(persist()){toast("Ficha guardada.");renderExtras();}}else if(f.matches("[data-official]")){e.preventDefault();const i=Number(f.dataset.official);state.officialTests[i]=Object.fromEntries(["command","result","controls","status"].map(k=>[k,safeText(f.elements[k].value)]));if(persist()){renderDashboard();toast("Prueba guardada.");renderExtras();}}});
  document.addEventListener("click",e=>{const a=e.target.closest("[data-add-extra],[data-remove-extra],#addOfficialControl");if(!a)return;if(a.id==="addOfficialControl"){const c=$("officialControlSelect").value!==""?CONTROL_OPTIONS[Number($("officialControlSelect").value)]:null;if(c&&!state.extras.controles.some(r=>r[0]===c[0]))state.extras.controles.push([...c,"","Pendiente",""]);else return;}else if(a.dataset.addExtra){const k=a.dataset.addExtra;state.extras[k].push(EXTRA_MODULES.find(m=>m[0]===k)[2].map(()=>""));}else if(confirm("¿Eliminar esta ficha?"))state.extras[a.dataset.removeExtra].splice(Number(a.dataset.row),1);else return;persist();renderExtras();});
 }
 
@@ -1222,8 +1222,8 @@ function renderDashboard() {
     $("dashProyecto").textContent = state.project.nombreProyecto || "Sin configurar";
     $("dashAsignatura").textContent = state.project.asignatura || "Sin configurar";
     $("dashLista").textContent = state.project.numeroLista || "Sin configurar";
-    $("statNist").textContent = state.selectedNist.length;
-    $("dashNistCount").textContent = state.selectedNist.length;
+    $("statNist").textContent = state.extras.controles.length;
+    $("dashNistCount").textContent = state.extras.controles.length;
     $("statEvidence").textContent = state.evidenceMeta.length;
     $("dashEvidenceCount").textContent = state.evidenceMeta.length;
     const approved = state.officialTests.filter(test => test.status === "Aprobada").length;
@@ -2054,7 +2054,7 @@ function bindEvents() {
 
 // Carga inicial del expediente publicado; conserva fichas y ediciones locales.
 async function seedPublishedProject() {
-    const marker="secureproject-novamed-seed-20261211-v4";
+    const marker="secureproject-novamed-seed-20261211-v5";
     if(localStorage.getItem(marker)) return;
     const response=await fetch("./data/proyecto-4.json",{cache:"no-store"});
     if(!response.ok) throw new Error("No se pudo cargar el expediente");
@@ -2063,7 +2063,7 @@ async function seedPublishedProject() {
     for(const [key,rows] of Object.entries(seed.extras||{})) {
         if(!Array.isArray(state.extras[key])) continue;
         if(key==="residual") state.extras[key]=state.extras[key].filter(r=>!["Auditoría incompleta","Restauración SQL no validada"].includes(r[0]));
-        if(key==="mejoras") state.extras[key]=state.extras[key].filter(r=>!["E19 local","P2 sin nmap","P5/P6/P7/P8","Backup físico"].includes(r[0]));
+        if(key==="mejoras") state.extras[key]=state.extras[key].filter(r=>!["E19 local","P2 sin nmap","P5/P6/P7/P8","Backup físico","HTTP y acceso anónimo","Pruebas P2/P5–P8","Credenciales expuestas","Continuidad","Restauración PHP"].includes(r[0]));
         for(const row of rows) { const i=state.extras[key].findIndex(r=>r[0]===row[0] && (key!=="bitacora" || r[1]===row[1])); if(i<0) state.extras[key].push(row); else state.extras[key][i]=row; }
     }
     seed.officialTests.forEach((t,i)=>{const old=state.officialTests[i];state.officialTests[i]=t;});
@@ -2149,7 +2149,7 @@ function novaDecorate(){
   if(official){const b=document.createElement("button");b.type="button";b.className="btn btn-outline-primary btn-sm mt-3";b.textContent="Ver evidencias ("+state.evidenceMeta.filter(e=>e.test==="P"+(i+1)).length+")";b.onclick=()=>{navigate("evidencias");$("evidenceFilter").value="P"+(i+1);renderEvidenceGallery();};read.append(b);}
   card.dataset.novaStatus=status||"";card.dataset.novaSearch=row.join(" ").toLowerCase();
  }
- function toolbar(host,cards){const bar=document.createElement("div");bar.className="nova-tools";const input=document.createElement("input");input.className="form-control";input.placeholder="Buscar en esta sección…";input.setAttribute("aria-label","Buscar");const filter=document.createElement("select");filter.className="form-select w-auto";filter.add(new Option("Todos",""));for(const v of new Set(cards.map(c=>c.dataset.novaStatus).filter(Boolean)))filter.add(new Option(v,v));const apply=()=>cards.forEach(c=>c.hidden=!c.dataset.novaSearch.includes(input.value.toLowerCase())||!!filter.value&&c.dataset.novaStatus!==filter.value);input.oninput=apply;filter.onchange=apply;bar.append(input);if(filter.options.length>1)bar.append(filter);host.prepend(bar);}
+ function toolbar(host,cards){const bar=document.createElement("div");bar.className="nova-tools";const input=document.createElement("input");input.className="form-control";input.placeholder="Buscar en esta sección…";input.setAttribute("aria-label","Buscar");const filter=document.createElement("select");filter.className="form-select w-auto";filter.add(new Option("Todos",""));for(const v of new Set(cards.map(c=>c.dataset.novaStatus).filter(Boolean)))filter.add(new Option(v,v));const apply=()=>cards.forEach(c=>c.hidden=!c.dataset.novaSearch.includes(input.value.toLowerCase())||!!filter.value&&c.dataset.novaStatus!==filter.value||(host.id==="extra-controles"&&!c.dataset.novaSearch.includes($("spSavedSearch").value.toLowerCase().trim())));input.oninput=apply;filter.onchange=apply;bar.append(input);if(filter.options.length>1)bar.append(filter);host.prepend(bar);apply();}
  for(const [key,,fields] of EXTRA_MODULES){const host=$("extra-"+key);if(!host)continue;const cards=[...host.querySelectorAll(":scope > .card")];cards.forEach((c,i)=>decorate(host,c,fields,state.extras[key][i],i,key,false));const grid=document.createElement("div");grid.className=key==="bitacora"?"nova-timeline":(["controles","cloud","req","residual","mejoras","gobierno"].includes(key)?"nova-grid":"");grid.append(...cards);host.append(grid);toolbar(host,cards);
  if(key==="arquitectura"){const diagram=document.createElement("div");diagram.className="nova-diagram";diagram.innerHTML='<div class="nova-module-note">VPC-4 · 10.0.0.0/16 · Esquema lógico</div><div class="nova-diagram-flow"><div class="nova-node"><i class="fa-solid fa-globe"></i><strong>Internet</strong><small>IGW</small></div><i class="fa-solid fa-arrow-right"></i><div class="nova-node"><i class="fa-solid fa-server"></i><strong>web-4</strong><small>Subred pública · 10.0.4.229</small></div><i class="fa-solid fa-arrow-right"></i><div class="nova-node"><i class="fa-solid fa-database"></i><strong>bd-4</strong><small>Subred privada · 10.0.5.30</small><small>TCP 3306 / SSH restringido</small></div></div>';host.prepend(diagram);}
  }
