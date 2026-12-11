@@ -443,21 +443,21 @@
     "mejoras": [
       [
         "Protección de acceso y datos",
-        "Adoptar TLS confiable, autenticación clínica y rotación de credenciales. AC-3, SC-8, IA-5 · H02 · verificar autenticación clínica, TLS confiable y rotación de secretos; el responsable de datos revisa la publicación.",
+        "Implementar HTTPS confiable, autenticación clínica y rotación de credenciales.",
         "Roger",
         "Transición a producción",
         "Pendiente"
       ],
       [
         "Madurez operativa",
-        "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría. IA-2(1), AC-6, AU-2, SI-4 · H04/H06 · revisar sudoers, MFA y un ciclo de registros; auditoría registra resultado y escalamiento.",
+        "Ampliar la cobertura MFA y revisar periódicamente permisos y registros.",
         "Roger",
         "Evolución operativa",
         "Pendiente"
       ],
       [
         "Continuidad del servicio",
-        "Formalizar desbloqueo LUKS tras reinicio, recuperación ante errores y objetivos RPO/RTO; verificar snapshot web y ensayar pérdida de instancia. CP-9, CP-10, CP-4 · H05. Cron y restauración PHP ya comprobados (E63–68).",
+        "Formalizar el desbloqueo LUKS tras reinicios, mejorar la recuperación ante fallos y medir los tiempos de recuperación (RPO/RTO). Verificar snapshot web y ensayar pérdida de instancia.",
         "Roger",
         "Siguiente ciclo de validación",
         "Pendiente"
