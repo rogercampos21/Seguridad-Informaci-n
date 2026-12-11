@@ -2386,357 +2386,131 @@ async function loadPublishedProject(){
 
 function updatePublishedDocumentation(seed){
     const changes = {
-  "plan": [
-    [
-      "Diseño y segmentación VPC",
-      null,
-      1,
-      "Roger",
-      "Roger / Administración"
-    ],
-    [
-      "Diseño y segmentación VPC",
-      null,
-      2,
-      "08/12/2026",
-      "08/12 a 08/12/2026"
-    ],
-    [
-      "Diseño y segmentación VPC",
-      null,
-      4,
-      "E01–09: dos subredes, SG y rutas.",
-      "Dependencia: Ninguna. E01–09: dos subredes, SG y rutas."
-    ],
-    [
-      "Despliegue Apache/PHP y MariaDB",
-      null,
-      1,
-      "Roger",
-      "Roger / Desarrollo"
-    ],
-    [
-      "Despliegue Apache/PHP y MariaDB",
-      null,
-      2,
-      "08–10/12/2026",
-      "08/12 a 10/12/2026"
-    ],
-    [
-      "Despliegue Apache/PHP y MariaDB",
-      null,
-      4,
-      "E17–20; NovaMed V2.",
-      "Dependencia: Diseño y segmentación. E17–20; NovaMed V2."
-    ],
-    [
-      "Roles, MFA y firewall",
-      null,
-      1,
-      "Roger",
-      "Roger / Administración"
-    ],
-    [
-      "Roles, MFA y firewall",
-      null,
-      2,
-      "08/12/2026",
-      "08/12 a 08/12/2026"
-    ],
-    [
-      "Roles, MFA y firewall",
-      null,
-      4,
-      "E10–14,26–29,31,35–37; alcance probado.",
-      "Dependencia: Instancias y redes. E10–14,26–29,31,35–37; alcance probado."
-    ],
-    [
-      "Cifrado y respaldos",
-      null,
-      1,
-      "Roger",
-      "Roger / Administración"
-    ],
-    [
-      "Cifrado y respaldos",
-      null,
-      2,
-      "08/12/2026",
-      "08/12 a 08/12/2026"
-    ],
-    [
-      "Cifrado y respaldos",
-      null,
-      3,
-      "Completada",
-      "Parcial"
-    ],
-    [
-      "Cifrado y respaldos",
-      null,
-      4,
-      "E30–34; recuperación SQL separada; cron pendiente de ejecución.",
-      "Dependencia: Instancias y redes. E30–34; recuperación SQL separada; cron pendiente de ejecución."
-    ],
-    [
-      "Validación de red",
-      null,
-      1,
-      "Roger",
-      "Roger / Auditoría"
-    ],
-    [
-      "Validación de red",
-      null,
-      2,
-      "10/12/2026",
-      "10/12 a 10/12/2026"
-    ],
-    [
-      "Validación de red",
-      null,
-      4,
-      "E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo.",
-      "Dependencia: Despliegue y endurecimiento. E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo."
-    ],
-    [
-      "Auditoría y cierre",
-      null,
-      1,
-      "Roger",
-      "Roger / Auditoría"
-    ],
-    [
-      "Auditoría y cierre",
-      null,
-      2,
-      "10/12/2026",
-      "10/12 a 11/12/2026"
-    ],
-    [
-      "Auditoría y cierre",
-      null,
-      3,
-      "Completada",
-      "Parcial"
-    ],
-    [
-      "Auditoría y cierre",
-      null,
-      4,
-      "E28–29,38–45; restauración PHP pendiente.",
-      "Dependencia: Pruebas de red. E28–29,38–45; restauración PHP pendiente."
-    ],
-    [
-      "Panel administrativo",
-      null,
-      1,
-      "Roger",
-      "Roger / Desarrollo"
-    ],
-    [
-      "Panel administrativo",
-      null,
-      2,
-      "10–11/12/2026",
-      "10/12 a 11/12/2026"
-    ],
-    [
-      "Panel administrativo",
-      null,
-      4,
-      "E39–45: listado y generación manual comprobados; restauración PHP pendiente.",
-      "Dependencia: Despliegue y respaldos. E39–45: listado y generación manual comprobados; restauración PHP pendiente."
-    ],
-    [
-      "Cierre documental y comparación cloud",
-      null,
-      1,
-      "Roger",
-      "Roger / Auditoría"
-    ],
-    [
-      "Cierre documental y comparación cloud",
-      null,
-      2,
-      "11/12/2026",
-      "11/12 a 11/12/2026"
-    ],
-    [
-      "Cierre documental y comparación cloud",
-      null,
-      3,
-      "Completada",
-      "Parcial"
-    ],
-    [
-      "Cierre documental y comparación cloud",
-      null,
-      4,
-      "Estimaciones mensuales/anuales, fuentes, matriz NIST y evidencias; cotizaciones Azure/GCP no verificadas en calculadora.",
-      "Dependencia: Validación y análisis cloud. Tarifas primarias y matriz de 24 indicadores. Exportaciones de calculadoras Azure y Google Cloud pendientes."
-    ]
-  ],
-  "cloud": [
-    [
-      "AWS",
-      null,
-      3,
-      "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias.",
-      "USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias. RF01 y RF03 conservan el flujo PHP/SQL. RNF01–RNF04 se relacionan con aislamiento, identidad, respaldo y auditoría. Gobierno TI mantiene responsables y criterios de revisión."
-    ],
-    [
-      "Azure",
-      null,
-      3,
-      "USD 26,88/mes y 322,56/año estimados. VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación.",
-      "USD 26,88/mes y 322,56/año estimados con Azure Retail Prices API (East US; registros en costos/Azure-East-US-tarifas.json). VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación."
-    ],
-    [
-      "Google Cloud",
-      null,
-      3,
-      "USD 25,53/mes y 306,36/año estimados. VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB.",
-      "USD 25,53/mes y 306,36/año estimados con el tarifario oficial de Google Cloud (Iowa). VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB."
-    ]
-  ],
-  "arquitectura": [
-    [
-      "VPC-4",
-      null,
-      2,
-      "us-east-1a; segmentación pública/privada",
-      "us-east-1a; ambas instancias en una AZ para simplificar el laboratorio y evitar tráfico entre zonas. La zona es un punto único de falla. E01 acredita 10.0.0.0/16 y subredes 10.0.4.0/24 y 10.0.5.0/24. Para lista 04, la pauta indica 10.4.0.0/16, 10.4.1.0/24 y 10.4.2.0/24."
-    ],
-    [
-      "bd-4",
-      null,
-      2,
-      "Ubuntu, MariaDB 3306; sin IP pública",
-      "Ubuntu, MariaDB 3306; t3.micro (E04); sin IP pública."
-    ],
-    [
-      "EBS y LUKS",
-      null,
-      2,
-      "LUKS2 para respaldos web y BD; snapshot EBS",
-      "LUKS2 para respaldos web y BD. E16 acredita un snapshot del volumen de respaldos de bd-4; falta evidencia equivalente de web-4."
-    ]
-  ],
-  "bitacora": [
-    [
-      "08/12/2026",
-      "AWS",
-      2,
-      "Creación de VPC, EC2 y SG",
-      "Creación de VPC, EC2 y SG · Responsable: Roger / Administración"
-    ],
-    [
-      "08/12/2026",
-      "web-4",
-      2,
-      "Roles, sudoers, MFA, UFW y LUKS",
-      "Roles, sudoers, MFA, UFW y LUKS · Responsable: Roger / Administración"
-    ],
-    [
-      "08/12/2026",
-      "bd-4",
-      2,
-      "Backup, restauración de archivo y snapshot",
-      "Backup, restauración de archivo y snapshot · Responsable: Roger / Administración"
-    ],
-    [
-      "10/12/2026",
-      "web-4",
-      2,
-      "NovaMed V2 y configuración PDO fuera del docroot",
-      "NovaMed V2 y configuración PDO fuera del docroot · Responsable: Roger / Desarrollo"
-    ],
-    [
-      "10/12/2026",
-      "bd-4 / Windows",
-      2,
-      "Pruebas de aislamiento y acceso restringido",
-      "Pruebas de aislamiento y acceso restringido · Responsable: Roger / Auditoría"
-    ],
-    [
-      "10–11/12/2026",
-      "web-4 / bd-4",
-      2,
-      "Pruebas negativas, auditd, LUKS y restauración SQL separada",
-      "Pruebas negativas, auditd, LUKS y restauración SQL separada · Responsable: Roger / Auditoría"
-    ],
-    [
-      "11/12/2026 UTC",
-      "NovaMed",
-      2,
-      "Panel, SSH restringido y generación manual",
-      "Panel, SSH restringido y generación manual · Responsable: Roger / Desarrollo"
-    ]
-  ],
-  "mejoras": [
-    [
-      "Protección de acceso y datos",
-      null,
-      1,
-      "Adoptar TLS confiable, autenticación clínica y rotación de credenciales.",
-      "Adoptar TLS confiable, autenticación clínica y rotación de credenciales. AC-3, SC-8, IA-5 · H02 · verificar autenticación clínica, TLS confiable y rotación de secretos; el responsable de datos revisa la publicación."
-    ],
-    [
-      "Madurez operativa",
-      null,
-      1,
-      "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría.",
-      "Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría. IA-2(1), AC-6, AU-2, SI-4 · H04/H06 · revisar sudoers, MFA y un ciclo de registros; auditoría registra resultado y escalamiento."
-    ],
-    [
-      "Continuidad del servicio",
-      null,
-      1,
-      "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores.",
-      "Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores. CP-9, CP-10, CP-4 · H05 · verificar ejecución cron, desbloqueo LUKS, snapshot web y restauración PHP con datos ficticios; medir RPO/RTO y ensayar pérdida de instancia."
-    ]
-  ]
-};
-    const previousContext = "Clínica NovaMed es un caso académico de modernización de una plataforma de atención médica. El sistema centraliza el registro de pacientes, especialidades y atenciones mediante una aplicación PHP con persistencia en MariaDB. El desafío consiste en ofrecer acceso a la aplicación desde Internet sin exponer directamente la base de datos ni los servicios administrativos.\n\nLa solución se implementó en AWS Academy, separando la capa web pública y la capa de datos privada dentro de una VPC. Se aplicaron controles de red, autenticación administrativa, mínimo privilegio, auditoría y cifrado de respaldos. La continuidad se aborda mediante copias SQL, almacenamiento LUKS2 y una prueba de recuperación en una base separada. El panel administrativo complementa la operación con consulta y generación manual de respaldos.\n\nEl objetivo es demostrar la aplicación práctica de los principios de confidencialidad, integridad y disponibilidad y relacionar las medidas implementadas con NIST SP 800-53 Rev. 5, utilizando CSF 2.0 como marco complementario. El alcance corresponde a un laboratorio académico con datos de demostración, no a un sistema clínico autorizado para producción.";
-    if(state.problem.contexto === previousContext) state.problem.contexto = seed.problem.contexto;
+        "arquitectura": [
+            ["VPC-4",null,2,["us-east-1a; segmentación pública/privada"]],
+            ["bd-4",null,2,["Ubuntu, MariaDB 3306; sin IP pública"]],
+            ["EBS y LUKS",null,2,["LUKS2 para respaldos web y BD; snapshot EBS"]]
+        ],
+        "bitacora": [
+            ["08/12/2026","AWS",2,["Creación de VPC, EC2 y SG"]],
+            ["08/12/2026","web-4",2,["Roles, sudoers, MFA, UFW y LUKS"]],
+            ["08/12/2026","bd-4",2,["Backup, restauración de archivo y snapshot"]],
+            ["10/12/2026","web-4",2,["NovaMed V2 y configuración PDO fuera del docroot"]],
+            ["10/12/2026","bd-4 / Windows",2,["Pruebas de aislamiento y acceso restringido"]],
+            ["10–11/12/2026","web-4 / bd-4",2,["Pruebas negativas, auditd, LUKS y restauración SQL separada"]],
+            ["11/12/2026 UTC","NovaMed",2,["Panel, SSH restringido y generación manual"]]
+        ],
+        "cloud": [
+            ["AWS",null,3,["USD 27,20/mes y 326,40/año. La VPC y los grupos de seguridad limitan MariaDB a web-4 (E03, E08 y E09). El equipo mantiene PHP y MariaDB, los respaldos LUKS y la restauración ya documentada (E33 y E34). Debe seguir aplicando parches y verificando copias.","Elegido por disponibilidad AWS Academy; costo real no medido. RF01–04: EC2 permite conservar PHP/MariaDB y administrar respaldos. RNF01–04: VPC, SG, EBS y controles Linux permiten segmentar y auditar. Disponibilidad: una AZ y dos instancias únicas; snapshots y copias reducen pérdida, no garantizan alta disponibilidad. Gobierno TI: roles y evidencias bajo responsabilidad compartida. Fuente para estimación pendiente: https://calculator.aws/"]],
+            ["Azure",null,3,["USD 26,88/mes y 322,56/año estimados. VNet y NSG permiten restringir el puerto 3306 a la capa web. Azure RBAC separa responsabilidades. Se deben traducir permisos, migrar datos y repetir las pruebas de aislamiento y recuperación.","Alternativa conceptual; sin cotización. VNet y NSG permiten aislamiento equivalente; VM y Azure Backup ofrecen recuperación, con costos de cómputo, discos, copias e IP. Riesgo: migración y aprendizaje sin laboratorio disponible. Fuente para estimación pendiente: https://azure.microsoft.com/pricing/calculator/"]],
+            ["Google Cloud",null,3,["USD 25,53/mes y 306,36/año estimados. VPC, reglas de firewall por cuenta de servicio e IAM permiten aislar la BD. Compute Engine exige adaptar identidades, probar el rendimiento de CPU compartida y validar la restauración de MariaDB.","Alternativa conceptual; sin cotización. VPC y firewall permiten segmentación; Compute Engine y snapshots ofrecen recuperación. Costos dependen de VM, discos, IP y tráfico; riesgo de adaptación operativa. Fuente para estimación pendiente: https://cloud.google.com/products/calculator"]]
+        ],
+        "controles": [
+            ["AC-2",null,2,["Cuentas separadas; ciclo de vida formal pendiente. Requerimientos: RNF02,RNF04. Capa y punto: Identidad / cuentas Linux. Riesgo mitigado: Uso de cuentas compartidas y falta de atribución. Impacto y contraste: Separar responsabilidades permite identificar al operador; falta formalizar altas y bajas."]],
+            ["AC-3",null,2,["SG, UFW, usuario SQL restringido y panel autenticado; clínica anónima. Requerimientos: RF01,RF02,RF03,RF04,RNF05. Capa y punto: Red y aplicación / SG, UFW, MariaDB y panel. Riesgo mitigado: Acceso no autorizado a datos y operaciones. Impacto y contraste: Limita conexiones y operaciones administrativas; el acceso clínico sigue anónimo."]],
+            ["AC-6",null,2,["Roles, SQL limitado y sudo denegado; revisar permisos efectivos. Requerimientos: RF03,RF04,RNF04. Capa y punto: Identidad y aplicación / sudoers y permisos SQL. Riesgo mitigado: Escalada de privilegios y modificación indebida. Impacto y contraste: Restringe operaciones a las necesarias; P7 acredita denegación y auditoría."]],
+            ["IA-2(1)",null,2,["MFA admin web; rechazo sin código; BD vía salto, PAM nullok limita alcance. Requerimientos: RNF02. Capa y punto: Identidad / SSH web-4. Riesgo mitigado: Robo de llave o contraseña administrativa. Impacto y contraste: TOTP añade un factor; P6 acredita rechazo en web, no cobertura universal en BD."]],
+            ["SC-7",null,2,["Segmentación y aislamiento comprobados. Requerimientos: RNF01,RF03. Capa y punto: Red y proveedor / VPC, rutas, SG y UFW. Riesgo mitigado: Exposición de MariaDB y salida externa. Impacto y contraste: P2/P4 acreditan aislamiento en alcance probado; P3 acredita acceso interno autorizado."]],
+            ["SC-28",null,2,["Respaldos LUKS2; no acredita cifrado de toda BD activa. Requerimientos: RNF03,RNF05. Capa y punto: Sistema operativo / volúmenes de respaldo LUKS. Riesgo mitigado: Lectura de copias fuera del sistema autorizado. Impacto y contraste: P8 acredita inaccesibilidad del volumen cerrado; no prueba cifrado de toda la BD activa."]],
+            ["AU-2",null,2,["auditd y reglas persistentes; política y retención pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / reglas auditd. Riesgo mitigado: Acciones privilegiadas sin trazabilidad. Impacto y contraste: P7 registra denegación; falta política completa de eventos y retención."]],
+            ["AU-12",null,2,["Eventos sudo y respaldos registrados; cobertura limitada. Requerimientos: RNF04,RF04. Capa y punto: Sistema operativo / auditd y journal. Riesgo mitigado: Ausencia de registros de operaciones sensibles. Impacto y contraste: P7 y registro de respaldos permiten investigar acciones concretas."]],
+            ["CP-9",null,2,["Dump consistente y cifrado, generación manual y cron configurado; ejecución programada pendiente. Requerimientos: RNF03,RF04. Capa y punto: Sistema operativo y aplicación / dump, cron y LUKS. Riesgo mitigado: Pérdida de información por fallo o error. Impacto y contraste: Copias manuales verificadas; ejecución programada y desbloqueo tras reinicio pendientes."]],
+            ["CP-10",null,2,["Restauración SQL separada e integridad verificadas; restauración PHP pendiente. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / recuperación SQL. Riesgo mitigado: Interrupción y pérdida de registros. Impacto y contraste: Restauración separada y checksums verificados; flujo PHP integral pendiente."]],
+            ["IA-5",null,2,["Hash administrativo; rotación de credenciales pendiente. Requerimientos: RNF02,RF04. Capa y punto: Identidad / SSH, TOTP y hash del panel. Riesgo mitigado: Compromiso de autenticadores. Impacto y contraste: Reduce exposición en almacenamiento; rotación y transporte seguro pendientes."]],
+            ["SC-8",null,2,["SSH cifrado entre instancias; HTTP administrativo y clínico sin cifrado. Requerimientos: RNF05,RNF02. Capa y punto: Red y aplicación / SSH y Apache. Riesgo mitigado: Interceptación de credenciales y datos. Impacto y contraste: SSH protege administración; HTTP clínico y administrativo no ofrece confidencialidad."]],
+            ["CM-6",null,2,["Hardening SSH y firewall verificados; revisión periódica pendiente. Requerimientos: RNF01,RNF02,RNF04. Capa y punto: Sistema operativo y red / sshd, UFW y SG. Riesgo mitigado: Configuraciones inseguras. Impacto y contraste: P5 y P7 verifican restricciones concretas; revisión periódica pendiente."]],
+            ["SI-4",null,2,["auditd activo; alertas y revisión centralizada pendientes. Requerimientos: RNF04. Capa y punto: Sistema operativo / auditd. Riesgo mitigado: Actividad anómala no detectada. Impacto y contraste: Registros permiten revisión posterior; no se acredita alerta centralizada."]],
+            ["CP-4",null,2,["Recuperación SQL en base separada; no prueba integral de desastre. Requerimientos: RNF03,RF04. Capa y punto: Aplicación y BD / entorno de restauración separado. Riesgo mitigado: Plan de recuperación ineficaz. Impacto y contraste: Comparación de tablas y checksums reduce incertidumbre; no acredita recuperación integral."]]
+        ],
+        "gobierno": [
+            ["Administración de infraestructura",null,2,["Cambios autorizados, MFA y revisión de SG"]],
+            ["Administración de infraestructura",null,3,["Revisión por cambio"]],
+            ["Desarrollo",null,2,["Reinicio Apache y consulta de logs según sudoers"]],
+            ["Desarrollo",null,3,["Revisar privilegios"]],
+            ["Auditoría",null,2,["Consulta de logs; sin cambios autorizados"]],
+            ["Auditoría",null,3,["Revisión periódica propuesta"]],
+            ["Datos clínicos",null,2,["Solo datos ficticios; no publicar secretos"]],
+            ["Datos clínicos",null,3,["Antes de cada publicación"]],
+            ["Continuidad",null,2,["Verificar backups, snapshots y restauración"]],
+            ["Continuidad",null,3,["Periodicidad a formalizar"]]
+        ],
+        "mejoras": [
+            ["Protección de acceso y datos",null,1,["Adoptar TLS confiable, autenticación clínica y rotación de credenciales."]],
+            ["Madurez operativa",null,1,["Formalizar revisión de permisos, cobertura MFA y seguimiento de auditoría."]],
+            ["Continuidad del servicio",null,1,["Verificar cron, desbloqueo tras reinicio y restauración desde el panel con recuperación ante errores."]]
+        ],
+        "plan": [
+            ["Diseño y segmentación VPC",null,1,["Roger"]],
+            ["Diseño y segmentación VPC",null,2,["08/12/2026"]],
+            ["Diseño y segmentación VPC",null,4,["E01–09: dos subredes, SG y rutas."]],
+            ["Despliegue Apache/PHP y MariaDB",null,1,["Roger"]],
+            ["Despliegue Apache/PHP y MariaDB",null,2,["08–10/12/2026"]],
+            ["Despliegue Apache/PHP y MariaDB",null,4,["E17–20; NovaMed V2."]],
+            ["Roles, MFA y firewall",null,1,["Roger"]],
+            ["Roles, MFA y firewall",null,2,["08/12/2026"]],
+            ["Roles, MFA y firewall",null,4,["E10–14,26–29,31,35–37; alcance probado."]],
+            ["Cifrado y respaldos",null,1,["Roger"]],
+            ["Cifrado y respaldos",null,2,["08/12/2026"]],
+            ["Cifrado y respaldos",null,3,["Completada"]],
+            ["Cifrado y respaldos",null,4,["E30–34; recuperación SQL separada; cron pendiente de ejecución."]],
+            ["Validación de red",null,1,["Roger"]],
+            ["Validación de red",null,2,["10/12/2026"]],
+            ["Validación de red",null,4,["E19–23,25,31b: conexión web a BD, aislamiento y escaneo externo."]],
+            ["Auditoría y cierre",null,1,["Roger"]],
+            ["Auditoría y cierre",null,2,["10/12/2026"]],
+            ["Auditoría y cierre",null,3,["Completada"]],
+            ["Auditoría y cierre",null,4,["E28–29,38–45; restauración PHP pendiente."]],
+            ["Panel administrativo",null,1,["Roger"]],
+            ["Panel administrativo",null,2,["10–11/12/2026"]],
+            ["Panel administrativo",null,4,["E39–45: listado y generación manual comprobados; restauración PHP pendiente."]],
+            ["Cierre documental y comparación cloud",null,1,["Roger"]],
+            ["Cierre documental y comparación cloud",null,2,["11/12/2026"]],
+            ["Cierre documental y comparación cloud",null,3,["Completada"]],
+            ["Cierre documental y comparación cloud",null,4,["Estimaciones mensuales/anuales, fuentes, matriz NIST y evidencias; cotizaciones Azure/GCP no verificadas en calculadora."]]
+        ],
+        "residual": [
+            ["HTTP sin autenticación clínica",null,3,["Datos exclusivamente ficticios"]],
+            ["Credenciales previamente expuestas",null,3,["Configuración fuera de docroot"]],
+            ["Fallo de instancia única",null,3,["Backup y snapshot"]],
+            ["Auditoría sin revisión centralizada",null,3,["auditd y eventos registrados"]],
+            ["Restauración PHP no probada",null,3,["Recuperación SQL separada y respaldo preventivo implementado"]],
+            ["Cron y reinicio",null,3,["Cron configurado; LUKS requiere desbloqueo"]],
+            ["HTTP administrativo",null,3,["IP restringida, hash, sesión y CSRF; sin cifrado en tránsito"]]
+        ]
+    };
+    const publishedContexts = ["Clínica NovaMed es un caso académico de modernización de una plataforma de atención médica. El sistema centraliza el registro de pacientes, especialidades y atenciones mediante una aplicación PHP con persistencia en MariaDB. El desafío consiste en ofrecer acceso a la aplicación desde Internet sin exponer directamente la base de datos ni los servicios administrativos.\n\nLa solución se implementó en AWS Academy, separando la capa web pública y la capa de datos privada dentro de una VPC. Se aplicaron controles de red, autenticación administrativa, mínimo privilegio, auditoría y cifrado de respaldos. La continuidad se aborda mediante copias SQL, almacenamiento LUKS2 y una prueba de recuperación en una base separada. El panel administrativo complementa la operación con consulta y generación manual de respaldos.\n\nEl objetivo es demostrar la aplicación práctica de los principios de confidencialidad, integridad y disponibilidad y relacionar las medidas implementadas con NIST SP 800-53 Rev. 5, utilizando CSF 2.0 como marco complementario. El alcance corresponde a un laboratorio académico con datos de demostración, no a un sistema clínico autorizado para producción."];
+    if(publishedContexts.includes(state.problem.contexto)) state.problem.contexto = seed.problem.contexto;
     for(const [key, patches] of Object.entries(changes)){
-        for(const [id, secondary, field, before, after] of patches){
-            const row = state.extras[key].find(r => r[0] === id && (secondary == null || r[1] === secondary));
-            if(row && row[field] === before) row[field] = after;
+        for(const [id, secondary, field, priorValues] of patches){
+            const findRow = row=>row[0]===id && (secondary==null || row[1]===secondary);
+            const row = state.extras[key].find(findRow);
+            if(row && priorValues.includes(row[field])) row[field] = seed.extras[key].find(findRow)[field];
         }
     }
     const tests = [
-  [
-    0,
-    "result",
-    "E38a/b: registro y listado clínico desde navegador; datos ficticios.",
-    "E38a/b: registro y listado clínico desde navegador; datos ficticios. E24b documenta la respuesta HTTP/HTTPS; alcance académico, sin confianza TLS ni autorización clínica acreditadas."
-  ],
-  [
-    1,
-    "result",
-    "E25: nmap externo 3306 filtrado; E03/04 BD sin IP pública.",
-    "E25: 3306 filtrado al IP público de web-4; desde Windows, 22 y 3306 filtrados al destino privado. E03/E04 corroboran que bd-4 carece de IP pública; el escaneo del destino privado no acredita llegada directa a bd-4."
-  ],
-  [
-    7,
-    "result",
-    "E30a–f: volumen web cerrado inaccesible y recuperación al abrir.",
-    "E30a–f: volumen web cerrado inaccesible y recuperación al abrir. El alcance de P8 corresponde al volumen ensayado en web-4."
-  ]
-];
-    for(const [i, key, before, after] of tests){
-        if(state.officialTests[i][key] === before) state.officialTests[i][key] = after;
+        [0,"result",["E38a/b: registro y listado clínico desde navegador; datos ficticios."]],
+        [1,"result",["E25: nmap externo 3306 filtrado; E03/04 BD sin IP pública."]],
+        [7,"result",["E30a–f: volumen web cerrado inaccesible y recuperación al abrir."]]
+    ];
+    for(const [i, key, priorValues] of tests){
+        if(priorValues.includes(state.officialTests[i][key])) state.officialTests[i][key] = seed.officialTests[i][key];
     }
-    for(const [key, rows] of [["req",seed.extras.req.filter(r=>r[0]==="RNF06")],["hallazgos",seed.extras.hallazgos],["pauta",seed.extras.pauta]]){
-        for(const row of rows) if(!state.extras[key].some(existing=>existing[0]===row[0])) state.extras[key].push(row);
+    const newRows = {
+        plan: seed.extras.plan.filter(row=>row[0]==="Cierre documental y comparación cloud"),
+        req: seed.extras.req.filter(row=>row[0]==="RNF06"),
+        hallazgos: seed.extras.hallazgos,
+        pauta: seed.extras.pauta
+    };
+    for(const [key, rows] of Object.entries(newRows)){
+        for(const row of rows){
+            if(!state.extras[key].some(existing=>existing[0]===row[0])) state.extras[key].push(row);
+        }
     }
 }
 
 async function seedPublishedProject() {
     const marker="secureproject-novamed-seed-20261211-v5";
-    const documentationMarker = "novamed-documentacion-cierre-20261211";
+    const documentationMarker = "novamed-documentacion-cierre-20261211-v2";
     const seeded = localStorage.getItem(marker);
     if(seeded && localStorage.getItem(documentationMarker)) return;
     const seed = await loadPublishedProject();
