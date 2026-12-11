@@ -1217,5 +1217,28 @@
     "PR.DS-11",
     "PR.IR-01",
     "RC.RP-01"
+  ],
+  "cia": [
+    {
+      "id": "cia-conf",
+      "dimension": "Confidencialidad",
+      "description": "NovaMed debe restringir el acceso a pacientes, atenciones y credenciales.",
+      "risk": "Exposición de registros clínicos o acceso directo a MariaDB.",
+      "measure": "BD privada, SG y UFW, usuario SQL restringido y respaldos LUKS2. MFA en el salto web. Pendientes: autenticación clínica y TLS confiable (E03, E21, E23, E30, E36). SC-7, AC-3, SC-28 e IA-2(1) protegen los componentes demostrados. SC-8 permanece parcial."
+    },
+    {
+      "id": "cia-int",
+      "dimension": "Integridad",
+      "description": "Preservar la exactitud de pacientes, especialidades y atenciones.",
+      "risk": "Cambios no autorizados, corrupción o restauración incorrecta.",
+      "measure": "Permisos SQL limitados, sudoers y auditd; restauración separada con comprobación de integridad (E28, E29, E33, E34). AC-6 y AU-12 acotan y registran cambios. CP-10 se verifica en restauración separada."
+    },
+    {
+      "id": "cia-disp",
+      "dimension": "Disponibilidad",
+      "description": "Mantener disponible la aplicación Apache/PHP y recuperar MariaDB ante fallos.",
+      "risk": "Caída de EC2, pérdida de datos o volumen LUKS cerrado tras reinicio.",
+      "measure": "Copias SQL cifradas, snapshot EBS y recuperación probada en base separada (E16, E30–34). Sin redundancia ni alta disponibilidad. CP-9 y CP-10 sustentan recuperación; CP-4 conserva el alcance parcial."
+    }
   ]
 }

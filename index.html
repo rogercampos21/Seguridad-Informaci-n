@@ -1828,12 +1828,6 @@ function refreshCloudDefaults(){
 
 function refreshReportDefaults(){
     let changed=false;
-    const cia=[
-      ["cia-conf","Garantizar que solo las personas y procesos autorizados puedan consultar la información.","NovaMed debe restringir el acceso a pacientes, atenciones y credenciales.","Exposición de registros clínicos o acceso directo a MariaDB.","BD privada, SG y UFW, usuario SQL restringido y respaldos LUKS2. MFA en el salto web. Pendientes: autenticación clínica y TLS confiable (E03, E21, E23, E30, E36)."],
-      ["cia-int","Garantizar que la información permanezca exacta, completa y protegida contra modificaciones no autorizadas.","Preservar la exactitud de pacientes, especialidades y atenciones.","Cambios no autorizados, corrupción o restauración incorrecta.","Permisos SQL limitados, sudoers y auditd; restauración separada con comprobación de integridad (E28, E29, E33, E34)."],
-      ["cia-disp","Garantizar que los usuarios autorizados accedan a los servicios y datos cuando los necesiten.","Mantener disponible la aplicación Apache/PHP y recuperar MariaDB ante fallos.","Caída de EC2, pérdida de datos o volumen LUKS cerrado tras reinicio.","Copias SQL cifradas, snapshot EBS y recuperación probada en base separada (E16, E30–34). Sin redundancia ni alta disponibilidad."]
-    ];
-    for(const [id,old,description,risk,measure] of cia){const row=state.cia.find(x=>x.id===id&&x.description===old);if(row){Object.assign(row,{description,risk,measure});changed=true;}}
     const oldCosts=["Elegido por disponibilidad AWS Academy; costo real no medido.","Alternativa conceptual; sin cotización.","Alternativa conceptual; sin cotización."];
     const costs=["USD 27,20/mes; estimación AWS Pricing Calculator, no factura real. Conserva la arquitectura y pruebas existentes.","USD 26,88/mes; estimación a partir de tarifas oficiales de Microsoft. Requiere migración y revalidación.","USD 25,53/mes; estimación propia con tarifas oficiales, no cotización de calculadora. Requiere migración y revalidación."];
     for(const row of state.extras.cloud){const i=["AWS","Azure","Google Cloud"].indexOf(row[0]);if(i>=0&&row[3]===oldCosts[i]){row[3]=costs[i];changed=true;}}
@@ -2495,6 +2489,17 @@ function updatePublishedDocumentation(seed){
     for(const [i, key, priorValues] of tests){
         if(priorValues.includes(state.officialTests[i][key])) state.officialTests[i][key] = seed.officialTests[i][key];
     }
+    const priorMeasures = {
+    "cia-conf": "BD privada, SG y UFW, usuario SQL restringido y respaldos LUKS2. MFA en el salto web. Pendientes: autenticación clínica y TLS confiable (E03, E21, E23, E30, E36).",
+    "cia-int": "Permisos SQL limitados, sudoers y auditd; restauración separada con comprobación de integridad (E28, E29, E33, E34).",
+    "cia-disp": "Copias SQL cifradas, snapshot EBS y recuperación probada en base separada (E16, E30–34). Sin redundancia ni alta disponibilidad."
+};
+    for(const latest of seed.cia){
+        const row = state.cia.find(dimension=>dimension.id===latest.id);
+        const original = CIA_DEFAULTS.find(dimension=>dimension.id===latest.id);
+        if(row?.measure===priorMeasures[latest.id]) row.measure = latest.measure;
+        if(row && original && ["description","risk","measure"].every(key=>row[key]===original[key])) Object.assign(row,latest);
+    }
     const newRows = {
         plan: seed.extras.plan.filter(row=>row[0]==="Cierre documental y comparación cloud"),
         req: seed.extras.req.filter(row=>row[0]==="RNF06"),
@@ -2510,7 +2515,7 @@ function updatePublishedDocumentation(seed){
 
 async function seedPublishedProject() {
     const marker="secureproject-novamed-seed-20261211-v5";
-    const documentationMarker = "novamed-documentacion-cierre-20261211-v2";
+    const documentationMarker = "novamed-documentacion-cierre-20261211-v3";
     const seeded = localStorage.getItem(marker);
     if(seeded && localStorage.getItem(documentationMarker)) return;
     const seed = await loadPublishedProject();
@@ -2522,6 +2527,7 @@ async function seedPublishedProject() {
         updateStateViews();
         return;
     }
+    if(Array.isArray(seed.cia)) state.cia = normalizeImportedData({cia:seed.cia}).cia;
     for(const key of ["project","problem"]) for(const [k,v] of Object.entries(seed[key]||{})) state[key][k]=v;
     for(const [key,rows] of Object.entries(seed.extras||{})) {
         if(!Array.isArray(state.extras[key])) continue;
