@@ -492,7 +492,7 @@
         "4.1.2.G.6",
         "Análisis de alternativas",
         "Parcial",
-        "AWS Pricing Calculator verificada. Azure y Google Cloud con tarifas oficiales; falta exportar sus cotizaciones interactivas (HTTP 403)."
+        "Presupuesto AWS verificado en su calculadora; estimaciones de Azure y Google Cloud basadas en tarifas oficiales publicadas."
       ],
       [
         "4.1.2.G.7",
